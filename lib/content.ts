@@ -27,6 +27,17 @@ import entityMarks from "./entity-marks.json";
 // SiteConfig too: a native page types `config` beside `route`, and Starter
 // Feeding's home spent its first authoring attempt importing it from here
 // (2026-10-28), so the page's last attempt kept a plain <select>.
+// The approved copy of every authored page, read by key. Plain JSON imports:
+// this module stays free of "fs", so it still ships to a browser unchanged.
+import homeJson from "@/content/home.json";
+import contactJson from "@/content/contact.json";
+import pricingJson from "@/content/pricing.json";
+import htsCodeLookupJson from "@/content/hts-code-lookup.json";
+import privacyJson from "@/content/privacy.json";
+import termsJson from "@/content/terms.json";
+import refundJson from "@/content/refund.json";
+import cookiesJson from "@/content/cookies.json";
+
 export type { Route, SiteConfig };
 
 export type PageCta = {
@@ -305,3 +316,29 @@ export function frozenCopyCitations(content: PageContent, ownHost?: string): Fro
 export function buildSiteConfig(config: SiteConfig): string {
   return JSON.stringify(config, null, 2);
 }
+
+const pageContentByKey: Record<string, PageContent> = {
+  home: homeJson as unknown as PageContent,
+  contact: contactJson as unknown as PageContent,
+  pricing: pricingJson as unknown as PageContent,
+  "hts-code-lookup": htsCodeLookupJson as unknown as PageContent,
+  privacy: privacyJson as unknown as PageContent,
+  terms: termsJson as unknown as PageContent,
+  refund: refundJson as unknown as PageContent,
+  cookies: cookiesJson as unknown as PageContent,
+};
+
+/** The approved copy of one page, by its content key (e.g. "pricing"). */
+export function readContent(key: string): PageContent {
+  const content = pageContentByKey[key];
+  if (!content) throw new Error(`unknown_content_key:${key}`);
+  return content;
+}
+
+/** The authored pages' name for readContent: load a page's approved copy by key. */
+export function loadPage(key: string): PageContent {
+  return readContent(key);
+}
+
+/** One FAQ entry: the question and its answer. */
+export type FaqItem = { question: string; answer: string; key?: string };

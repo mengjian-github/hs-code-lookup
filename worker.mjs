@@ -1,3 +1,5 @@
+import { handleApi } from "./backend/api.mjs";
+
 // CSP script-src (CSP_SCRIPT_SRC wrangler var):
 //   unset / anything else -> no script-src of either kind (the default). The
 //                            enforced header still carries base-uri,
@@ -196,12 +198,29 @@ async function retainedStyle(request, response, env, ctx) {
   return response;
 }
 
+// API responses carry the same transport headers as pages: HSTS and nosniff
+// on every https answer, and noindex on a preview.
+function finishApiResponse(response, env) {
+  const copy = new Response(response.body, response);
+  copy.headers.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains; preload");
+  copy.headers.set("X-Content-Type-Options", "nosniff");
+  if (env.SHIPSITE_ENVIRONMENT === "preview") copy.headers.set("X-Robots-Tag", "noindex, nofollow");
+  return copy;
+}
+
 export default {
   async fetch(request, env, ctx) {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const canonical = publicHostRedirect(request, env);
     if (canonical) return Response.redirect(canonical, 308);
+    const url = new URL(request.url);
+    // The site's own API: answered here, before the asset layer, so a route
+    // is never treated as a missing page. /api paths skip the slash redirect
+    // by design (transport rules: /api/ routes are not redirected).
+    if (url.pathname === "/api" || url.pathname.startsWith("/api/")) {
+      return finishApiResponse(await handleApi(request, env, ctx), env);
+    }
     const response = await retainedStyle(request, await env.ASSETS.fetch(request), env, ctx);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);

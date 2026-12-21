@@ -35,6 +35,11 @@
       "id": "requests",
       "title": "Privacy requests",
       "body": "You can ask what is held about a paid account or have it deleted through the [contact page](/contact/). Because free use stores nothing about you, most requests concern paid accounts only. See also the [cookie statement](/cookies/)."
+    },
+    {
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (success or failure and how long it took), never the file, its contents or the text you search for."
     }
   ],
   "schema": {

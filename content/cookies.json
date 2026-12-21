@@ -1,20 +1,14 @@
 {
-  "title": "Cookie Statement — Hs Code Lookup",
-  "description": "Hs Code Lookup sets no tracking cookies. Searches run locally in your browser; this page explains the few things the site keeps on your device.",
-  "h1": "Cookie Statement",
-  "heroText": "This site sets no advertising or tracking cookies, because it has no advertising and does no tracking.",
-  "ctas": [
-    {
-      "label": "Read the privacy policy",
-      "href": "/privacy/",
-      "primary": false
-    }
-  ],
+  "title": "Cookie Policy — Hs Code Lookup",
+  "description": "Cookie Policy for Hs Code Lookup: data practices, commitments, and how to reach the operator.",
+  "h1": "Cookie Policy",
+  "heroText": "This page states the cookie policy for Hs Code Lookup. Practices change only after this page is updated.",
+  "ctas": [],
   "sections": [
     {
-      "id": "what-is-kept",
-      "title": "What is kept on your device",
-      "body": "The lookup runs entirely in your browser, so the site can work without sending anything anywhere. Your browser may hold small amounts of local data needed for the site to function, such as your interface preferences. Clearing your browser storage removes it."
+      "id": "cookies",
+      "title": "Cookies",
+      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever added, this page will state which ones, why, and how to refuse them before they are set."
     },
     {
       "id": "no-tracking",
@@ -30,7 +24,7 @@
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Cookie Statement",
-    "url": "https://hscode-lookup.com/cookies/"
+    "name": "Cookie Policy",
+    "dateModified": "2026-12-21"
   }
 }

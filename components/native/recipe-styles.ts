@@ -3,4 +3,30 @@
 // The page's geometry is the platform's layout kit (app/frame.css); the site's
 // look is this recipe and the styles its engineer writes. Rules that fetch,
 // execute or cover the page are not allowed in it.
-export const recipeStyles: string = ":root{--background:#f6f1e6;--surface:#ffffff;--text:#1c1917;--accent:#b45309;--on-accent:#ffffff;--secondary:#57514a;--line:#d6cfc2;--surface-alt:#efe8da;--radius:12px;--radius-sm:8px;--step-display:clamp(2rem,4vw,3.25rem);--step-title:1.75rem;--step-heading:1.25rem;--step-body:1rem;--step-small:0.8125rem;--ladder-rule:#b45309}html,body{background:var(--background);color:var(--text);font-family:'Libre Franklin',system-ui,sans-serif;line-height:1.6}h1,h2,h3{font-family:'Archivo Narrow','Archivo',system-ui,sans-serif;font-weight:600;letter-spacing:0}a{color:var(--accent)}::selection{background:var(--accent);color:var(--on-accent)}button.ss-primary{background:var(--accent);color:var(--on-accent);border:0;border-radius:var(--radius-sm);min-height:48px}button.ss-primary:disabled,button.ss-primary[aria-disabled=true]{opacity:0.55}button.ss-secondary{background:var(--surface);color:var(--text);border:2px solid var(--text);border-radius:var(--radius-sm);min-height:44px}.ss-tool{background:var(--surface);border:2px solid var(--line);border-radius:var(--radius)}.ss-field input{background:var(--surface);border:2px solid var(--text);border-radius:var(--radius-sm)}.ss-field input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}.ladder{border-left:3px solid var(--ladder-rule);padding-left:1rem}.ladder-step{font-variant-numeric:tabular-nums}table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:0.6rem 0.75rem}thead{border-bottom:2px solid var(--text)}tbody tr:nth-child(even){background:var(--surface-alt)}@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}";
+//
+// Design: a customs ledger. Cool paper, navy ink, one action blue, the code
+// and the rate set in tabular mono, surfaces separated by tone steps.
+export const recipeStyles: string = `:root{--background:#eef2f7;--surface:#ffffff;--surface-alt:#e3eaf3;--surface-deep:#1d3557;--surface-deep-2:#24466e;--text:#1d3557;--text-strong:#12253c;--text-muted:#4a6079;--on-deep:#f2f6fb;--on-deep-muted:#a9bfd8;--accent:#2b6cb0;--accent-deep:#20568f;--on-accent:#ffffff;--accent-soft:#ddeafa;--accent-line:#9fc0e2;--line:#c9d5e3;--line-strong:#8ba3bd;--ok:#2f855a;--warn:#b7791f;--bad:#c53030;--radius:10px;--radius-sm:7px;--font-text:'Source Sans 3','Source Sans Pro',system-ui,sans-serif;--font-display:'Barlow Semi Condensed','Source Sans 3',system-ui,sans-serif;--font-mono:ui-monospace,'SFMono-Regular','Menlo','Consolas',monospace;--step-display:clamp(2.1rem,4vw,3.3rem);--step-title:1.7rem;--step-heading:1.2rem;--step-body:1.0625rem;--step-small:0.875rem}
+html,body{background:var(--background);color:var(--text);font-family:var(--font-text);line-height:1.6}
+h1,h2,h3,h4{font-family:var(--font-display);font-weight:600;letter-spacing:0;color:var(--text-strong);text-wrap:balance}
+p{text-wrap:pretty}
+a{color:var(--accent);text-underline-offset:2px}
+a:hover{color:var(--accent-deep)}
+::selection{background:var(--accent);color:var(--on-accent)}
+button.ss-primary{background:var(--accent);color:var(--on-accent);border:0;border-radius:var(--radius-sm);min-height:48px;font-weight:600;font-family:var(--font-text)}
+button.ss-primary:hover{background:var(--accent-deep)}
+button.ss-primary:active{background:#1a487a}
+button.ss-primary:disabled,button.ss-primary[aria-disabled=true]{opacity:0.5;cursor:not-allowed}
+button.ss-secondary{background:var(--surface);color:var(--text-strong);border:2px solid var(--line-strong);border-radius:var(--radius-sm);min-height:44px;font-weight:500}
+button.ss-secondary:hover{border-color:var(--accent);color:var(--accent-deep)}
+.ss-tool{background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--radius)}
+.ss-field input,.ss-field select{background:var(--surface);border:1.5px solid var(--line-strong);border-radius:var(--radius-sm);color:var(--text-strong);font-family:inherit}
+.ss-field input:focus-visible,.ss-field select:focus-visible{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+.ss-code{font-family:var(--font-mono);font-variant-numeric:tabular-nums;letter-spacing:0.01em}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:0.55rem 0.75rem}
+thead{border-bottom:2px solid var(--text-strong)}
+tbody tr+tr{border-top:1px solid var(--line)}
+tbody tr:nth-child(even){background:var(--surface-alt)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+`;
