@@ -82,6 +82,7 @@ export function HtsSearchTool({ t, id, headline, lead, hint, examples }: {
     : null;
 
   return (
+    <div id="tool-support" data-capability="hts-search-dataset-query" data-operation="dataset-query">
     <ToolFrame
       id={id}
       label={t.resultsLabel}
@@ -204,6 +205,7 @@ export function HtsSearchTool({ t, id, headline, lead, hint, examples }: {
         ) : null
       }
     />
+    </div>
   );
 }
 

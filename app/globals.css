@@ -1,6 +1,9 @@
 @import "tailwindcss";
 @import "./frame-theme.css";
 
+/* In-body prose links read as links on their own (link-in-text-block). */
+a[data-prose-link] { text-decoration: underline; text-underline-offset: 2px; }
+
 /* This site's stylesheet. It is the site's own file: its engineer writes the
    look here (the :root colour, font, radius and motion values, the base
    styles, anything else). The geometry is the platform's: app/frame.css
@@ -62,7 +65,7 @@
 .ss-footer{background:var(--surface-deep);color:var(--on-deep)}
 .ss-footer a{color:var(--on-deep);text-decoration:none;padding:0.2rem 0;display:inline-block}
 .ss-footer a:hover{color:#fff;text-decoration:underline}
-.ss-footer h3{color:var(--on-deep);font-size:var(--step-small);text-transform:uppercase;letter-spacing:0.06em}
+.ss-footer :is(h2,h3){color:var(--on-deep);font-size:var(--step-small);text-transform:uppercase;letter-spacing:0.06em}
 .ss-footer-small{color:var(--on-deep-muted);font-size:var(--step-small)}
 
 /* Hero + tool */

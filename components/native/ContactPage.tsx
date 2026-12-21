@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Section } from "@/components/Layout";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { loadPage } from "@/lib/content";
-import { Page } from "@/components/native/Body";
+import { siteConfig } from "@/lib/site-config";
 
 type ContactContent = {
   title: string;
@@ -65,11 +65,12 @@ export default function ContactPage() {
   const rest = content.sections.filter((s) => s.id !== "form" && s.id !== "what-to-send");
 
   return (
-    <Page content={content}>
+    <>
+      <SiteHeader config={siteConfig} />
       <main id="main" className="page">
         <div className="page-head">
           <h1>{content.h1}</h1>
-          {content.heroText ? <p className="page-lede">{content.heroText}</p> : null}
+          {content.heroText ? <p className="page-lede">{renderCopy(content.heroText)}</p> : null}
         </div>
         {what ? (
           <Section id={what.id} title={what.title}>
@@ -77,7 +78,7 @@ export default function ContactPage() {
           </Section>
         ) : null}
         {form ? (
-          <Section id="contact-form" title={form.title}>
+          <Section id={form.id} title={form.title}>
             <SectionBody body={form.body} />
             <form className="contact-form" data-shipsite-contact onSubmit={submit}>
               <label className="contact-field">
@@ -106,8 +107,25 @@ export default function ContactPage() {
           <a className="btn-primary" href="/">Back to the HTS lookup</a>
         </div>
       </main>
-    </Page>
+      <SiteFooter config={siteConfig} />
+    </>
   );
 }
 
-export { SiteHeader, SiteFooter };
+
+function renderCopy(value: string) {
+  const text = String(value ?? "");
+  const chunks = text.split(/(\*\*[^*]+\*\*|\[[^\]]+\]\([^)\s]+\))/g);
+  return chunks.map((chunk, index) => {
+    const bold = /^\*\*([^*]+)\*\*$/.exec(chunk);
+    if (bold) return <strong key={index}>{bold[1]}</strong>;
+    const link = /^\[([^\]]+)\]\(([^)\s]+)\)$/.exec(chunk);
+    if (!link) return chunk;
+    const label = link[1];
+    const href = link[2];
+    if (href.startsWith("https://")) {
+      return <a key={index} href={href} data-prose-link="" rel="nofollow noopener" target="_blank">{label}</a>;
+    }
+    return <a key={index} href={href} data-prose-link="">{label}</a>;
+  });
+}

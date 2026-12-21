@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import content from "@/content/pricing.json";
-import { Faq, Plans, Section } from "@/components/Layout";
+import { Faq, PlanCard, Plans, Section } from "@/components/Layout";
+import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import { loadPage } from "@/lib/content";
-import { Page } from "./Body";
+import { siteConfig } from "@/lib/site-config";
 
 export const metadata: Metadata = {
   title: content.title,
@@ -19,18 +20,17 @@ export default function PricingPage() {
   const rest = content.sections.filter((s) => s.id !== "plans" && s.id !== "payments");
 
   const features = (tier: string): readonly string[] => {
-    const card = plans?.cards?.find((c) => c.tier === tier);
-    if (card) return card.features;
-    const item = plans?.items?.find((i) => i.tier === tier);
-    return item ? item.features ?? [item.body] : [];
+    const item = plans?.items?.find((i) => i.title.toLowerCase() === tier);
+    return item ? [item.body] : [];
   };
 
   return (
-    <Page content={content}>
+    <>
+      <SiteHeader config={siteConfig} />
       <main id="main" className="page">
         <div className="page-head">
           <h1>{content.h1}</h1>
-          {content.heroText ? <p className="page-lede">{content.heroText}</p> : null}
+          {content.heroText ? <p className="page-lede">{renderCopy(content.heroText)}</p> : null}
         </div>
 
         {plans ? (
@@ -59,7 +59,7 @@ export default function PricingPage() {
                 action={
                   // Free-first launch: no checkout yet — the plan stays readable,
                   // buying opens with the payment launch.
-                  <span className="ss-button ss-button-primary" data-shipsite-coming-soon={tier}>
+                  <span className="ss-button ss-button-primary" data-shipsite-coming-soon="pro">
                     Coming soon
                   </span>
                 }
@@ -71,7 +71,7 @@ export default function PricingPage() {
                 billing="month"
                 features={features("studio")}
                 action={
-                  <span className="ss-button ss-button-primary" data-shipsite-coming-soon={tier}>
+                  <span className="ss-button ss-button-primary" data-shipsite-coming-soon="studio">
                     Coming soon
                   </span>
                 }
@@ -84,7 +84,7 @@ export default function PricingPage() {
                 billing="year"
                 features={features("pro")}
                 action={
-                  <span className="ss-button ss-button-primary" data-shipsite-coming-soon={tier}>
+                  <span className="ss-button ss-button-primary" data-shipsite-coming-soon="pro">
                     Coming soon
                   </span>
                 }
@@ -97,7 +97,7 @@ export default function PricingPage() {
                 billing="year"
                 features={features("studio")}
                 action={
-                  <span className="ss-button ss-button-primary" data-shipsite-coming-soon={tier}>
+                  <span className="ss-button ss-button-primary" data-shipsite-coming-soon="studio">
                     Coming soon
                   </span>
                 }
@@ -112,11 +112,11 @@ export default function PricingPage() {
 
         {payments ? (
           <Section id="payments" title={payments.title}>
-            <p>{payments.body}</p>
+            <p>{renderCopy(payments.body)}</p>
             {payments.items?.length ? (
               <ul>
-                {payments.items.map((i) => (
-                  <li key={i.title ?? i}>{i.title ? `${i.title}: ${i.body}` : i}</li>
+                {payments.items.map((i, index) => (
+                  <li key={index}>{i.title ? `${i.title}: ${i.body}` : String(i)}</li>
                 ))}
               </ul>
             ) : null}
@@ -125,7 +125,7 @@ export default function PricingPage() {
 
         {rest.map((s) => (
           <Section key={s.id} id={s.id} title={s.title}>
-            <p>{s.body}</p>
+            <p>{renderCopy(s.body)}</p>
           </Section>
         ))}
 
@@ -141,6 +141,25 @@ export default function PricingPage() {
           </a>
         </div>
       </main>
-    </Page>
+      <SiteFooter config={siteConfig} />
+    </>
   );
+}
+
+
+function renderCopy(value: string) {
+  const text = String(value ?? "");
+  const chunks = text.split(/(\*\*[^*]+\*\*|\[[^\]]+\]\([^)\s]+\))/g);
+  return chunks.map((chunk, index) => {
+    const bold = /^\*\*([^*]+)\*\*$/.exec(chunk);
+    if (bold) return <strong key={index}>{bold[1]}</strong>;
+    const link = /^\[([^\]]+)\]\(([^)\s]+)\)$/.exec(chunk);
+    if (!link) return chunk;
+    const label = link[1];
+    const href = link[2];
+    if (href.startsWith("https://")) {
+      return <a key={index} href={href} data-prose-link="" rel="nofollow noopener" target="_blank">{label}</a>;
+    }
+    return <a key={index} href={href} data-prose-link="">{label}</a>;
+  });
 }

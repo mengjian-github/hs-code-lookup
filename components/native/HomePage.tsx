@@ -16,7 +16,7 @@ export default function HomePage() {
       <main id="main" className="page page-home">
         <section className="page-head page-head-tool">
           <h1>{content.h1}</h1>
-          {content.heroText ? <p className="page-lede">{content.heroText}</p> : null}
+          {content.heroText ? <p className="page-lede">{renderCopy(content.heroText)}</p> : null}
         </section>
 
         <HtsSearchTool
@@ -34,7 +34,7 @@ export default function HomePage() {
               {examples.items.map((item) => (
                 <li key={item.title}>
                   <strong>{item.title}</strong>
-                  <p>{item.body}</p>
+                  <p>{renderCopy(item.body)}</p>
                 </li>
               ))}
             </ul>
@@ -57,7 +57,7 @@ export default function HomePage() {
                 <tbody>
                   {aboutThisSite.table.rows.map((row, i) => (
                     <tr key={i}>
-                      {row.map((cell, j) => (
+                      {row.cells.map((cell, j) => (
                         <td key={j}>{cell}</td>
                       ))}
                     </tr>
@@ -68,17 +68,36 @@ export default function HomePage() {
           ) : null}
         </Section>
 
-        <Faq items={content.faq} />
+        {content.faq?.length ? <Faq items={content.faq} /> : null}
 
-        <Closing>
-          <h2>{closing.title}</h2>
-          <p>{closing.body}</p>
-          <p className="closing-actions">
+        <Closing
+          id="closing"
+          title={closing.title}
+          line={closing.body}
+          action={
             <a className="ss-button" href="#hts-search">{t.navCta ?? "Search codes now"}</a>
-          </p>
-        </Closing>
+          }
+        />
       </main>
-      <SiteFooter />
+      <SiteFooter config={siteConfig} />
     </>
   );
+}
+
+
+function renderCopy(value: string) {
+  const text = String(value ?? "");
+  const chunks = text.split(/(\*\*[^*]+\*\*|\[[^\]]+\]\([^)\s]+\))/g);
+  return chunks.map((chunk, index) => {
+    const bold = /^\*\*([^*]+)\*\*$/.exec(chunk);
+    if (bold) return <strong key={index}>{bold[1]}</strong>;
+    const link = /^\[([^\]]+)\]\(([^)\s]+)\)$/.exec(chunk);
+    if (!link) return chunk;
+    const label = link[1];
+    const href = link[2];
+    if (href.startsWith("https://")) {
+      return <a key={index} href={href} data-prose-link="" rel="nofollow noopener" target="_blank">{label}</a>;
+    }
+    return <a key={index} href={href} data-prose-link="">{label}</a>;
+  });
 }
