@@ -1,0 +1,41 @@
+{
+  "title": "Refund Policy — Hs Code Lookup",
+  "description": "Refunds and cancellation for Pro and Studio subscriptions: cancel anytime, what happens to the current period, and how to ask for a refund.",
+  "h1": "Refund Policy",
+  "heroText": "Pro and Studio subscriptions can be cancelled at any time from your account, and refunds are handled directly with the site's owner rather than a ticket queue.",
+  "ctas": [
+    {
+      "label": "See the plans",
+      "href": "/pricing/",
+      "primary": false
+    },
+    {
+      "label": "Request a refund",
+      "href": "/contact/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "cancelling",
+      "title": "Cancelling",
+      "body": "Cancel at any time from your account settings. Your paid features remain active until the end of the period you have paid for — the rest of a monthly month or the rest of a yearly year — and the account then returns to the free tier. Cancelling stops future charges; it does not by itself refund the current period."
+    },
+    {
+      "id": "refunds",
+      "title": "Refunds",
+      "body": "If a charge was made in error, or the paid plan does not work for you, write through the [contact page](/contact/) with the plan name, the charge date and the email on the account. Refunds are assessed case by case and issued through Stripe to the original payment method. The $1 first-month offer for new Pro customers can be cancelled during that first month at no further cost."
+    },
+    {
+      "id": "disputes",
+      "title": "If something goes wrong",
+      "body": "Most billing problems are fixed fastest by a message to the owner. If a charge is disputed with your bank before the site has been contacted, the subscription is closed to prevent a second charge while the dispute is resolved."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Refund Policy",
+    "url": "https://hscode-lookup.com/refund/"
+  }
+}

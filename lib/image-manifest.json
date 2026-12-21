@@ -1,0 +1,142 @@
+{
+  "/images/home-hero.png": {
+    "width": 1880,
+    "height": 1058,
+    "variants": [
+      {
+        "src": "/images/derived/home-hero.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/home-hero.w960.avif",
+        "width": 960,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/home-hero.w1440.avif",
+        "width": 1440,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/home-hero.w480.webp",
+        "width": 480,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/home-hero.w960.webp",
+        "width": 960,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/home-hero.w1440.webp",
+        "width": 1440,
+        "format": "webp"
+      }
+    ]
+  },
+  "/images/official/og-1.png": {
+    "width": 1200,
+    "height": 630,
+    "variants": [
+      {
+        "src": "/images/derived/official/og-1.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/official/og-1.w960.avif",
+        "width": 960,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/official/og-1.w480.webp",
+        "width": 480,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/official/og-1.w960.webp",
+        "width": 960,
+        "format": "webp"
+      }
+    ]
+  },
+  "/images/official/og-2.png": {
+    "width": 128,
+    "height": 128,
+    "variants": [
+      {
+        "src": "/images/derived/official/og-2.w128.avif",
+        "width": 128,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/official/og-2.w128.webp",
+        "width": 128,
+        "format": "webp"
+      }
+    ]
+  },
+  "/images/official/og-3.jpg": {
+    "width": 1200,
+    "height": 630,
+    "variants": [
+      {
+        "src": "/images/derived/official/og-3.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/official/og-3.w960.avif",
+        "width": 960,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/official/og-3.w480.webp",
+        "width": 480,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/official/og-3.w960.webp",
+        "width": 960,
+        "format": "webp"
+      }
+    ]
+  },
+  "/images/site-atmosphere.png": {
+    "width": 1880,
+    "height": 1253,
+    "variants": [
+      {
+        "src": "/images/derived/site-atmosphere.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/site-atmosphere.w960.avif",
+        "width": 960,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/site-atmosphere.w1440.avif",
+        "width": 1440,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/site-atmosphere.w480.webp",
+        "width": 480,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/site-atmosphere.w960.webp",
+        "width": 960,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/site-atmosphere.w1440.webp",
+        "width": 1440,
+        "format": "webp"
+      }
+    ]
+  }
+}

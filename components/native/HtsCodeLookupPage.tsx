@@ -1,0 +1,82 @@
+import { Section, Closing, Points, Faq } from "@/components/Layout";
+import { HtsSearchTool } from "./HtsSearchTool";
+import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
+import { readContent } from "@/lib/content";
+import { uiStringsFor } from "@/lib/ui-strings";
+import { siteConfig } from "@/lib/site-config";
+
+const content = readContent("hts-code-lookup");
+
+export default function HtsCodeLookupPage() {
+  const t = uiStringsFor("en");
+  const [toolSupport, usVsInternational, workedExample, closing] = content.sections;
+  return (
+    <>
+      <SiteHeader config={siteConfig} />
+      <main id="main" className="page page-tool">
+        <section className="page-head page-head-tool">
+          <h1>{content.h1}</h1>
+          {content.heroText ? <p className="page-lede">{renderCopy(content.heroText)}</p> : null}
+        </section>
+
+        <HtsSearchTool
+          id="hts-search"
+          t={t}
+          headline={toolSupport.title}
+          lead={toolSupport.body}
+          examples={["insulated travel mug", "8419.11", "fresh apples"]}
+        />
+
+        <Section id={usVsInternational.id} title={usVsInternational.title}>
+          <p>{usVsInternational.body}</p>
+          {usVsInternational.items?.length ? (
+            <Points items={usVsInternational.items} />
+          ) : null}
+        </Section>
+
+        <Section id={workedExample.id} title={workedExample.title}>
+          <p>{workedExample.body}</p>
+          {workedExample.items?.length ? (
+            <ol className="ss-steps">
+              {workedExample.items.map((step) => (
+                <li key={step.title}>
+                  <strong>{step.title}</strong>
+                  <p>{renderCopy(step.body)}</p>
+                </li>
+              ))}
+            </ol>
+          ) : null}
+        </Section>
+
+        {content.faq?.length ? <Faq items={content.faq} /> : null}
+
+        <Closing
+          title={closing.title}
+          line={closing.body}
+          action={
+            <a className="ss-button" href="#hts-search">{t.homeCta ?? "Search codes now"}</a>
+          }
+        />
+      </main>
+      <SiteFooter config={siteConfig} />
+    </>
+  );
+}
+
+
+function renderCopy(value: string) {
+  const text = String(value ?? "");
+  const chunks = text.split(/(\*\*[^*]+\*\*|\[[^\]]+\]\([^)\s]+\))/g);
+  return chunks.map((chunk, index) => {
+    const bold = /^\*\*([^*]+)\*\*$/.exec(chunk);
+    if (bold) return <strong key={index}>{bold[1]}</strong>;
+    const link = /^\[([^\]]+)\]\(([^)\s]+)\)$/.exec(chunk);
+    if (!link) return chunk;
+    const label = link[1];
+    const href = link[2];
+    if (href.startsWith("https://")) {
+      return <a key={index} href={href} data-prose-link="" rel="nofollow noopener" target="_blank">{label}</a>;
+    }
+    return <a key={index} href={href} data-prose-link="">{label}</a>;
+  });
+}

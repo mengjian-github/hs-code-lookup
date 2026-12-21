@@ -1,0 +1,16 @@
+{
+  "name": "Hs Code Lookup",
+  "short_name": "Hs Code Lookup",
+  "description": "Search official USITC data in your browser: find HS 6-digit and US HTS 10-digit codes by product or code, with source links and revision date. No sign-up.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#f6f1e6",
+  "theme_color": "#f6f1e6",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

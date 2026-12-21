@@ -1,0 +1,91 @@
+{
+  "title": "Contact Hs Code Lookup",
+  "description": "Write to the site about a wrong result, a missing feature, a billing question or a data correction. No forms to sign up for.",
+  "h1": "Contact",
+  "heroText": "Use the message form below. It reaches the site's owner directly, and every message is read.",
+  "ctas": [
+    {
+      "label": "Back to the lookup",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-to-write",
+      "title": "What to write about",
+      "body": "A result from the lookup that looks wrong, a code or product you could not find, a feature that is missing, a question about your Pro or Studio subscription, or a privacy request. The table says what to include so a message can be acted on.",
+      "table": {
+        "caption": "Message kinds and what to include",
+        "columns": [
+          "Subject",
+          "What to include"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "A wrong or doubtful result",
+              "The code you searched or the keyword you typed, the row the tool returned, and the result you expected"
+            ],
+            "status": "working",
+            "observedAt": "2026-12-21",
+            "sourceUrl": "https://hscode-lookup.com/contact/"
+          },
+          {
+            "cells": [
+              "A missing code or product",
+              "The product description and, if you have one, the code or chapter you expected"
+            ],
+            "status": "working",
+            "observedAt": "2026-12-21",
+            "sourceUrl": "https://hscode-lookup.com/contact/"
+          },
+          {
+            "cells": [
+              "Billing or subscription",
+              "The plan name, the date of the charge and the email on the account"
+            ],
+            "status": "working",
+            "observedAt": "2026-12-21",
+            "sourceUrl": "https://hscode-lookup.com/contact/"
+          },
+          {
+            "cells": [
+              "Privacy or deletion",
+              "What you would like removed and any account email"
+            ],
+            "status": "working",
+            "observedAt": "2026-12-21",
+            "sourceUrl": "https://hscode-lookup.com/contact/"
+          },
+          {
+            "cells": [
+              "Feature suggestion",
+              "What you were trying to do and what would have helped"
+            ],
+            "status": "working",
+            "observedAt": "2026-12-21",
+            "sourceUrl": "https://hscode-lookup.com/contact/"
+          }
+        ],
+        "lastCheckedAt": "2026-12-21"
+      }
+    },
+    {
+      "id": "expect",
+      "title": "What to expect",
+      "body": "Messages are answered by one person, so replies are not instant; most get a response within a few days. Corrections to code data are checked against the published USITC tariff schedule before any change is made."
+    },
+    {
+      "id": "cannot-help",
+      "title": "What this site cannot help with",
+      "body": "Hs Code Lookup is a search tool over published data, not a customs consultancy. It does not give binding classification advice and cannot tell you which duty rate applies to your shipment. For a ruling you can rely on legally, request a binding ruling from U.S. Customs and Border Protection through [CROSS](https://rulings.cbp.gov/), or work with a licensed customs broker. Questions about a specific import should also go there."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Contact",
+    "url": "https://hscode-lookup.com/contact/"
+  }
+}

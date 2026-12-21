@@ -1,0 +1,9 @@
+.cache/
+shots/
+node_modules/
+dist/
+.next/
+*.log
+.DS_Store
+.env*
+.vercel

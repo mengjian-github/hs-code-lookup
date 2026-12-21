@@ -1,0 +1,41 @@
+{
+  "title": "Terms of Service — Hs Code Lookup",
+  "description": "Terms for using Hs Code Lookup: what the tool is for, what it does not guarantee, and the terms that apply to Pro and Studio subscriptions.",
+  "h1": "Terms of Service",
+  "heroText": "Short terms, written to be read: what this site is, what it is not, and what applies if you take a paid plan.",
+  "ctas": [
+    {
+      "label": "Read the refund policy",
+      "href": "/refund/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-this-is",
+      "title": "What this site is",
+      "body": "Hs Code Lookup is an independent reference site that helps you find HTS codes in the U.S. Harmonized Tariff Schedule. It is unofficial and is not affiliated with, endorsed by or connected to the U.S. International Trade Commission, U.S. Customs and Border Protection, or any other government body or commercial provider. Data shown comes from the published USITC tariff schedule with its revision date; the international six-digit HS headings and the ten-digit US extensions are shown as separate layers."
+    },
+    {
+      "id": "no-guarantee",
+      "title": "No classification guarantee",
+      "body": "A search result is a starting point for customs classification, not a determination. The site does not guarantee that any code is the correct one for your goods, does not calculate duty, and cannot accept liability for a shipment declared on the strength of a result here. For a legally binding classification, request a ruling from [CBP CROSS](https://rulings.cbp.gov/) or consult a licensed customs broker."
+    },
+    {
+      "id": "paid-plans",
+      "title": "Paid plans",
+      "body": "Pro and Studio are monthly or yearly subscriptions billed through Stripe, with Google sign-in for the account. Plan features and limits are those shown on the [pricing page](/pricing/) when you subscribe. You can cancel at any time; cancelling keeps paid features until the end of the current period. Refunds follow the [refund policy](/refund/). Abuse of the export feature, automated scraping of the site, or resale of its data as your own service are grounds to end an account."
+    },
+    {
+      "id": "changes",
+      "title": "Changes",
+      "body": "The underlying tariff schedule changes when the USITC revises it, and this site updates with it. These terms may also be updated; the version in force is the one published here. Continued use of the site after a change means you accept it."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Terms of Service",
+    "url": "https://hscode-lookup.com/terms/"
+  }
+}

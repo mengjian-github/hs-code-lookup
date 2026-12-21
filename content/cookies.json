@@ -1,0 +1,30 @@
+{
+  "title": "Cookie Policy — Hs Code Lookup",
+  "description": "Cookie Policy for Hs Code Lookup: data practices, commitments, and how to reach the operator.",
+  "h1": "Cookie Policy",
+  "heroText": "This page states the cookie policy for Hs Code Lookup. Practices change only after this page is updated.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "cookies",
+      "title": "Cookies",
+      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever added, this page will state which ones, why, and how to refuse them before they are set."
+    },
+    {
+      "id": "no-tracking",
+      "title": "No tracking, no profiles",
+      "body": "The site does not run advertising networks, analytics trackers or social pixels, and does not build profiles of visitors. Nothing about your searches leaves your device, so there is nothing to follow you across the web."
+    },
+    {
+      "id": "paid-accounts",
+      "title": "Signed-in accounts",
+      "body": "If you sign in to a Pro or Studio plan, your sign-in session is kept so you stay logged in, and billing runs on Stripe under its own privacy terms. Cookie questions about a paid account go through the [contact page](/contact/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Cookie Policy",
+    "dateModified": "2026-12-21"
+  }
+}

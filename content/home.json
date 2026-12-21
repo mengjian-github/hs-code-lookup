@@ -1,0 +1,208 @@
+{
+  "title": "Hs Code Lookup — Free 6-Digit & 10-Digit Search",
+  "description": "Free HS code lookup in your browser: search official USITC tariff data by product or code, get 6-digit HS and 10-digit HTS matches with hierarchy, duty rates and sources.",
+  "h1": "HS Code Lookup",
+  "heroText": "Type a product name or a code and get every matching row from the official USITC tariff schedule, right in your browser. Nothing is uploaded, no account is needed, and every row carries its official description, its place in the hierarchy, and a link back to the source. For the full United States [HTS code lookup](/hts-code-lookup/) with ten-digit statistical extensions, that page runs the same search preset for US tariffs.",
+  "ctas": [
+    {
+      "label": "Search codes now",
+      "href": "/hts-code-lookup/",
+      "primary": true
+    },
+    {
+      "label": "See what Pro adds",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "tool-support",
+      "title": "What one search gives you",
+      "body": "One box handles both ways people look a code up: a product phrase like \"cotton t-shirt\" or a code with its leading zeroes and dots kept exactly as written. Every match comes back as a row you can read, check and take with you.",
+      "items": [
+        {
+          "title": "Official data, dated",
+          "body": "The search runs over the Harmonized Tariff Schedule of the United States as published by the US International Trade Commission. This site tracks the current revision — Revision 24, released 12/07/2026 — and shows the revision date on results. [Check the official release list](https://hts.usitc.gov/download/archive?release=2024HTSRev4)."
+        },
+        {
+          "title": "The full hierarchy",
+          "body": "A result shows its chapter, heading and subheading path, not a bare number, so 6109.10.00 reads as chapter 61 → heading 6109 (knitted apparel) → 6109.10 (of cotton) → the ten-digit statistical line."
+        },
+        {
+          "title": "Chapter notes in context",
+          "body": "Section and chapter notes decide which heading applies, so a match is shown together with the note references that govern it rather than as an isolated line."
+        },
+        {
+          "title": "Duty rate and sources",
+          "body": "Each tariff line carries its general duty rate, its special program rates, and a link to the official USITC page it came from, with the date the row was checked."
+        },
+        {
+          "title": "Copy and export",
+          "body": "Copy a single code with its leading zeroes intact, or export every matched row as a CSV for your customs paperwork."
+        },
+        {
+          "title": "Runs locally",
+          "body": "The dataset is loaded into your browser and the search happens on your device. No file, query or result is uploaded, stored or tracked."
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "title": "Real codes from the current revision",
+      "body": "These rows were pulled from the official schedule and are shown the way the tool returns them. The last row is labeled Unconfirmed because only third-party sources agree on it so far.",
+      "table": {
+        "caption": "Example HTS rows, 2026 HTS Revision 24",
+        "columns": [
+          "Code",
+          "Description",
+          "General duty rate",
+          "Status"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "6109.10.00",
+              "T-shirts, singlets and tank tops, knitted, of cotton",
+              "16.5% (Free under listed trade programs)",
+              "working"
+            ],
+            "status": "working",
+            "recordKey": "hts-6109-10-00",
+            "evidenceRefs": [
+              "ev_298"
+            ],
+            "observedAt": "2026-12-21",
+            "sourceUrl": "https://hts.usitc.gov/reststop/search?keyword=6109.10.00"
+          },
+          {
+            "cells": [
+              "0901",
+              "Coffee, whether or not roasted or decaffeinated; coffee husks and skins; coffee substitutes containing coffee",
+              "Heading — rate set at the ten-digit lines below it",
+              "working"
+            ],
+            "status": "working",
+            "recordKey": "hts-0901-heading",
+            "evidenceRefs": [
+              "ev_308",
+              "ev_305"
+            ],
+            "observedAt": "2026-12-21",
+            "sourceUrl": "https://hts.usitc.gov/reststop/search?keyword=coffee+extract"
+          },
+          {
+            "cells": [
+              "2101.11",
+              "Instant coffee, not flavored (extracts, essences and concentrates of coffee)",
+              "Free",
+              "working"
+            ],
+            "status": "working",
+            "recordKey": "hts-2101-11",
+            "evidenceRefs": [
+              "ev_311"
+            ],
+            "observedAt": "2026-12-21",
+            "sourceUrl": "https://hts.usitc.gov/reststop/file?release=2026HTSRev18&filename=Chapter+21"
+          },
+          {
+            "cells": [
+              "8471.30.01",
+              "Portable automatic data processing machines, not over 10 kg, with CPU, keyboard and display",
+              "Free",
+              "unconfirmed"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "hts-8471-30-01",
+            "evidenceRefs": [
+              "ev_313"
+            ],
+            "observedAt": "2026-12-21",
+            "sourceUrl": "https://www.shipnerd.com/support/freight-class/shipping-codes/machinery-appliance/nuclear-reactor-boiler/automatic-data-processing-machines-units-magnetic-optical-readers-transcribing-media-coded-nesoi-168471/portable-automatic-data-processing-machines-at-least-central-unit-keyboard-display-16847130/port-dgtl-adp-mach-lt-at-least-cpu-kbrd-dsply-168471300100"
+          }
+        ],
+        "lastCheckedAt": "2026-12-21"
+      }
+    },
+    {
+      "id": "about-this-site",
+      "title": "What this site is",
+      "body": "Hs Code Lookup is an independent, unofficial reference for the harmonized system of tariff names and codes. It is run by its owner, reads only the published USITC data, and never fills a gap with a guess: a search with no match says so plainly. A returned code is a starting point, not a legal classification — the importer of record is responsible for the final ruling."
+    },
+    {
+      "id": "closing",
+      "title": "Start a lookup",
+      "body": "One line, one search, and the code you need is on screen."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is this the official USITC site?",
+      "answer": "No. This is an unofficial tool built on the official Harmonized Tariff Schedule files the USITC publishes for download. Every result links back to the official source so you can verify the code where it is published, and the schedule's own section and chapter notes govern how any code is applied."
+    },
+    {
+      "question": "What is the difference between a 6-digit HS code and a 10-digit HTS code?",
+      "answer": "The first six digits are the international harmonized system code, shared by every country that uses the system. The United States extends codes to ten digits for its own tariff and statistical reporting. Search by product or six-digit code to see both layers, with the US ten-digit extension shown apart."
+    },
+    {
+      "question": "Does it cost anything to search?",
+      "answer": "Every search on this site is free and anonymous, with no sign-up. Paid plans add larger exports and saved searches; the [pricing page](/pricing/) lists what each one buys."
+    },
+    {
+      "question": "Do you keep my searches or files?",
+      "answer": "No. The schedule data loads into your browser and the search runs on your device, so nothing you type is sent to this site's server, stored, or tracked. If a result looks wrong or a feature is missing, tell us through the [contact page](/contact/) — include the term or code you searched."
+    },
+    {
+      "question": "Can the site tell me the right code for my product?",
+      "answer": "It finds the candidate codes and shows the official descriptions, hierarchy and notes you need to choose between them, but it does not classify products and does not guarantee any code. Ambiguous cases can be judged only against the full product details and, where needed, a binding ruling from Customs."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Hs Code Lookup",
+        "url": "https://hscode-lookup.com/",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Any (web browser)",
+        "description": "Free browser-side search over the official USITC Harmonized Tariff Schedule: find HS 6-digit and US HTS 10-digit codes by product or code, with hierarchy, duty rates and source links.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is this the official USITC site?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. This is an unofficial tool built on the official Harmonized Tariff Schedule files the USITC publishes for download. Every result links back to the official source, and the schedule's own section and chapter notes govern how any code is applied."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the difference between a 6-digit HS code and a 10-digit HTS code?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The first six digits are the international harmonized system code shared by every country that uses it; the United States extends codes to ten digits for its own tariff and statistical reporting. The US ten-digit extension is shown apart from the international six-digit layer."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does it cost anything to search?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Every search on this site is free and anonymous, with no sign-up. Paid plans add larger exports and saved searches."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

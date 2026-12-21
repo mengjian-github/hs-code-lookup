@@ -1,0 +1,101 @@
+@import "tailwindcss";
+@import "./frame-theme.css";
+
+/* In-body prose links read as links on their own (link-in-text-block). */
+a[data-prose-link] { text-decoration: underline; text-underline-offset: 2px; }
+
+/* This site's stylesheet. It is the site's own file: its engineer writes the
+   look here (the :root colour, font, radius and motion values, the base
+   styles, anything else). The geometry is the platform's: app/frame.css
+   (imported first, by app/layout.tsx and components/Layout.tsx) sets the
+   page's lines, the spacing and type scale and the control sizes, and the
+   line above adds its names beside Tailwind's own (p-group, gap-related,
+   text-2, max-w-content; app/frame-theme.css lists them). The block below names Tailwind colour and
+   radius utilities after the site's CSS variables (bg-accent → var(--accent),
+   rounded-control → var(--radius-control), …); a variable the site does not
+   define paints nothing. Rename, extend or delete it as the design needs. */
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-alt: var(--surface-alt);
+  --color-foreground: var(--text);
+  --color-muted: var(--text-muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-on-accent: var(--on-accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-line: var(--accent-line);
+  --color-secondary: var(--secondary);
+  --color-secondary-ink: var(--secondary-ink);
+  --color-secondary-soft: var(--secondary-soft);
+  --color-secondary-line: var(--secondary-line);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --color-bad: var(--bad);
+  --color-ok-ink: var(--ok-ink);
+  --color-warn-ink: var(--warn-ink);
+  --color-bad-ink: var(--bad-ink);
+  --color-ok-soft: var(--ok-soft);
+  --color-warn-soft: var(--warn-soft);
+  --color-bad-soft: var(--bad-soft);
+  --color-ok-line: var(--ok-line);
+  --color-warn-line: var(--warn-line);
+  --color-bad-line: var(--bad-line);
+
+  --radius-panel: var(--radius);
+  --radius-control: var(--radius-control);
+}
+
+/* ---------- Hs Code Lookup: the ledger look (tokens come from the recipe) ---------- */
+
+/* Chrome */
+.ss-header{background:var(--surface);border-bottom:1px solid var(--line)}
+.ss-brand{color:var(--text-strong);text-decoration:none;font-family:var(--font-display);font-weight:600}
+.ss-brand-mark svg{display:block}
+.ss-header-nav a,.ss-header-drawer a,.ss-header-drop a{color:var(--text);text-decoration:none;padding:0.45rem 0.2rem;border-radius:var(--radius-sm)}
+.ss-header-nav a:hover,.ss-header-drawer a:hover,.ss-header-drop a:hover{color:var(--accent-deep);background:var(--accent-soft)}
+.ss-header-nav a[aria-current="page"]{color:var(--accent-deep);font-weight:600}
+.ss-header-menu summary,.ss-header-group summary{color:var(--text);cursor:pointer;list-style:none;min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:var(--radius-sm)}
+.ss-header-menu summary:hover,.ss-header-group summary:hover{background:var(--accent-soft)}
+.ss-header-menu[open] summary,.ss-header-group[open] summary{background:var(--accent-soft);color:var(--accent-deep)}
+.ss-header-drawer,.ss-header-drop{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 10px 30px rgba(18,37,60,0.14);padding:0.5rem;display:flex;flex-direction:column;gap:0.15rem}
+.ss-header-cta{background:var(--accent);color:var(--on-accent);border:0;border-radius:var(--radius-sm);min-height:44px;padding:0.35rem 1rem;font-weight:600;font-family:var(--font-text);text-decoration:none;display:inline-flex;align-items:center}
+.ss-header-cta:hover{background:var(--accent-deep);color:var(--on-accent)}
+.ss-footer{background:var(--surface-deep);color:var(--on-deep)}
+.ss-footer a{color:var(--on-deep);text-decoration:none;padding:0.2rem 0;display:inline-block}
+.ss-footer a:hover{color:#fff;text-decoration:underline}
+.ss-footer :is(h2,h3){color:var(--on-deep);font-size:var(--step-small);text-transform:uppercase;letter-spacing:0.06em}
+.ss-footer-small{color:var(--on-deep-muted);font-size:var(--step-small)}
+
+/* Hero + tool */
+.ss-hero-head h1{font-size:var(--step-display);line-height:1.08;margin:0 0 0.4rem}
+.ss-hero-lead{color:var(--text-muted);font-size:var(--step-heading);margin:0}
+.ss-tool{padding:1.25rem;box-shadow:0 1px 0 rgba(18,37,60,0.04)}
+.ss-tool-part{padding:0.5rem 0}
+.ss-tool-part + .ss-tool-part{border-top:1px solid var(--line);margin-top:0.75rem;padding-top:1rem}
+.ss-field-label{font-size:var(--step-small);font-weight:600;color:var(--text-strong);display:block;margin-bottom:0.3rem}
+.ss-hint{color:var(--text-muted);font-size:var(--step-small);margin:0.35rem 0 0}
+.ss-error{color:var(--bad);font-size:var(--step-small);font-weight:600;margin:0.35rem 0 0}
+.ss-chips{display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:0.75rem;padding:0;list-style:none}
+.ss-chip{background:var(--surface-alt);border:1px solid var(--line-strong);border-radius:999px;min-height:36px;padding:0.25rem 0.75rem;font-size:var(--step-small);color:var(--text);cursor:pointer}
+.ss-chip:hover{border-color:var(--accent);color:var(--accent-deep);background:var(--accent-soft)}
+.ss-secondary{background:var(--surface);border:2px solid var(--line-strong);border-radius:var(--radius-sm);min-height:44px;padding:0.3rem 0.9rem;font-weight:500;color:var(--text-strong);cursor:pointer}
+.ss-secondary:hover{border-color:var(--accent);color:var(--accent-deep)}
+button.ss-secondary{font-family:var(--font-text)}
+.ss-summary{font-size:var(--step-small);color:var(--text-muted);margin:0.6rem 0 0}
+.ss-result-code{font-family:var(--font-mono);font-variant-numeric:tabular-nums;font-weight:600;color:var(--text-strong);text-decoration:none;white-space:nowrap}
+.ss-result-code:hover{color:var(--accent-deep);text-decoration:underline}
+.ss-source-note{font-size:var(--step-small);color:var(--text-muted);margin:0.75rem 0 0}
+.ss-progress{height:8px;border-radius:999px;background:var(--surface-alt);overflow:hidden}
+.ss-progress>span{display:block;height:100%;background:var(--accent);border-radius:999px;transition:width 0.4s ease}
+
+/* Sections below the first screen */
+.ss-section-title{font-size:var(--step-title);margin:0 0 0.75rem}
+.ss-measure{max-width:62ch}
+.ss-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.25rem}
+.ss-band{background:var(--surface-alt)}
+
+/* Working / progress states */
+.ss-working{display:flex;flex-direction:column;gap:0.5rem;color:var(--text-muted);font-size:var(--step-small)}
+@media (prefers-reduced-motion:reduce){.ss-progress>span{transition:none}}

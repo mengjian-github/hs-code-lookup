@@ -1,0 +1,51 @@
+{
+  "title": "Privacy Policy — Hs Code Lookup",
+  "description": "How Hs Code Lookup handles data: searches run in your browser, nothing is uploaded or tracked, and the data shown comes from published USITC files.",
+  "h1": "Privacy Policy",
+  "heroText": "This site is built so that it can respect your privacy by design: the lookup runs in your browser and the site holds no user data to leak.",
+  "ctas": [
+    {
+      "label": "Read the cookie details",
+      "href": "/cookies/",
+      "primary": false
+    },
+    {
+      "label": "Contact the owner",
+      "href": "/contact/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "local-processing",
+      "title": "Your searches stay in your browser",
+      "body": "The HTS lookup processes everything locally on your device. Product keywords and codes you type are not uploaded, not stored on a server and not tracked. Files you export are built in your browser from the data already on your device."
+    },
+    {
+      "id": "data-source",
+      "title": "Where the data comes from",
+      "body": "The tariff schedule on this site is the published HTS from the U.S. International Trade Commission, with its revision date shown. The site reads only that published data; it does not collect, buy or share information about you or your shipments."
+    },
+    {
+      "id": "accounts",
+      "title": "Paid accounts",
+      "body": "If you subscribe to Pro or Studio, sign-in uses your own Google account and billing is handled by Stripe. The site keeps only what it needs to run your subscription: your account identity, your plan and your saved searches and export history for the period your plan keeps them. Payments are never taken on this site itself."
+    },
+    {
+      "id": "requests",
+      "title": "Privacy requests",
+      "body": "You can ask what is held about a paid account or have it deleted through the [contact page](/contact/). Because free use stores nothing about you, most requests concern paid accounts only. See also the [cookie statement](/cookies/)."
+    },
+    {
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (success or failure and how long it took), never the file, its contents or the text you search for."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Privacy Policy",
+    "url": "https://hscode-lookup.com/privacy/"
+  }
+}
