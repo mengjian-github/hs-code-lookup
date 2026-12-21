@@ -1,0 +1,144 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-21T17:35:10.535Z",
+  "assets": {
+    "/images/home-hero.png": {
+      "path": "/images/home-hero.png",
+      "width": 1880,
+      "height": 1058,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "Photograph of a young girl in a light green shirt leaning over a dark table, arranging scattered blank cards, with a pink-cased tablet and framed photo blurred in the background.",
+      "subjectTags": [
+        "child",
+        "girl",
+        "cards",
+        "table",
+        "tablet",
+        "learning-activity"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 88,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-21T17:35:10.535Z",
+      "sourceEtag": "2130988b70c239dff98b19c55abbc9f7"
+    },
+    "/images/official/og-1.png": {
+      "path": "/images/official/og-1.png",
+      "width": 1200,
+      "height": 630,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "White share image with blue top bar, RevAddress logo and wordmark top-left, large black headline reading 'Geographic Intelligence and Address Verification | RevAddress', and a footer line with 'Locati",
+      "subjectTags": [
+        "og-image",
+        "brand-card",
+        "headline",
+        "logo",
+        "blue-accent",
+        "white-background"
+      ],
+      "composition": "text-heavy-graphic",
+      "textDensity": "heavy",
+      "qualityScore": 92,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "reference-only",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-21T17:35:10.535Z",
+      "sourceEtag": "5ca44602e8eec6b8c63d54fb77cc4d21"
+    },
+    "/images/official/og-2.png": {
+      "path": "/images/official/og-2.png",
+      "width": 128,
+      "height": 128,
+      "orientation": "square",
+      "dominantColors": [],
+      "contentDescription": "Small square icon with a blue gradient background and a white line-art ship or boat symbol centered inside, no text.",
+      "subjectTags": [
+        "icon",
+        "ship",
+        "boat",
+        "blue",
+        "line-art",
+        "glyph"
+      ],
+      "composition": "logo-mark",
+      "textDensity": "none",
+      "qualityScore": 95,
+      "suitableRoles": [
+        "entity-icon",
+        "nav-icon"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-21T17:35:10.535Z",
+      "sourceEtag": "04586ae21e1a7cc6d2d308875b35a609"
+    },
+    "/images/official/og-3.jpg": {
+      "path": "/images/official/og-3.jpg",
+      "width": 1200,
+      "height": 630,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "Text graphic on a dark blue gradient background reading 'Landed Cost Calculator / Import Duty & Landed-Cost Calculator' with a subline about duty base, VAT/GST, and fees by destination.",
+      "subjectTags": [
+        "text-graphic",
+        "duty-calculator",
+        "tariff",
+        "landed-cost",
+        "dark-blue-gradient"
+      ],
+      "composition": "text-heavy-graphic",
+      "textDensity": "heavy",
+      "qualityScore": 85,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "reference-only",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-21T17:35:10.535Z",
+      "sourceEtag": "9084d13540a47a18e68b45c67175830a"
+    },
+    "/images/site-atmosphere.png": {
+      "path": "/images/site-atmosphere.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "Monochrome green 3D render of an abstract geometric sculpture on a pedestal inside a stylized room with angular wall panels and small vent-like details.",
+      "subjectTags": [
+        "3d-render",
+        "abstract-sculpture",
+        "green-monochrome",
+        "geometric",
+        "minimal",
+        "set-design"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 90,
+      "suitableRoles": [
+        "atmospheric-background",
+        "section-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-21T17:35:10.535Z",
+      "sourceEtag": "9e2e97f99d83c04ea2873d0ec2228bf1"
+    }
+  },
+  "vision": {
+    "lastVlmSuccessAt": "2026-12-21T17:35:10.535Z"
+  }
+}

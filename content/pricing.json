@@ -1,0 +1,147 @@
+{
+  "title": "Hs Code Lookup Pricing — Free, Pro and Studio",
+  "description": "Free search with no account. Pro from $1 for the first month, then $9.99/mo. Studio for bulk CSV work. Cancel anytime.",
+  "h1": "Pricing",
+  "heroText": "Hs Code Lookup is free to use for everyday searches, with no account. Pro and Studio add larger exports, saved searches and export history for people who classify goods regularly — importers, brokers and compliance teams.",
+  "ctas": [
+    {
+      "label": "Open the free lookup",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "Choose a plan",
+      "body": "Every paid plan unlocks the same core feature set; the plans differ in how much you can export and keep. Prices are in US dollars.",
+      "items": [
+        {
+          "title": "Free",
+          "body": "Search the full HTS by keyword or code, see hierarchy and official descriptions, copy results. No account, no sign-up."
+        },
+        {
+          "title": "Pro",
+          "body": "No waiting on your device and larger exports for regular users: CSV export up to 5,000 rows per file, 50 saved searches, 90 days of export history."
+        },
+        {
+          "title": "Studio",
+          "body": "For teams moving real volume: CSV export up to 50,000 rows per file, 500 saved searches, 365 days of export history."
+        }
+      ],
+      "table": {
+        "caption": "What differs between Pro and Studio",
+        "columns": [
+          "Pro",
+          "Studio"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "CSV rows per file",
+              "5,000"
+            ],
+            "status": "working",
+            "observedAt": "2026-12-21",
+            "sourceUrl": "https://hscode-lookup.com/pricing/"
+          },
+          {
+            "cells": [
+              "Saved searches",
+              "50"
+            ],
+            "status": "working",
+            "observedAt": "2026-12-21",
+            "sourceUrl": "https://hscode-lookup.com/pricing/"
+          },
+          {
+            "cells": [
+              "Export history",
+              "90 days"
+            ],
+            "status": "working",
+            "observedAt": "2026-12-21",
+            "sourceUrl": "https://hscode-lookup.com/pricing/"
+          },
+          {
+            "cells": [
+              "Monthly price",
+              "$9.99"
+            ],
+            "status": "working",
+            "observedAt": "2026-12-21",
+            "sourceUrl": "https://hscode-lookup.com/pricing/"
+          },
+          {
+            "cells": [
+              "Yearly price",
+              "$99.90"
+            ],
+            "status": "working",
+            "observedAt": "2026-12-21",
+            "sourceUrl": "https://hscode-lookup.com/pricing/"
+          }
+        ],
+        "lastCheckedAt": "2026-12-21"
+      }
+    },
+    {
+      "id": "pro-monthly",
+      "title": "Pro — monthly",
+      "body": "New customers pay $1 for the first month, then $9.99/mo. Cancel anytime. Regular price $9.99/mo, billed monthly."
+    },
+    {
+      "id": "pro-yearly",
+      "title": "Pro — yearly",
+      "body": "$8.33/mo, billed $99.90 yearly — about 17% saved against the monthly plan."
+    },
+    {
+      "id": "studio-monthly",
+      "title": "Studio — monthly",
+      "body": "$29.99/mo, billed monthly. Cancel anytime."
+    },
+    {
+      "id": "studio-yearly",
+      "title": "Studio — yearly",
+      "body": "$24.99/mo, billed $299.90 yearly — about 17% saved against the monthly plan."
+    },
+    {
+      "id": "payments",
+      "title": "Payment and upgrades",
+      "body": "Checkout runs on Stripe with your own Google login on a Pro or Studio account. Upgrade or cancel from your account at any time; cancelling keeps your paid features until the end of the period you have paid for. Refund and cancellation details: see [refunds](/refund/) and the [terms of service](/terms/)."
+    }
+  ],
+  "faq": [
+    {
+      "question": "What does the paid plan charge me and how often?",
+      "answer": "Pro is $9.99 per month, or $99.90 per year. Studio is $29.99 per month, or $299.90 per year. A yearly plan is charged once when you subscribe and again twelve months later."
+    },
+    {
+      "question": "How does the $1 first month work?",
+      "answer": "New customers pay $1 for their first month of Pro, then the regular $9.99 monthly price from the second month. You can cancel during that first month and pay nothing more."
+    },
+    {
+      "question": "How do I cancel?",
+      "answer": "Cancel from your account settings at any time. Your paid features stay active until the end of the period you have already paid for, then the account returns to the free tier."
+    },
+    {
+      "question": "Can I get a refund?",
+      "answer": "Yes. The refund policy is set out on the refunds page; monthly and yearly subscriptions are handled differently, and the page explains when each applies."
+    },
+    {
+      "question": "Do I need an account to use the lookup itself?",
+      "answer": "No. Searching the HTS, reading results and copying codes are free and anonymous. An account only carries the paid plan's exports, saved searches and history."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Pricing",
+    "url": "https://hscode-lookup.com/pricing/",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Hs Code Lookup",
+      "url": "https://hscode-lookup.com/"
+    }
+  }
+}
