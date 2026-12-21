@@ -153,7 +153,3 @@ function renderCopy(value: string) {
   return renderInline(String(value ?? ""));
 }
 
-/** Paragraphs of the page's own sections, one <p> each, reading blocks capped at 80ch. */
-function Paragraphs({ value }: { value: string }) {
-  return <>{value.split(/\n{2,}/).filter((text) => text.trim()).map((text, index) => <p key={index}>{renderCopy(text)}</p>)}</>;
-}
