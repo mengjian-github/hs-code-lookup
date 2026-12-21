@@ -1,0 +1,1394 @@
+{
+  "title": "HS Code Lookup — Free 6-Digit & 10-Digit Search",
+  "description": "Search official USITC data in your browser: find HS 6-digit and US HTS 10-digit codes by product or code, with source links and revision date. No sign-up.",
+  "brandName": "Hs Code Lookup",
+  "domain": "hscode-lookup.com",
+  "language": "en",
+  "locales": [],
+  "routes": [
+  {
+    "path": "/",
+    "contentKey": "home",
+    "title": "Hs Code Lookup — Free 6-Digit & 10-Digit Search",
+    "description": "Free HS code lookup in your browser: search official USITC tariff data by product or code, get 6-digit HS and 10-digit HTS matches with hierarchy, duty rates and sources.",
+    "index": true,
+    "canonical": "/",
+    "navLabel": "Home",
+    "role": "home",
+    "routeArchetype": "home_tool",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "c5afaff2012169387788087d7a4c7db47cf9548bb97daddae2c80ff71ddadaff",
+    "requiredStates": [
+      "empty",
+      "selected_or_uploaded",
+      "processing",
+      "success",
+      "validation_error",
+      "runtime_error",
+      "reset"
+    ],
+    "requiredActions": [
+      "select_or_upload",
+      "preview_source",
+      "start_or_confirm_processing",
+      "preview_result",
+      "download",
+      "replace_or_reset"
+    ],
+    "copyContractRef": "copy:0334f36d283885789e0b1a799b461896466af8c35c1112d2ca8137efd8250b53",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-21"
+  },
+  {
+    "path": "/hts-code-lookup/",
+    "contentKey": "hts-code-lookup",
+    "title": "HTS Code Lookup — US 10-Digit Tariff Codes by Product",
+    "description": "Look up US HTS 10-digit tariff codes by product or code number. Official USITC data, full hierarchy, chapter notes, duty rates and CSV export — free, in your browser.",
+    "index": true,
+    "canonical": "/hts-code-lookup/",
+    "navLabel": "HTS Code Lookup",
+    "role": "tool",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/hts-code-lookup/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "362a3dde041a2bbfe5ad6ed6229e4e75f4cfc80191710ebf816c9d143b12f630",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:b0f85adf3e9f68c69d9f5b2a099f9341ebae67b1fb4c7eadc75c1d33db13f83d",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-21"
+  },
+  {
+    "path": "/pricing/",
+    "contentKey": "pricing",
+    "title": "Hs Code Lookup Pricing — Free, Pro and Studio",
+    "description": "Free search with no account. Pro from $1 for the first month, then $9.99/mo. Studio for bulk CSV work. Cancel anytime.",
+    "index": true,
+    "canonical": "/pricing/",
+    "navLabel": "Pricing",
+    "role": "pricing",
+    "routeArchetype": "pricing",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/pricing/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "638ce1e86f25df4d6198ce15ef901d640d640799b973453e2f0c17622f92c082",
+    "requiredStates": [
+      "plans_ready",
+      "checkout_unavailable_or_removed"
+    ],
+    "requiredActions": [
+      "inspect_plan_limits",
+      "select_plan_or_contact"
+    ],
+    "copyContractRef": "copy:747adfe915b594fd369ff44a1b7aaedc971677ae5ee9cbb218b00df660e78a10",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-21"
+  },
+  {
+    "path": "/contact/",
+    "contentKey": "contact",
+    "title": "Contact Hs Code Lookup",
+    "description": "Write to the site about a wrong result, a missing feature, a billing question or a data correction. No forms to sign up for.",
+    "index": false,
+    "canonical": "/contact/",
+    "navLabel": "Contact",
+    "role": "contact",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "noindex",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/contact/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "3691d7f1d89f330f566bc72b87d07195bfdfc9a485d6938a3888a6ae18e21c90",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:fc7692129d041bedbe3758f34048af84f1eaec9b35a5750990c2b6a767679be7",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-21"
+  },
+  {
+    "path": "/privacy/",
+    "contentKey": "privacy",
+    "title": "Privacy Policy — Hs Code Lookup",
+    "description": "How Hs Code Lookup handles data: searches run in your browser, nothing is uploaded or tracked, and the data shown comes from published USITC files.",
+    "index": false,
+    "canonical": "/privacy/",
+    "navLabel": "Privacy",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/privacy/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "473e0b094c444947f8657f1c4dea40c29cfbd37ab48882307ebe4dcf371cb6af",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:bfef0570477f1ec0362f6328800486899367d4884216d084624cf10890507306",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-21"
+  },
+  {
+    "path": "/terms/",
+    "contentKey": "terms",
+    "title": "Terms of Service — Hs Code Lookup",
+    "description": "Terms for using Hs Code Lookup: what the tool is for, what it does not guarantee, and the terms that apply to Pro and Studio subscriptions.",
+    "index": false,
+    "canonical": "/terms/",
+    "navLabel": "Terms",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/terms/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "8e477e4ce0c13528835d93148aeb2bf56d81b0bb3e5f987384c1cb7c5156c490",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:d131696cbcb4d4dba7d71313af3606b602447cb3ea6994c080d570729fa60ab7",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-21"
+  },
+  {
+    "path": "/cookies/",
+    "contentKey": "cookies",
+    "title": "Cookie Statement — Hs Code Lookup",
+    "description": "Hs Code Lookup sets no tracking cookies. Searches run locally in your browser; this page explains the few things the site keeps on your device.",
+    "index": false,
+    "canonical": "/cookies/",
+    "navLabel": "Cookie Statement — Hs Code Lookup",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/cookies/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "a8787dbdbb073fca0624c3af95056fae4174262fa6ab21fd12d0693c89b1e5ee",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:687f3d2a2d6820fdfe0ac1810f8662b59e5bed0dbaf502a622163f3ffabc589c",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-21"
+  },
+  {
+    "path": "/refund/",
+    "contentKey": "refund",
+    "title": "Refund Policy — Hs Code Lookup",
+    "description": "Refunds and cancellation for Pro and Studio subscriptions: cancel anytime, what happens to the current period, and how to ask for a refund.",
+    "index": false,
+    "canonical": "/refund/",
+    "navLabel": "Refund Policy — Hs Code Lookup",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/refund/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "0bd2023138244615f3cdf1dea735993d95883f7d61a81e11fe3568da930f208f",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:be2d7b216d1cb94353291f39be96d97712bd86d668ab46f9a051b5a6e50cf6b3",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-21"
+  }
+],
+  "nav": [
+  {
+    "label": "Home",
+    "href": "/"
+  },
+  {
+    "label": "Pricing",
+    "href": "/pricing/"
+  },
+  {
+    "label": "HTS Code Lookup",
+    "href": "/hts-code-lookup/"
+  }
+],
+  "navGroups": [],
+  "navMore": [],
+  "design": {
+  "background": "#f6f1e6",
+  "surface": "#ffffff",
+  "text": "#1c1917",
+  "accent": "#b45309",
+  "font": "system-ui, sans-serif"
+},
+  "visual": {
+  "layoutArchetype": "A single content column on a shared left edge, with the tool",
+  "navigationModel": "Logo left, four compact links grouped with a normal gap, acc",
+  "heroComposition": "One compact line reading as the tool's title, then the tool",
+  "radiusFamily": "Workbench 12px, controls 8px, result rows 6px, images square",
+  "buttonGeometry": "One filled amber primary at 48px, one white secondary with a",
+  "surfaceTreatment": "Flat tone steps only: paper ground, white workbench, alt-pap",
+  "backgroundTexture": "No texture; the only repeated graphic is the code-drawn ladd",
+  "dataDisplay": "Result rows in a table with tabular numerals, the code colum",
+  "iconLanguage": "20px grid, 2px rounded strokes, used only for copy, export,",
+  "sectionSequence": [
+    "tool-stage",
+    "short-answer",
+    "what-the-rows-carry",
+    "chapter-ladder-diagram",
+    "closing-action",
+    "footer"
+  ],
+  "density": "comfortable",
+  "motion": "subtle",
+  "motionMotifs": [
+    "result rows settle into the ladder as steps fill",
+    "the status line's stage text swaps in place",
+    "billing toggle figures cross-fade"
+  ],
+  "typeScale": 1.25,
+  "headingWeight": 600,
+  "headingCase": "none",
+  "contentMeasure": 78,
+  "maxWidth": 1160,
+  "colors": {
+    "background": "#f6f1e6",
+    "surface": "#ffffff",
+    "text": "#1c1917",
+    "accent": "#b45309",
+    "secondary": "#57514a",
+    "gradient": {
+      "angle": 180,
+      "from": "#eedecb",
+      "to": "#e2c2a4"
+    },
+    "font": "'Libre Franklin',system-ui,sans-serif",
+    "headingFont": "'Archivo Narrow','Archivo',system-ui,sans-serif"
+  },
+  "variantDefaults": {
+    "hero": "One compact single-line tool title on the home and tool page",
+    "tool": "One bounded white workbench spanning the column; empty state",
+    "cards": "Unframed definition rows: heading above one sentence, equal",
+    "faq": "Single column, question above answer, no boxes and no rules.",
+    "table": "Header under one 2px ink line, even rows tinted; phones rest",
+    "media": "Unframed, fills its column, 14px caption below left.",
+    "actions": "One underlined tool verb pointing at the on-page tool, 44px",
+    "toast": "A live status line at the tool's bottom edge, no pill, no mo",
+    "primary": "Filled amber, white label; not ready keeps the shape and col",
+    "secondary": "White with a 2px ink border; hover tints the paper, press de"
+  },
+  "aestheticDirection": "ledger lane — the tariff schedule as a stamped working docum",
+  "customDialect": {
+    "space": {
+      "related": 0.9,
+      "group": 1.1,
+      "section": 1.25
+    },
+    "displayFloorBoost": 1.05,
+    "textureOpacity": 0,
+    "motion": {
+      "duration": 0.5,
+      "distance": 1.5,
+      "ease": "cubic-bezier(0.2,0,0.2,1)"
+    }
+  },
+  "firstScreenBrief": "",
+  "brandVoice": {
+    "headline": "Every row cites its source.",
+    "lede": "Type a product or a code and get sourced HS and HTS matches, with hierarchy and a revision date on every row."
+  },
+  "signatureObject": "",
+  "subjectInventory": []
+},
+  "composition": {
+  "root": {
+    "type": "shell",
+    "children": [
+      {
+        "type": "nav"
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "group",
+            "span": 12,
+            "children": [
+              {
+                "type": "hero",
+                "variant": "one compact tool title line, no lede, no badge, no picture a",
+                "source": "tool-support",
+                "emphasis": "lead"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "group",
+            "span": 12,
+            "children": [
+              {
+                "type": "tool",
+                "variant": "one bounded white workbench: search field, one filled Search",
+                "source": "tool-support",
+                "capability": "hts-search",
+                "motion": "result rows settle in as the ladder steps fill, short and on"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "stack",
+        "children": [
+          {
+            "type": "prose",
+            "variant": "short answer directly under the tool, one paragraph",
+            "source": "tool-support",
+            "emphasis": "normal"
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "group",
+            "span": 7,
+            "children": [
+              {
+                "type": "prose",
+                "variant": "what the visitor gets, one paragraph",
+                "source": "examples"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "span": 5,
+            "children": [
+              {
+                "type": "media",
+                "variant": "code-drawn chapter ladder diagram, no frame, 14px caption be",
+                "source": "about-this-site"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "group",
+            "span": 12,
+            "children": [
+              {
+                "type": "cards",
+                "variant": "unframed definition rows: heading above one sentence, equal",
+                "source": "about-this-site"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "group",
+            "span": 12,
+            "children": [
+              {
+                "type": "faq",
+                "variant": "single column, question above answer, no boxes, no rules",
+                "source": "closing"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "actions",
+        "variant": "one underlined tool verb linking to the on-page tool, 44px t",
+        "source": "closing"
+      },
+      {
+        "type": "footer"
+      }
+    ]
+  }
+},
+  "routeCompositions": {
+  "/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "one compact tool title line",
+          "source": "tool-support",
+          "emphasis": "lead"
+        },
+        {
+          "type": "tool",
+          "source": "tool-support",
+          "capability": "hts-search"
+        },
+        {
+          "type": "toast",
+          "variant": "one live status line at the tool's bottom edge",
+          "label": "Search stage and error announcements"
+        },
+        {
+          "type": "prose",
+          "variant": "short answer under the tool",
+          "source": "tool-support"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "examples"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "media",
+                  "variant": "code-drawn chapter ladder diagram",
+                  "source": "about-this-site"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "cards",
+          "variant": "unframed definition rows",
+          "source": "about-this-site"
+        },
+        {
+          "type": "faq",
+          "variant": "single column disclosure",
+          "source": "closing"
+        },
+        {
+          "type": "actions",
+          "variant": "one underlined tool verb to the on-page tool",
+          "source": "closing"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/hts-code-lookup/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "one compact tool title line for the US ten-digit variant",
+          "source": "tool-support",
+          "emphasis": "lead"
+        },
+        {
+          "type": "tool",
+          "variant": "the same workbench preset to ten-digit mode, six-digit layer",
+          "source": "tool-support",
+          "capability": "hts-search"
+        },
+        {
+          "type": "prose",
+          "variant": "short answer under the tool",
+          "source": "us-vs-international"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "media",
+                  "variant": "code-drawn two-layer comparison diagram",
+                  "source": "worked-example"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "cards",
+          "variant": "unframed definition rows",
+          "source": "worked-example"
+        },
+        {
+          "type": "actions",
+          "variant": "one underlined tool verb back to this page's tool",
+          "source": "closing"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/pricing/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "one-line pricing headline, no lede block",
+          "source": "plans",
+          "emphasis": "lead"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 12,
+              "children": [
+                {
+                  "type": "cards",
+                  "variant": "three plan cards side by side, Free quieter, Pro carrying th",
+                  "source": "plans"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "variant": "grouped comparison rows, recommended column tinted",
+          "source": "plans",
+          "mobilePresentation": "cards"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 12,
+              "children": [
+                {
+                  "type": "media",
+                  "variant": "official share image as an attributed figure with a one-line",
+                  "source": "plans"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "faq",
+          "variant": "single column disclosure",
+          "source": "payments"
+        },
+        {
+          "type": "actions",
+          "variant": "one underlined verb back to the tool",
+          "source": "payments"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/contact/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "one-line page title",
+          "emphasis": "normal"
+        },
+        {
+          "type": "prose",
+          "source": "expect"
+        },
+        {
+          "type": "cards",
+          "variant": "unframed definition rows",
+          "source": "cannot-help"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/privacy/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "one-line page title",
+          "emphasis": "normal"
+        },
+        {
+          "type": "prose",
+          "source": "local-processing"
+        },
+        {
+          "type": "prose",
+          "source": "data-source"
+        },
+        {
+          "type": "prose",
+          "source": "accounts"
+        },
+        {
+          "type": "prose",
+          "source": "requests"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/terms/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "one-line page title",
+          "emphasis": "normal"
+        },
+        {
+          "type": "prose",
+          "source": "what-this-is"
+        },
+        {
+          "type": "prose",
+          "source": "no-guarantee"
+        },
+        {
+          "type": "prose",
+          "source": "paid-plans"
+        },
+        {
+          "type": "prose",
+          "source": "changes"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/cookies/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "one-line page title",
+          "emphasis": "normal"
+        },
+        {
+          "type": "prose",
+          "source": "what-is-kept"
+        },
+        {
+          "type": "prose",
+          "source": "no-tracking"
+        },
+        {
+          "type": "prose",
+          "source": "paid-accounts"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/refund/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "one-line page title",
+          "emphasis": "normal"
+        },
+        {
+          "type": "prose",
+          "source": "cancelling"
+        },
+        {
+          "type": "prose",
+          "source": "refunds"
+        },
+        {
+          "type": "prose",
+          "source": "disputes"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  }
+},
+  "capabilities": [
+  {
+    "id": "hts-search-dataset-query",
+    "title": "HTS dataset query",
+    "summary": "Search, filter and rank the official USITC tariff rows the site publishes, in the visitor's browser.",
+    "operation": "dataset-query",
+    "params": {
+      "source": "examples",
+      "pageSize": 25,
+      "searchColumns": [
+        "0",
+        "1"
+      ],
+      "statusFilter": true
+    },
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "In-browser only; nothing is uploaded.",
+    "inputs": [
+      {
+        "id": "query",
+        "kind": "text",
+        "label": "Product name or code",
+        "required": true
+      }
+    ],
+    "outputs": [
+      {
+        "kind": "table",
+        "label": "Sourced candidate rows"
+      }
+    ],
+    "states": {
+      "idle": "The field is empty and the Search action waits, its label naming what it waits f",
+      "working": "A single progress line names the stage while rows are matched.",
+      "success": "Candidate rows are listed with hierarchy, source and revision date.",
+      "error": "No match: a plain sentence says so and points to chapter-level browsing.",
+      "empty": "No query has been given yet."
+    },
+    "validation": [
+      {
+        "id": "query-present",
+        "rule": "The query must contain at least one character.",
+        "message": "Type a product name or a code to search."
+      }
+    ],
+    "limits": {
+      "maxInputBytes": 1024,
+      "notes": "One query line; long pasted descriptions are truncated to a searchable phrase."
+    },
+    "telemetry": [
+      "task-start",
+      "task-complete",
+      "export",
+      "tool-view"
+    ]
+  }
+],
+  "toolSpecs": [
+  {
+    "id": "hts-search",
+    "title": "Search official USITC HTS data in the browser",
+    "jtbd": "Searches official USITC HTS data in the browser: a product keyword or 6/10-digit code (leading zeroes, dots kept) returns every matching row with hierarchy, official description, source link and revision date, for copy or CSV export.",
+    "inputs": [
+      {
+        "id": "query",
+        "kind": "text",
+        "label": "Product name or code",
+        "placeholder": "Insulated stainless steel travel mug, or 8419.11",
+        "required": true,
+        "typical": {
+          "kind": "text",
+          "profile": "one line typed or pasted from an invoice",
+          "content": "a product phrase or a 6- or 10-digit code with dots and leading zeroes"
+        }
+      }
+    ],
+    "output": {
+      "label": "Sourced candidate rows",
+      "description": "A list of matching tariff rows, each with its six-digit HS and ten-digit US HTS code, the chapter-to-heading-to-subheading hierarchy path, the official USITC description, an official source link and t"
+    },
+    "acceptance": [
+      {
+        "id": "known-code",
+        "given": {
+          "query": "8419.11"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "8419.11"
+          },
+          {
+            "kind": "contains",
+            "value": "Instantaneous gas water heaters"
+          }
+        ],
+        "steps": [
+          "s1",
+          "s2"
+        ]
+      },
+      {
+        "id": "product-keyword",
+        "given": {
+          "query": "stainless steel travel mug"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "9617"
+          },
+          {
+            "kind": "contains",
+            "value": "source"
+          },
+          {
+            "kind": "non-empty"
+          }
+        ],
+        "steps": [
+          "s1",
+          "s3"
+        ]
+      },
+      {
+        "id": "leading-zero-code",
+        "given": {
+          "query": "0101.21"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "0101.21"
+          }
+        ],
+        "steps": [
+          "s1"
+        ]
+      },
+      {
+        "id": "ambiguous-keyword",
+        "given": {
+          "query": "yarn"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "Multiple candidates"
+          }
+        ],
+        "steps": [
+          "s3"
+        ]
+      },
+      {
+        "id": "no-match",
+        "given": {
+          "query": "zzzqqxx"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "No match"
+          }
+        ],
+        "expectedState": "error",
+        "steps": [
+          "s1"
+        ]
+      }
+    ],
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "The search runs entirely in the visitor's browser over the self-hosted dataset; the query is never uploaded, stored or tracked."
+  }
+],
+  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["Searches official USITC HTS data in the browser: a product keyword or 6/10-digit code (leading zeroes, dots kept) returns every matching row with hierarchy, official description, source link and revision date, for copy or CSV export."],"requiresAuth":true,"requiresBilling":false},
+  "publicSalesAllowed": false,
+  "freeFirstLaunch": {"reason":"no_domain","deferred":["own_domain","google_sign_in"]},
+  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "demandSelectionHash": "678568cdc9e65819ee8f8c6b219d4af09c78cd25b48f2e4c40beeae0bdff5e49",
+  "assetPlan": [
+  {
+    "path": "/images/official/og-1.png",
+    "subject": "HS Codes by Chapter: the Full Tariff Catalog share image",
+    "purpose": "",
+    "alt": "HS Codes by Chapter: the Full Tariff Catalog — official share image",
+    "source": "https://revaddress.com/og/home.png",
+    "sourcePage": "https://revaddress.com/",
+    "license": "public-web-editorial-use",
+    "attribution": "revaddress.com",
+    "kind": "factual",
+    "role": "entity-icon",
+    "route": "/",
+    "sectionId": "about-this-site",
+    "recordKey": "entity-1",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "Set unframed at the column's width under the definition rows, with a 14px caption left-aligned beneath it in the secondary colour; no border, no shadow, no roun",
+    "caption": "A chapter catalogue page, the kind of directory this site's ladder rows open into."
+  },
+  {
+    "path": "/images/official/og-2.png",
+    "subject": "HS Code Search Tool share image",
+    "purpose": "",
+    "alt": "HS Code Search Tool — official share image",
+    "source": "https://www.shiportrade.com/Logo.png",
+    "sourcePage": "https://shiportrade.com/",
+    "license": "public-web-editorial-use",
+    "attribution": "shiportrade.com",
+    "kind": "factual",
+    "role": "section-media",
+    "route": "/pricing/",
+    "sectionId": "plans",
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "Set unframed at the column's width below the comparison table, with a 14px caption left-aligned beneath it; no border, no shadow.",
+    "caption": "An official search-tool page, the category this plan list sits inside."
+  },
+  {
+    "path": "/images/site-atmosphere.png",
+    "subject": "atmospheric scene matching the committed aesthetic register",
+    "purpose": "",
+    "alt": "atmospheric background scene",
+    "source": "https://images.pexels.com/photos/7943507/pexels-photo-7943507.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/kid-in-a-green-shirt-playing-a-matching-game-7943507/",
+    "license": "pexels-license",
+    "attribution": "Nicola Barts via Pexels",
+    "kind": "decorative",
+    "role": "atmospheric-background",
+    "route": null,
+    "sectionId": null,
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/home-hero.png",
+    "subject": "hero figure depicting the product's core outcome",
+    "purpose": "",
+    "alt": "illustration of the product's core outcome",
+    "source": "https://images.pexels.com/photos/20209013/pexels-photo-20209013.png?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/photo-of-a-sculpture-20209013/",
+    "license": "pexels-license",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "hero-subject",
+    "route": "/",
+    "sectionId": null,
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/hts-6109-10-00.svg",
+    "subject": "6109.10.00",
+    "purpose": "",
+    "alt": "6109.10.00",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "hts-6109-10-00",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/hts-0901-heading.svg",
+    "subject": "0901",
+    "purpose": "",
+    "alt": "0901",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "hts-0901-heading",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/hts-2101-11.svg",
+    "subject": "2101.11",
+    "purpose": "",
+    "alt": "2101.11",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "hts-2101-11",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/hts-8471-30-01.svg",
+    "subject": "8471.30.01",
+    "purpose": "",
+    "alt": "8471.30.01",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "hts-8471-30-01",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/csv-rows-per-file.svg",
+    "subject": "CSV rows per file",
+    "purpose": "",
+    "alt": "CSV rows per file",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "CSV rows per file",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/saved-searches.svg",
+    "subject": "Saved searches",
+    "purpose": "",
+    "alt": "Saved searches",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Saved searches",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/export-history.svg",
+    "subject": "Export history",
+    "purpose": "",
+    "alt": "Export history",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Export history",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/monthly-price.svg",
+    "subject": "Monthly price",
+    "purpose": "",
+    "alt": "Monthly price",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Monthly price",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/yearly-price.svg",
+    "subject": "Yearly price",
+    "purpose": "",
+    "alt": "Yearly price",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Yearly price",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/a-wrong-or-doubtful-result.svg",
+    "subject": "A wrong or doubtful result",
+    "purpose": "",
+    "alt": "A wrong or doubtful result",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "A wrong or doubtful result",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/a-missing-code-or-product.svg",
+    "subject": "A missing code or product",
+    "purpose": "",
+    "alt": "A missing code or product",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "A missing code or product",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/billing-or-subscription.svg",
+    "subject": "Billing or subscription",
+    "purpose": "",
+    "alt": "Billing or subscription",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Billing or subscription",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/privacy-or-deletion.svg",
+    "subject": "Privacy or deletion",
+    "purpose": "",
+    "alt": "Privacy or deletion",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Privacy or deletion",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/feature-suggestion.svg",
+    "subject": "Feature suggestion",
+    "purpose": "",
+    "alt": "Feature suggestion",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Feature suggestion",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  }
+],
+  "recipeCss": ":root{--background:#f6f1e6;--surface:#ffffff;--text:#1c1917;--accent:#b45309;--on-accent:#ffffff;--secondary:#57514a;--line:#d6cfc2;--surface-alt:#efe8da;--radius:12px;--radius-sm:8px;--step-display:clamp(2rem,4vw,3.25rem);--step-title:1.75rem;--step-heading:1.25rem;--step-body:1rem;--step-small:0.8125rem;--ladder-rule:#b45309}html,body{background:var(--background);color:var(--text);font-family:'Libre Franklin',system-ui,sans-serif;line-height:1.6}h1,h2,h3{font-family:'Archivo Narrow','Archivo',system-ui,sans-serif;font-weight:600;letter-spacing:0}a{color:var(--accent)}::selection{background:var(--accent);color:var(--on-accent)}button.ss-primary{background:var(--accent);color:var(--on-accent);border:0;border-radius:var(--radius-sm);min-height:48px}button.ss-primary:disabled,button.ss-primary[aria-disabled=true]{opacity:0.55}button.ss-secondary{background:var(--surface);color:var(--text);border:2px solid var(--text);border-radius:var(--radius-sm);min-height:44px}.ss-tool{background:var(--surface);border:2px solid var(--line);border-radius:var(--radius)}.ss-field input{background:var(--surface);border:2px solid var(--text);border-radius:var(--radius-sm)}.ss-field input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}.ladder{border-left:3px solid var(--ladder-rule);padding-left:1rem}.ladder-step{font-variant-numeric:tabular-nums}table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:0.6rem 0.75rem}thead{border-bottom:2px solid var(--text)}tbody tr:nth-child(even){background:var(--surface-alt)}@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}",
+  "qualityContractVersion": "site-factory-v2.1@2.1.0",
+  "runtimeCapabilityTruth": {
+  "executableCapabilityIds": [
+    "hts-search-dataset-query",
+    "hts-search"
+  ],
+  "authE2E": false,
+  "billingE2E": false,
+  "backendMode": "WORKER_REQUIRED"
+},
+  "fontLinks": ["https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@400;700&display=swap"],
+  "ogImage": "/images/home-hero.png",
+  "brandLogo": "/brand/logo.svg",
+  "footerGroups": [
+  {
+    "title": "Product",
+    "links": [
+      {
+        "label": "Home",
+        "href": "/"
+      },
+      {
+        "label": "HTS Code Lookup",
+        "href": "/hts-code-lookup/"
+      },
+      {
+        "label": "Pricing",
+        "href": "/pricing/"
+      },
+      {
+        "label": "Contact",
+        "href": "/contact/"
+      }
+    ]
+  },
+  {
+    "title": "Legal",
+    "links": [
+      {
+        "label": "Privacy Policy",
+        "href": "/privacy/"
+      },
+      {
+        "label": "Terms of Service",
+        "href": "/terms/"
+      },
+      {
+        "label": "Cookie Policy",
+        "href": "/cookies/"
+      },
+      {
+        "label": "Refund Policy",
+        "href": "/refund/"
+      }
+    ]
+  }
+],
+  "footerNote": "An independent, unofficial reference run by its owner, reading only published USITC data. Nothing here is a classification guarantee or customs advice."
+}

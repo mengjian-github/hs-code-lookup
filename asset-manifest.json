@@ -1,0 +1,25 @@
+{
+  "available": [
+    "/images/home-hero.png",
+    "/images/official/og-1.png",
+    "/images/official/og-2.png",
+    "/images/official/og-3.jpg",
+    "/images/site-atmosphere.png",
+    "/images/vision-manifest.json",
+    "/images/entities/hts-6109-10-00.svg",
+    "/images/entities/hts-0901-heading.svg",
+    "/images/entities/hts-2101-11.svg",
+    "/images/entities/hts-8471-30-01.svg",
+    "/images/entities/csv-rows-per-file.svg",
+    "/images/entities/saved-searches.svg",
+    "/images/entities/export-history.svg",
+    "/images/entities/monthly-price.svg",
+    "/images/entities/yearly-price.svg",
+    "/images/entities/a-wrong-or-doubtful-result.svg",
+    "/images/entities/a-missing-code-or-product.svg",
+    "/images/entities/billing-or-subscription.svg",
+    "/images/entities/privacy-or-deletion.svg",
+    "/images/entities/feature-suggestion.svg"
+  ],
+  "missing": []
+}

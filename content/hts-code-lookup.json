@@ -1,0 +1,142 @@
+{
+  "title": "HTS Code Lookup — US 10-Digit Tariff Codes by Product",
+  "description": "Look up US HTS 10-digit tariff codes by product or code number. Official USITC data, full hierarchy, chapter notes, duty rates and CSV export — free, in your browser.",
+  "h1": "HTS Code Lookup",
+  "heroText": "This variant of the search is preset for United States imports: a product phrase or code returns every US ten-digit HTS line that matches, shown under its international six-digit parent. Each row carries the official description, the general duty rate, the special program rates, the governing chapter notes and a link to the USITC source, with the revision date it was checked on. Copy a code or export the matched rows as CSV — free, anonymous, nothing leaves your browser.",
+  "ctas": [
+    {
+      "label": "See what Pro adds",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "tool-support",
+      "title": "How to run the ten-digit search",
+      "body": "The search accepts what you already have. Paste a code with leading zeroes and dots as written (0901 or 6109.10.00 both work), or describe the product the way a customs broker would.",
+      "steps": [
+        {
+          "title": "Enter a product or code",
+          "body": "Type the goods (\"knitted cotton t-shirt\") or the code. Partial six-digit prefixes are matched too, so 0901 returns every coffee line in the chapter."
+        },
+        {
+          "title": "Read the matches",
+          "body": "Every matching row shows its full chapter → heading → subheading path, the official description, general and special duty rates, and the official source link with the revision date."
+        },
+        {
+          "title": "Distinguish the candidates",
+          "body": "Where several codes fit one product word, the rows are separated by material and use — the notes that govern the choice are shown with the match, not buried in a footnote."
+        },
+        {
+          "title": "Take the result with you",
+          "body": "Copy a single code or export all matched rows as a CSV. Ten-digit codes keep their leading zeroes and dots in the export, ready for entry paperwork."
+        }
+      ]
+    },
+    {
+      "id": "us-vs-international",
+      "title": "International HS vs US HTS",
+      "body": "The harmonized system is the international six-digit nomenclature maintained by the World Customs Organization; the United States extends each line to ten digits for tariff and statistical reporting. A lookup that mixes the two layers without saying so is how a code that looks right ships wrong.",
+      "items": [
+        {
+          "title": "Six digits travel",
+          "body": "The first six digits identify the product the same way in every HS country, so a supplier's 6109.10 matches the US heading for knitted cotton apparel."
+        },
+        {
+          "title": "Four more decide the rate",
+          "body": "The US four extra digits pick the exact statistical and tariff line — and with it the duty rate. The ten-digit HTS code is what US entry paperwork asks for."
+        },
+        {
+          "title": "Notes and rules decide",
+          "body": "Section notes, chapter notes and the General Rules of Interpretation govern which line a product falls under; the tool shows the governing notes with each match. [Read the official chapter files](https://hts.usitc.gov/reststop/file?release=2026HTSRev19&filename=Chapter+9) as published by the USITC."
+        }
+      ]
+    },
+    {
+      "id": "worked-example",
+      "title": "One word, two very different codes",
+      "body": "Search \"coffee\" and the tool does not hand you one number. The international layer and the US extensions split the answer by what the coffee actually is.",
+      "items": [
+        {
+          "title": "0901 — the beans",
+          "body": "Coffee, whether or not roasted or decaffeinated, sits under heading 0901 in chapter 9, with rates set at the ten-digit lines below it."
+        },
+        {
+          "title": "2101.11 — the extract",
+          "body": "Instant coffee that is an extract or concentrate of coffee falls in chapter 21 under 2101.11 (not flavored), a different chapter, heading and rate from the beans. [See the official chapter 21 file](https://hts.usitc.gov/reststop/file?release=2026HTSRev18&filename=Chapter+21)."
+        },
+        {
+          "title": "Why both matter",
+          "body": "The same product word matches headings in two chapters; the material and use, decided by the notes, pick the code — which is why every match is shown with its note context and hierarchy."
+        }
+      ]
+    },
+    {
+      "id": "closing",
+      "title": "Run the search",
+      "body": "Free and anonymous, with the official source one click away. The same box also answers a plain [HS code lookup](/) at the six-digit international level."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How do I find the full 10-digit code for my product?",
+      "answer": "Search the product phrase and scan the matched rows: the international six digits identify the goods, and the US statistical extension completes the ten-digit line. Where the extension depends on details such as material or packaging, the distinguishing rows are shown apart so you can match your exact goods."
+    },
+    {
+      "question": "Is this HTS code lookup free?",
+      "answer": "Yes. Every search runs free and anonymous in your browser, with no account. The paid plans on the [pricing page](/pricing/) add larger CSV exports, saved searches and export history, but the search itself costs nothing."
+    },
+    {
+      "question": "Can I rely on the code the search returns?",
+      "answer": "Treat the result as a verified starting point: the code and its duty rate come from the official schedule, but classification depends on your product's specifics, the section and chapter notes and the general rules of interpretation. Rows this site could not confirm against the official file are labeled Unconfirmed."
+    },
+    {
+      "question": "Which revision of the tariff schedule does the search use?",
+      "answer": "The current official revision published by the USITC — Revision 24, released 12/07/2026 — and the revision date is shown with your results so you can cite it in your paperwork."
+    },
+    {
+      "question": "Something looks wrong — who do I tell?",
+      "answer": "Send it through the [contact page](/contact/) with the term or code you searched and the result you expected, and the row gets rechecked against the official source."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "HTS Code Lookup",
+        "url": "https://hscode-lookup.com/hts-code-lookup/",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Any (web browser)",
+        "description": "Free browser-side lookup of US ten-digit HTS tariff codes by product or code, over the official USITC schedule, with hierarchy, chapter notes, duty rates and CSV export.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do I find the full 10-digit code for my product?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Search the product phrase and scan the matched rows: the international six digits identify the goods, and the US statistical extension completes the ten-digit line. Where the extension depends on details such as material or packaging, the distinguishing rows are shown apart."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is this HTS code lookup free?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Every search runs free and anonymous in your browser, with no account. Paid plans add larger CSV exports, saved searches and export history, but the search itself costs nothing."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
