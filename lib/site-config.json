@@ -1404,6 +1404,7 @@
     }
   ],
   "footerNote": "An independent, unofficial reference run by its owner, reading only published USITC data. Nothing here is a classification guarantee or customs advice.",
+  "contactEmail": "hello@hscode-lookup.com",
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [
@@ -1411,6 +1412,7 @@
       "google_sign_in"
     ]
   },
+  "attribution": false,
   "analyticsTags": {
     "clarity": "zwjkdynnzs",
     "gtm": "GTM-T9PF9GT4",
