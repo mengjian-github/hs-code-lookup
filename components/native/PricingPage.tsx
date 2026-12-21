@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import content from "@/content/pricing.json";
 import { Faq, PlanCard, Plans, Section } from "@/components/Layout";
+import { renderInline } from "./pricing-inline";
+
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import { loadPage } from "@/lib/content";
 import { siteConfig } from "@/lib/site-config";
@@ -52,7 +54,7 @@ export default function PricingPage() {
                 name="Pro"
                 price="$1"
                 period="first month, then $9.99/mo"
-                terms="**$1 first month** for new customers, then ~~$9.99~~ $9.99/mo — the intro is one per customer, code-free."
+                terms={<><strong>$1 first month</strong> for new customers, then <s>$9.99</s> $9.99/mo — the intro is one per customer, code-free.</>}
                 billing="month"
                 featured
                 features={features("pro")}
@@ -80,7 +82,7 @@ export default function PricingPage() {
                 name="Pro"
                 price="$8.33"
                 period="per month, billed $99.90 yearly"
-                terms="~~$119.88~~ **$99.90** a year — save 17% (two months free)."
+                terms={<><s>$119.88</s> <strong>$99.90</strong> a year — save 17% (two months free).</>}
                 billing="year"
                 features={features("pro")}
                 action={
@@ -93,7 +95,7 @@ export default function PricingPage() {
                 name="Studio"
                 price="$24.99"
                 period="per month, billed $299.90 yearly"
-                terms="~~$359.88~~ **$299.90** a year — save 17% (two months free)."
+                terms={<><s>$359.88</s> <strong>$299.90</strong> a year — save 17% (two months free).</>}
                 billing="year"
                 features={features("studio")}
                 action={
@@ -148,18 +150,10 @@ export default function PricingPage() {
 
 
 function renderCopy(value: string) {
-  const text = String(value ?? "");
-  const chunks = text.split(/(\*\*[^*]+\*\*|\[[^\]]+\]\([^)\s]+\))/g);
-  return chunks.map((chunk, index) => {
-    const bold = /^\*\*([^*]+)\*\*$/.exec(chunk);
-    if (bold) return <strong key={index}>{bold[1]}</strong>;
-    const link = /^\[([^\]]+)\]\(([^)\s]+)\)$/.exec(chunk);
-    if (!link) return chunk;
-    const label = link[1];
-    const href = link[2];
-    if (href.startsWith("https://")) {
-      return <a key={index} href={href} data-prose-link="" rel="nofollow noopener" target="_blank">{label}</a>;
-    }
-    return <a key={index} href={href} data-prose-link="">{label}</a>;
-  });
+  return renderInline(String(value ?? ""));
+}
+
+/** Paragraphs of the page's own sections, one <p> each, reading blocks capped at 80ch. */
+function Paragraphs({ value }: { value: string }) {
+  return <>{value.split(/\n{2,}/).filter((text) => text.trim()).map((text, index) => <p key={index}>{renderCopy(text)}</p>)}</>;
 }

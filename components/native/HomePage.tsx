@@ -28,17 +28,7 @@ export default function HomePage() {
         />
 
         <Section id={examples.id} title={examples.title}>
-          <p>{examples.body}</p>
-          {examples.items?.length ? (
-            <ul className="ss-point-list">
-              {examples.items.map((item) => (
-                <li key={item.title}>
-                  <strong>{item.title}</strong>
-                  <p>{renderCopy(item.body)}</p>
-                </li>
-              ))}
-            </ul>
-          ) : null}
+          {examples.body ? <p>{examples.body}</p> : null}
         </Section>
 
         <Section id={aboutThisSite.id} title={aboutThisSite.title}>

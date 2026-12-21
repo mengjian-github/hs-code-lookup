@@ -77,13 +77,17 @@ a[data-prose-link] { text-decoration: underline; text-underline-offset: 2px; }
 .ss-field-label{font-size:var(--step-small);font-weight:600;color:var(--text-strong);display:block;margin-bottom:0.3rem}
 .ss-hint{color:var(--text-muted);font-size:var(--step-small);margin:0.35rem 0 0}
 .ss-error{color:var(--bad);font-size:var(--step-small);font-weight:600;margin:0.35rem 0 0}
-.ss-chips{display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:0.75rem;padding:0;list-style:none}
-.ss-chip{background:var(--surface-alt);border:1px solid var(--line-strong);border-radius:999px;min-height:36px;padding:0.25rem 0.75rem;font-size:var(--step-small);color:var(--text);cursor:pointer}
-.ss-chip:hover{border-color:var(--accent);color:var(--accent-deep);background:var(--accent-soft)}
+[read earlier in this turn and set aside: the new_text you sent to edit_file, 663 characters. read_output("t2.48.args") reads it again, and read_file reads a file as it is now]
 .ss-secondary{background:var(--surface);border:2px solid var(--line-strong);border-radius:var(--radius-sm);min-height:44px;padding:0.3rem 0.9rem;font-weight:500;color:var(--text-strong);cursor:pointer}
 .ss-secondary:hover{border-color:var(--accent);color:var(--accent-deep)}
 button.ss-secondary{font-family:var(--font-text)}
 .ss-summary{font-size:var(--step-small);color:var(--text-muted);margin:0.6rem 0 0}
+
+/* The example queries are one row of quiet underlined links (finding 7): no fill,
+   no border, a 24px tap target — the primary action stays the only filled button. */
+.ss-chips{display:flex;flex-wrap:wrap;gap:0.5rem 1.25rem;margin-top:0.75rem;padding:0;list-style:none}
+.ss-chip{background:transparent;border:0;border-radius:0;box-shadow:none;color:var(--text);cursor:pointer;padding:0.25rem 0;min-height:24px;text-decoration:underline;text-underline-offset:3px;line-height:1.4}
+.ss-chip:hover,.ss-chip:focus-visible{color:var(--accent-deep);background:transparent;border:0;text-decoration-thickness:2px}
 .ss-result-code{font-family:var(--font-mono);font-variant-numeric:tabular-nums;font-weight:600;color:var(--text-strong);text-decoration:none;white-space:nowrap}
 .ss-result-code:hover{color:var(--accent-deep);text-decoration:underline}
 .ss-source-note{font-size:var(--step-small);color:var(--text-muted);margin:0.75rem 0 0}
@@ -92,7 +96,20 @@ button.ss-secondary{font-family:var(--font-text)}
 
 /* Sections below the first screen */
 .ss-section-title{font-size:var(--step-title);margin:0 0 0.75rem}
-.ss-measure{max-width:62ch}
+.ss-measure{max-width:80ch}
+
+/* Reading measure: no reading block runs past 90 characters a line (finding 1). The kit puts prose on its own
+   80ch content line, but a block spanning the whole section (or the FAQ) runs to the feature line's 1200px —
+   about 94 characters a line, where the next line's start is lost. Cap the reading text itself at 80ch,
+   beside its aside or the page's index; blocks that carry a wide element (table, cards) keep their own width. */
+.ss-section p, .ss-section li,
+.ss-flow p, .ss-flow li,
+main p, main li,
+.page-lede { max-width: min(80ch, 100%); }
+
+/* The skip link is the first tab stop (finding 8): hidden until focused, then a visible fixed link. */
+.ss-skip{position:absolute;left:-9999px;top:0;z-index:60;background:var(--accent);color:var(--on-accent);padding:0.6rem 1rem;border-radius:0 0 var(--radius-sm) 0;font-weight:600;text-decoration:none}
+.ss-skip:focus{left:0}
 .ss-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.25rem}
 .ss-band{background:var(--surface-alt)}
 

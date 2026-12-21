@@ -18,9 +18,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   // The owner's analytics tags (components/AnalyticsTags.tsx) load on the
   // production build only; on a preview this component renders nothing.
   return (
-    <>
+    <body>
       <AnalyticsTags />
+      <a className="ss-skip" href="#main">Skip to main content</a>
       {children}
-    </>
+    </body>
   );
 }
