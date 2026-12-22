@@ -1,0 +1,128 @@
+{
+  "title": "How to Find an HS Code for Your Product (Step-by-Step)",
+  "description": "How to find an HS code: narrow by chapter and heading, confirm the 6-digit subheading, then check the 10-digit US HTS against official USITC sources.",
+  "h1": "How to Find the Right HS Code",
+  "heroText": "Every classification runs the same path: a precise product description points to a chapter, the chapter to a heading, the heading to the six-digit subheading that crosses borders. Get it wrong and the cost is real — returned parcels, clearance delays, duty overpaid on the wrong line — and US cross-border postal rules now require at least a six-digit code per item. This guide walks the method step by step, works one example end to end in the site's lookup, and closes with the official check that makes the code defensible.",
+  "ctas": [
+    {
+      "label": "Try the lookup as you read",
+      "href": "/hts-code-lookup/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "step-describe",
+      "title": "Step 1: Write the product down precisely",
+      "body": "Classification starts with words, not codes. Before touching any tariff schedule, write one honest sentence about the goods covering four things: what it is made of (material), what it is made from in what proportions (composition), what it does (function), and what the buyer uses it for (intended use). \"Shirt\" is not searchable; \"knitted cotton t-shirt, 100% cotton, for adult wear\" is. Vague descriptions are the most common reason a search returns the wrong chapter — the schedule distinguishes knitted from woven apparel, cotton from synthetic, and garments by use, so every one of those details moves you between codes.",
+      "items": [
+        {
+          "title": "Material and composition",
+          "body": "State the material and, for mixed goods, the percentages. Textile chapters in particular sort by fiber content, and blends can flip the heading entirely."
+        },
+        {
+          "title": "Function and intended use",
+          "body": "Say what the product does and who uses it. The same plastic object can be tableware, a toy or machine part depending on use, and each lives in a different chapter."
+        }
+      ]
+    },
+    {
+      "id": "step-chapters",
+      "title": "Step 2: Shortlist candidate chapters and apply the notes",
+      "body": "Scan the chapter list of the Harmonized System with your product sentence in hand and narrow to two or three candidate chapters. Chapters are grouped in sections (animal products, textiles, machinery, and so on), which makes the first cut quick. Then read the section notes and chapter notes for your shortlist before trusting any heading: the notes legally rule headings in or out, and they routinely exclude goods you would expect to find in a chapter or define terms differently from everyday speech. Skipping the notes is the second most common way an apparently plausible code turns out wrong.",
+      "items": [
+        {
+          "title": "Work the section, then the chapter",
+          "body": "Sections group chapters by industry, so a quick section scan usually eliminates most of the schedule. Then check the chapter's own notes — they carry the exclusions and definitions that decide close calls."
+        },
+        {
+          "title": "Let the notes cut candidates",
+          "body": "If a chapter note excludes your goods, drop that chapter even when its headings look tempting. What remains is your real shortlist."
+        }
+      ]
+    },
+    {
+      "id": "step-heading-subheading",
+      "title": "Step 3: Pick the heading, then confirm the six-digit subheading",
+      "body": "Within the surviving chapter, choose the heading that matches your product sentence — the four-digit level. Below it, the six-digit subheading is the international level maintained by the World Customs Organization and shared across every HS country; that is the code most postal forms, platforms and supplier paperwork ask for. Compare your product against the wording of each subheading under your heading and against any remaining notes, and settle on one six-digit code. If two subheadings still fit, the section below on ambiguous cases tells you how to break the tie.",
+      "items": [
+        {
+          "title": "Heading first",
+          "body": "The four-digit heading names the goods class — knitted cotton apparel, coffee, pumps. Get the heading right and the subheading choice is usually small."
+        },
+        {
+          "title": "Six digits confirmed",
+          "body": "The subheading you confirm here is the code that identifies the product the same way in every HS country."
+        }
+      ]
+    },
+    {
+      "id": "worked-example",
+      "title": "Worked example: a cotton t-shirt, end to end",
+      "body": "Take the product sentence from step 1 — \"knitted cotton t-shirt, 100% cotton, adult wear\" — and run it in the site's [HTS lookup](/hts-code-lookup/), which returns the international six-digit layer and the US ten-digit extension together. The description lands in the textile section, apparel chapters; the knitted construction and cotton composition point to the knitted apparel chapter, and within it the heading for t-shirts and similar knitted garments. The tool shows each match as a full chapter → heading → subheading path with the governing note references and a USITC source link with the revision date it was checked on — so you can see not just the number but why it governs.",
+      "items": [
+        {
+          "title": "Input",
+          "body": "Type the product phrase as written. Leading zeroes and dots in any code you already have are kept exactly — enter 6109.10.00 as it appears on the paperwork, not stripped of punctuation."
+        },
+        {
+          "title": "Output you should expect",
+          "body": "Multiple candidate rows rather than a single guess, each with its hierarchy path, the notes that govern it, and the official source. Copy the code straight into paperwork or export the matched rows."
+        },
+        {
+          "title": "Prefix search when you half-know the code",
+          "body": "If a supplier gave you six digits, paste the prefix alone and the tool returns every line beneath it, so you can confirm the extension rather than trusting it blindly."
+        }
+      ]
+    },
+    {
+      "id": "ambiguous-cases",
+      "title": "When several codes fit — or none do",
+      "body": "Ambiguity is normal. Where several candidate codes plausibly fit, decide between them the same way the schedule does: material, composition and intended use, read through the chapter notes shown alongside each match. A knitted garment and a woven one, a blend and a pure fiber, a kitchen tool and a machine part — the notes and the product sentence pick the winner, not the first result that looks close. When nothing matches, do not guess: the tool gives chapter-level guidance on a no-match, so start from the chapter it points to, reread your product sentence for a missing material or use detail, and search again from there.",
+      "items": [
+        {
+          "title": "Tie-break by the notes",
+          "body": "The distinguishing rows in a result are separated by material and use. Read the note context attached to each candidate and choose the one your product sentence actually satisfies."
+        },
+        {
+          "title": "No match means refine, not settle",
+          "body": "A no-match is information: your description or the chapter is wrong somewhere. Use the chapter-level guidance the tool provides and re-enter the product with the detail you were missing."
+        }
+      ]
+    },
+    {
+      "id": "six-vs-ten",
+      "title": "Six-digit HS vs ten-digit US HTS",
+      "body": "The international HS code is six digits and is the same in every HS country. The United States extends those same first six digits to ten in the tariff schedule administered by the USITC, and US customs paperwork takes the ten-digit code. So the workflow is one pass: find the six-digit subheading, then confirm the ten-digit extension underneath it — the extra digits select the exact statistical and tariff line, and with it the duty rate. The lookup shows both layers in one result so the two never get mixed.",
+      "items": [
+        {
+          "title": "Where each is asked for",
+          "body": "Six digits for postal forms, platform listings and supplier documents; ten digits for US entry paperwork. Same product, two depths of the same line."
+        }
+      ]
+    },
+    {
+      "id": "official-check",
+      "title": "Finish against the official sources",
+      "body": "Close every search the same way: check the code against the official USITC HTS at hts.usitc.gov and against the WCO HS nomenclature before it goes on paperwork. This site is an unofficial reference — it cites the official sources with revision dates on every row, but it gives no classification guarantee. The defensible position is a code you traced through the notes yourself and confirmed on the official schedule, and a record of the revision you checked it against."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is the six-digit HS code the same in every country?",
+      "answer": "Yes at the subheading level. The first six digits are set by the World Customs Organization's Harmonized System and mean the same product in every HS country, which is why a supplier's code from another country still points at the right US heading. What differs is what countries add beyond six: the United States extends the line to ten digits for tariff and statistical reporting, and other trading partners use their own national extensions. So six digits travel; the deeper digits are local."
+    },
+    {
+      "question": "What is the difference between HS and HTS?",
+      "answer": "HS is the international six-digit nomenclature; HTS is the United States' ten-digit tariff schedule built on top of it. The first six digits of any HTS line are the HS code — the US adds four statistical and tariff digits that pick the exact line and its duty rate. In practice, use the six-digit HS for international and postal paperwork and the ten-digit HTS for US customs entry. The lookup on this site shows both layers in one result so you can move between them without re-searching."
+    },
+    {
+      "question": "Do leading zeros and dots matter when entering a code?",
+      "answer": "They matter to you and to the tool in the same way: keep the code exactly as written. Enter 0901 with its leading zero and 6109.10.00 with its dots, and the search matches the line as it appears in the official schedule — dots stripped or zeros dropped can land you on the wrong line or none at all. The same discipline applies when you copy a result into paperwork: paste it with its punctuation intact, because the format officials expect is the format the schedule uses."
+    },
+    {
+      "question": "What if several codes seem right, or nothing matches?",
+      "answer": "When several candidates fit, decide by material, composition and intended use, reading the chapter notes shown with each match in the lookup — the notes are what legally distinguish close codes, and the tool separates candidate rows by those differences rather than burying them. When nothing matches, do not guess a near-miss: take the chapter-level guidance the tool gives on a no-match, sharpen your product sentence with the detail it was missing (fiber percentage, construction, use), and search again. If you are still torn, confirm both finalists against the official schedule at hts.usitc.gov and choose the line whose note wording your product actually satisfies."
+    }
+  ]
+}

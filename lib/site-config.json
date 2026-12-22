@@ -238,6 +238,17 @@
       "copyContractRef": "copy:be2d7b216d1cb94353291f39be96d97712bd86d668ab46f9a051b5a6e50cf6b3",
       "verdict": "not_applicable",
       "lastModified": "2026-12-21"
+    },
+    {
+      "path": "/how-to-find-hs-code/",
+      "contentKey": "how-to-find-hs-code",
+      "role": "guide",
+      "title": "How to Find an HS Code for Your Product (Step-by-Step)",
+      "description": "How to find an HS code: narrow by chapter and heading, confirm the 6-digit subheading, then check the 10-digit US HTS against official USITC sources.",
+      "index": true,
+      "navLabel": "How to Find an HS Code",
+      "lastModified": "2026-12-22",
+      "canonical": "/how-to-find-hs-code/"
     }
   ],
   "nav": [
@@ -252,6 +263,10 @@
     {
       "label": "HTS Code Lookup",
       "href": "/hts-code-lookup/"
+    },
+    {
+      "label": "How to Find an HS Code",
+      "href": "/how-to-find-hs-code/"
     }
   ],
   "navGroups": [],
@@ -1369,10 +1384,14 @@
         },
         {
           "label": "HTS Code Lookup",
-          "href": "/hts-code-lookup/"
-        },
-        {
-          "label": "Pricing",
+      "href": "/hts-code-lookup/"
+    },
+    {
+      "label": "How to Find an HS Code",
+      "href": "/how-to-find-hs-code/"
+    },
+    {
+      "label": "Pricing",
           "href": "/pricing/"
         },
         {
@@ -1405,6 +1424,7 @@
   ],
   "footerNote": "An independent, unofficial reference run by its owner, reading only published USITC data. Nothing here is a classification guarantee or customs advice.",
   "contactEmail": "hello@hscode-lookup.com",
+  "attribution": false,
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [
@@ -1412,7 +1432,6 @@
       "google_sign_in"
     ]
   },
-  "attribution": false,
   "analyticsTags": {
     "clarity": "zwjkdynnzs",
     "gtm": "GTM-T9PF9GT4",
