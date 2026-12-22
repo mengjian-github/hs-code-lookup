@@ -1384,14 +1384,14 @@
         },
         {
           "label": "HTS Code Lookup",
-      "href": "/hts-code-lookup/"
-    },
-    {
-      "label": "How to Find an HS Code",
-      "href": "/how-to-find-hs-code/"
-    },
-    {
-      "label": "Pricing",
+          "href": "/hts-code-lookup/"
+        },
+        {
+          "label": "How to Find an HS Code",
+          "href": "/how-to-find-hs-code/"
+        },
+        {
+          "label": "Pricing",
           "href": "/pricing/"
         },
         {
@@ -1433,6 +1433,7 @@
     ]
   },
   "analyticsTags": {
+    "ga4": "G-5VETHG9JTG",
     "clarity": "zwjkdynnzs",
     "gtm": "GTM-T9PF9GT4",
     "plausible": {
