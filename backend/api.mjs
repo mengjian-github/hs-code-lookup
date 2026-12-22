@@ -4,6 +4,15 @@
 // and payment route answers its documented "not connected" state while the
 // contact inbox and the free tools keep working. Each route is wired to turn
 // on by itself once its key is on the Worker.
+import {
+  applyPayEvent,
+  createD1Store,
+  normalizePaidEvent,
+  readProjectId,
+  readType,
+  sha256Hex,
+} from "./pay.mjs";
+import { handleRelay } from "./pay-relay.mjs";
 
 const JSON_HEADERS = {
   "content-type": "application/json; charset=utf-8",
@@ -68,13 +77,27 @@ function authConfig(env) {
   return json({ sign_in_ready: googleConfigured(env) });
 }
 
-function googleStart(request, env) {
-  if (!googleConfigured(env)) {
-    if (wantsHtml(request)) return notConfiguredRedirect(request);
-    return json({ error: "google_auth_not_configured" }, 409);
-  }
-  const origin = new URL(request.url).origin;
+// Each start creates its own state row in D1, bound to the browser's durable
+// proof cookie (hashed at rest), so a second Google start never overwrites the
+// first attempt. Every state expires within 600 seconds and is consumed
+// atomically (one UPDATE that claims it) before the token exchange, so a state
+// can be exchanged exactly once.
+const OAUTH_STATE_TTL_MS = 600_000;
+
+async function startGoogleAttempt(request, env, origin) {
+  const proof = readCookie(request, "shipsite_oauth_proof") || randomHex(16);
   const state = randomHex(16);
+  const now = Date.now();
+  try {
+    await env.DB.prepare("DELETE FROM oauth_states WHERE expires_at < ?").bind(now).run();
+    await env.DB.prepare(
+      "INSERT INTO oauth_states (state, proof_hash, created_at, expires_at) VALUES (?, ?, ?, ?)"
+    ).bind(state, await sha256Hex(proof), now, now + OAUTH_STATE_TTL_MS).run();
+  } catch {
+    // No state store means no bound attempt: refuse rather than issue an
+    // unbound state.
+    return null;
+  }
   const authorize = new URL("https://accounts.google.com/o/oauth2/v2/auth");
   authorize.searchParams.set("client_id", env.GOOGLE_CLIENT_ID);
   authorize.searchParams.set("redirect_uri", `${origin}/api/auth/google/callback`);
@@ -82,17 +105,59 @@ function googleStart(request, env) {
   authorize.searchParams.set("scope", "openid email profile");
   authorize.searchParams.set("state", state);
   const headers = new Headers({ location: authorize.toString() });
-  headers.append("set-cookie", cookie("shipsite_oauth_state", state, 600));
+  // The proof cookie is the browser's identity, not the attempt: it outlives
+  // the 600-second state so a slow reader's earlier attempt stays valid.
+  headers.append("set-cookie", cookie("shipsite_oauth_proof", proof, 365 * 24 * 60 * 60));
   return new Response(null, { status: 302, headers });
+}
+
+async function googleStart(request, env) {
+  if (!googleConfigured(env) || !env.DB) {
+    if (wantsHtml(request)) return notConfiguredRedirect(request);
+    return json({ error: "google_auth_not_configured" }, 409);
+  }
+  const started = await startGoogleAttempt(request, env, new URL(request.url).origin);
+  if (!started) {
+    if (wantsHtml(request)) return notConfiguredRedirect(request);
+    return json({ error: "google_auth_unavailable" }, 503);
+  }
+  return started;
+}
+
+// Consume a state atomically: the same UPDATE that verifies it not-expired and
+// unconsumed also marks it consumed, so only the first callback wins. Returns
+// the row's proof hash, or null when the state is unknown, spent or expired.
+async function consumeOAuthState(env, state) {
+  if (!env.DB || !state) return null;
+  const claim = await env.DB.prepare(
+    "UPDATE oauth_states SET consumed = 1 WHERE state = ? AND consumed = 0 AND expires_at > ?"
+  ).bind(String(state), Date.now()).run();
+  if (!Number(claim?.meta?.changes)) return null;
+  const row = await env.DB.prepare("SELECT proof_hash FROM oauth_states WHERE state = ?")
+    .bind(String(state))
+    .first();
+  return row ? String(row.proof_hash || "") : null;
 }
 
 async function googleCallback(request, env) {
   const url = new URL(request.url);
-  const code = url.searchParams.get("code");
   const state = url.searchParams.get("state");
-  const expected = readCookie(request, "shipsite_oauth_state");
-  if (!code || !state || !expected || state !== expected) {
-    if (wantsHtml(request)) return notConfiguredRedirect(request);
+  const proof = readCookie(request, "shipsite_oauth_proof");
+  const code = url.searchParams.get("code");
+  const errorParam = url.searchParams.get("error");
+  // Both callback orders consume the state first, before anything else runs:
+  // Google's success redirect (code+state) and its error redirect
+  // (error+state) each get exactly one shot at the attempt.
+  const expectedProofHash = await consumeOAuthState(env, state);
+  const proofHash = proof ? await sha256Hex(proof) : "";
+  const backTo = (reason) => new Response(null, { status: 302, headers: { location: `${url.origin}/?sign_in=${reason}` } });
+  if (!expectedProofHash || !proofHash || expectedProofHash !== proofHash) {
+    if (wantsHtml(request)) return backTo("google_auth_invalid_state");
+    return json({ error: "google_auth_invalid_state" }, 400);
+  }
+  if (errorParam) return backTo("google_auth_error");
+  if (!code) {
+    if (wantsHtml(request)) return backTo("google_auth_invalid_state");
     return json({ error: "google_auth_invalid_state" }, 400);
   }
   if (!googleConfigured(env)) {
@@ -212,16 +277,58 @@ async function verifyStripeSignature(payload, header, secret) {
   return diff === 0;
 }
 
+// The provider's own webhook: verified with the owner's signing secret, then
+// pushed through the one fulfillment path shared with the relay.
 async function payWebhook(request, env) {
-  const payload = await request.text();
+  const secret = String(env.PAYMENT_WEBHOOK_SECRET || "");
+  const rawBody = await request.text();
+  let payload;
+  try {
+    payload = JSON.parse(rawBody);
+  } catch {
+    return json({ error: "invalid_body" }, 400);
+  }
+  const projectId = String(env.SHIPSITE_PROJECT_ID || "");
+  // A notification that names another project is acknowledged without any
+  // side effect and without reading further.
+  const payloadProject = readProjectId(payload);
+  if (projectId && payloadProject && payloadProject !== projectId) {
+    return json({ received: true });
+  }
+  if (!secret) return json({ error: "payments_not_connected" }, 503);
   const signature = request.headers.get("stripe-signature");
-  // A bad signature answers 400 even when PAYMENT_SECRET_KEY is missing.
-  const valid = await verifyStripeSignature(payload, signature, chargeKey(env));
-  if (!valid) return json({ received: false }, 400);
-  // Purchase and refund handling lands with the live payment key; nothing is
-  // granted from an unverified event.
-  return json({ received: true });
+  if (!(await verifyStripeSignature(rawBody, signature, secret))) {
+    return json({ error: "invalid_signature" }, 400);
+  }
+  const event = normalizePaidEvent(payload, { projectId, digest: await sha256Hex(rawBody) });
+  // Unrelated event types are acknowledged without side effects.
+  if (event.error) return json({ received: true });
+  if (!env.DB) return json({ error: "database_unavailable" }, 503);
+  try {
+    const result = await applyPayEvent(createD1Store(env.DB), event, { source: "webhook", now: Date.now() });
+    return json({ received: true, status: result.status, order_id: event.orderId });
+  } catch {
+    return json({ error: "database_unavailable" }, 503);
+  }
 }
+
+async function payRelay(request, env) {
+  const rawBody = await request.text();
+  if (!env.DB) return json({ error: "database_unavailable" }, 503);
+  try {
+    return await handleRelay({
+      rawBody,
+      signature: request.headers.get("stripe-signature"),
+      env,
+      store: createD1Store(env.DB),
+      now: Date.now(),
+      origin: url.origin,
+    });
+  } catch {
+    return json({ error: "database_unavailable" }, 503);
+  }
+}
+
 
 // -------------------------------------------------------------------- site --
 
@@ -295,6 +402,10 @@ export async function handleApi(request, _env, _ctx) {
   if (path === "/api/pay/return" && method === "GET") return payReturn();
   if (path === "/api/pay/portal" && method === "GET") return payUnavailable();
   if (path === "/api/pay/webhook" && method === "POST") return payWebhook(request, env);
+  if (path === "/api/pay/relay") {
+    if (method !== "POST") return json({ error: "method_not_allowed" }, 405);
+    return payRelay(request, env);
+  }
 
   if (path === "/api/_site/contact" && method === "POST") return contact(request, env);
   if (path === "/api/_site/events" && (method === "POST" || method === "GET")) return events(request);
