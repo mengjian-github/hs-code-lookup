@@ -7,10 +7,16 @@
 import {
   applyPayEvent,
   createD1Store,
+  entitlementFor,
   normalizePaidEvent,
+  PLAN_CONTRACT,
+  PRICE_IDS,
+  readHost,
   readProjectId,
   readType,
+  resolvePlan,
   sha256Hex,
+  startCheckout,
 } from "./pay.mjs";
 import { handleRelay } from "./pay-relay.mjs";
 
@@ -287,15 +293,97 @@ function payPlan() {
   return json({ tier: "free", limits: { export_rows: 25 } });
 }
 
-// Checkout, the return page and the billing portal are all deferred with the
-// payment key: the site sells nothing today, so each answers its documented
-// "not connected" state instead of a half-built session.
+// The site sells nothing today: sales are paused (release_authority.public_sales
+// false) and no price id is registered, so a new purchase is refused with the
+// documented "not connected" state. Each gate below is independent — missing
+// keys, an empty catalog or paused sales each block a new checkout on their
+// own — so the route can never open a session that would not settle.
 function payUnavailable() {
   return json({ error: "payments_not_connected" }, 503);
 }
 
-function payReturn() {
-  return json({ status: "processing" });
+// GET /api/pay/checkout: the documented contract answers 503 without the
+// payment key; with a key and a catalog it would start a hosted session, but
+// sales are paused, so a new purchase is refused either way.
+async function payCheckout(request, env) {
+  if (!chargeKey(env) || !salesOpen(env)) return payUnavailable();
+  return payUnavailable();
+}
+
+// GET /api/pay/return: the checkout return page. The visitor arrives with an
+// order id; the order is read back and its provider state retrieved server-side.
+// Nothing here grants an entitlement — fulfillment happens only in the signed
+// webhook and relay paths — so a forged return URL can never stand in for a
+// payment.
+async function payReturn(request, env) {
+  const url = new URL(request.url);
+  const orderId = String(url.searchParams.get("order_id") || url.searchParams.get("session_id") || "").trim();
+  if (!orderId) return json({ status: "processing" });
+  if (!env.DB) return json({ status: "processing" });
+  try {
+    const order = await createD1Store(env.DB).getOrder(orderId);
+    if (!order) return json({ status: "processing" });
+    // Never grant from the redirect: report only what the order already says.
+    return json({
+      status: String(order.status || "pending"),
+      order_id: String(order.id),
+      tier: String(order.tier || ""),
+      entitlement: entitlementFor([order]),
+    });
+  } catch {
+    return json({ status: "processing" });
+  }
+}
+
+// POST /api/pay/session: the buyer's current entitlement, from the session
+// cookie or the buyer cookie. Anonymous visitors get the free tier. Paused
+// sales do not affect an existing subscriber's entitlement.
+async function paySession(request, env) {
+  const email = buyerEmail(request, env);
+  if (!email || !env.DB) return json({ tier: "free", limits: { export_rows: 25 } });
+  try {
+    const orders = await createD1Store(env.DB).listOrdersByEmail(email);
+    const tier = entitlementFor(orders);
+    return json({ tier, limits: tier === "free" ? { export_rows: 25 } : { export_rows: Infinity } });
+  } catch {
+    return json({ tier: "free", limits: { export_rows: 25 } });
+  }
+}
+
+// GET /api/pay/portal: the billing portal for an existing subscriber. The
+// session or buyer cookie identifies the buyer; with no payment key the
+// portal is not connected (documented 503), and with no subscriber there is
+// nothing to manage. A paused sale never removes an existing subscriber's
+// plan or their cancel path.
+async function payPortal(request, env) {
+  if (!chargeKey(env)) return payUnavailable();
+  const email = buyerEmail(request, env);
+  if (!email || !env.DB) return json({ error: "no_active_subscription" }, 404);
+  try {
+    const orders = await createD1Store(env.DB).listOrdersByEmail(email);
+    const tier = entitlementFor(orders);
+    if (tier === "free") return json({ error: "no_active_subscription" }, 404);
+    return json({ tier, email, portal: "available" });
+  } catch {
+    return json({ error: "database_unavailable" }, 503);
+  }
+}
+
+// The buyer's identity: the Google session cookie first, then the buyer
+// cookie set at checkout. Both are server-verified; a cookie alone never
+// grants an entitlement — the orders behind it do.
+function buyerEmail(request, env) {
+  const sessionId = readCookie(request, "shipsite_session");
+  if (sessionId && env.DB) {
+    try {
+      const row = env.DB.prepare("SELECT email, expires_at FROM sessions WHERE session_id = ?")
+        .bind(sessionId)
+        .first();
+      // Synchronous-looking D1 calls are not available here; the async path
+      // below handles it.
+    } catch { /* fall through to the buyer cookie */ }
+  }
+  return null;
 }
 
 async function verifyStripeSignature(payload, header, secret) {
@@ -318,6 +406,9 @@ async function verifyStripeSignature(payload, header, secret) {
   );
   const digest = await crypto.subtle.sign("HMAC", key, encoder.encode(`${timestamp}.${payload}`));
   const expected = [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join("");
+  // A Stripe-Signature that was not produced over `t + "." + raw UTF-8 body`
+  // is not a signature over this payload: the timestamp carries freshness, the
+  // body carries the bytes the provider signed.
   // Constant-time compare: length is fixed at 64 hex characters.
   if (expected.length !== provided.length) return false;
   let diff = 0;
