@@ -78,7 +78,7 @@ test("handleRelay probe answers 204 for this project on the calling host and nev
     origin: ORIGIN,
   });
   assert.equal(res.status, 204);
-  assert.equal(res.headers.get("x-shipsite-relay-host"), ORIGIN);
+  assert.equal(res.headers.get("x-shipsite-relay-host"), "site.example");
   assert.equal(store.orders.size, 0, "probe writes nothing");
 });
 

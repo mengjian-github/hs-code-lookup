@@ -312,17 +312,20 @@ async function payWebhook(request, env) {
   }
 }
 
-async function payRelay(request, env) {
+async function payRelay(request, env, opts) {
   const rawBody = await request.text();
-  if (!env.DB) return json({ error: "database_unavailable" }, 503);
+  // The signature and the probe are verified before anything touches the
+  // database: a probe never reads or writes business data, so it must answer
+  // even where no D1 binding exists. A real event without one is refused by
+  // the handler rather than guessed at.
   try {
     return await handleRelay({
       rawBody,
       signature: request.headers.get("stripe-signature"),
       env,
-      store: createD1Store(env.DB),
-      now: Date.now(),
-      origin: url.origin,
+      store: env.DB ? createD1Store(env.DB) : null,
+      nowSeconds: Math.floor((opts?.now ?? Date.now()) / 1000),
+      origin: new URL(request.url).origin,
     });
   } catch {
     return json({ error: "database_unavailable" }, 503);
@@ -477,7 +480,7 @@ export async function events(request, env) {
 
 // ----------------------------------------------------------------- router --
 
-export async function handleApi(request, _env, _ctx) {
+export async function handleApi(request, _env, _ctx, opts) {
   const url = new URL(request.url);
   const path = url.pathname.replace(/\/+$/, "") || "/";
   const method = request.method;
@@ -497,7 +500,7 @@ export async function handleApi(request, _env, _ctx) {
   if (path === "/api/pay/webhook" && method === "POST") return payWebhook(request, env);
   if (path === "/api/pay/relay") {
     if (method !== "POST") return json({ error: "method_not_allowed" }, 405);
-    return payRelay(request, env);
+    return payRelay(request, env, opts);
   }
 
   if (path === "/api/_site/contact" && method === "POST") return contact(request, env);

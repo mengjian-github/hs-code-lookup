@@ -73,8 +73,17 @@ export async function verifyRelaySignature(rawBody, header, secret, nowSeconds) 
 // (the Worker's own request origin), with the site's configured production
 // origin as the fallback for an offline caller that cannot know it.
 export function relayHostFor(env, origin) {
-  const host = String(origin || "").trim() || String(env?.NEXT_PUBLIC_SITE_URL || "").trim();
-  return host.replace(/\/+$/, "");
+  // The hostname a probe answers for is the site's configured production
+  // origin (never a value the probe itself supplies), falling back to the
+  // host the relay call arrives on. Scheme and trailing path are stripped:
+  // both sides compare a bare hostname, no scheme and no path.
+  const configured = String(env?.NEXT_PUBLIC_SITE_URL || "").trim();
+  const source = configured || String(origin || "").trim();
+  try {
+    return new URL(source).hostname.toLowerCase();
+  } catch {
+    return source.replace(/^https?:\/\//i, "").replace(/\/.*$/, "").toLowerCase();
+  }
 }
 
 export async function handleRelay({ rawBody, signature, env, store, nowSeconds, now, origin = "" }) {
@@ -107,7 +116,14 @@ export async function handleRelay({ rawBody, signature, env, store, nowSeconds, 
       return relayJson(403, { error: "relay_project_mismatch" });
     }
     const expectedHost = relayHostFor(env, origin);
-    if (readHost(payload) !== expectedHost) return relayJson(403, { error: "relay_host_mismatch" });
+    // The probe's own host field is compared as a bare hostname too: a caller
+    // that sends a scheme or a path means the same bare host, and neither is
+    // inferred from anything else in the probe body.
+    const probeHost = String(readHost(payload) || "")
+      .replace(/^https?:\/\//i, "")
+      .replace(/\/.*$/, "")
+      .toLowerCase();
+    if (probeHost !== expectedHost) return relayJson(403, { error: "relay_host_mismatch" });
     return new Response(null, { status: 204, headers: { "x-shipsite-relay-host": expectedHost } });
   }
 

@@ -347,7 +347,10 @@ export function normalizePaidEvent(payload, { projectId = "", digest = "" } = {}
   const amountCents = readAmountCents(payload, data);
   if (!Number.isFinite(amountCents) || amountCents <= 0) return { error: "amount_missing" };
 
-  const eventId = pick(payload.id, payload.event_id, payload.eventId) || (digest ? `sha_${digest.slice(0, 32)}` : "");
+  // An event without an id is refused: it cannot be deduplicated, so it can
+  // never be granted. (No digest fallback — a replayed id-less body would
+  // mint a new id each time the payload changed.)
+  const eventId = pick(payload.id, payload.event_id, payload.eventId);
   if (!eventId) return { error: "event_id_missing" };
 
   return {
