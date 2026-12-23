@@ -86,6 +86,11 @@
       }
     },
     {
+      "id": "pro-example",
+      "title": "What a Pro export looks like",
+      "body": "This example is reproducible: search \"insulated travel mug\" on the free lookup and you get the rows below. Free exports stop at 25 rows per file; a Pro export of the same search writes every matching row to one CSV, with the same columns and official source links."
+    },
+    {
       "id": "pro-monthly",
       "title": "Pro — monthly",
       "body": "New customers pay $1 for the first month, then $9.99/mo. Cancel anytime. Regular price $9.99/mo, billed monthly."
@@ -127,6 +132,10 @@
     {
       "question": "Can I get a refund?",
       "answer": "Yes. The refund policy is set out on the refunds page; monthly and yearly subscriptions are handled differently, and the page explains when each applies."
+    },
+    {
+      "question": "Is the paid export different from what I see on screen?",
+      "answer": "No. The CSV contains exactly the rows the tool returned — same columns, same official descriptions and source links — only more of them: up to 5,000 rows per file on Pro instead of the free 25. You can reproduce the on-screen result with any search before deciding to pay."
     },
     {
       "question": "Do I need an account to use the lookup itself?",
