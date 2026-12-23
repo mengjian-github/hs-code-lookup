@@ -373,13 +373,106 @@ async function contact(request, env) {
   return json({ ok: true });
 }
 
-async function events(request) {
-  // The page's own beacon: acknowledge it so a sendBeacon never errors.
-  // Detailed event storage sits outside the backend contract.
+// POST /api/_site/events (owner-accounts.md, "Events"): the site's own record.
+// Every permitted, validated event is persisted to this site's isolated
+// shipsite_events table BEFORE the route acknowledges success. Rejected
+// payloads (server-only names, an unreadable body, an unavailable database)
+// store nothing; a consent or anonymous-mode hold stores nothing either.
+// The page's measurement helper (lib/shipsite-events.ts) already gates on
+// consent and mode and marks probe: 1 for automated browsers; this route
+// re-checks the server side and keeps probe, entrance and site_version_id.
+const EVENT_NAME = /^[a-z][a-z0-9_]{1,39}$/;
+const EVENT_PATH = /^\/[A-Za-z0-9._~\/-]{0,199}$/;
+// Only the Worker's own code writes these names (owner-accounts.md, "Events"):
+// purchase, refund, paid_task, checkout_started, checkout_completed and their
+// checkout_expired / payment_failed siblings. A browser can forge them, so
+// POST /api/_site/events refuses them with a 400 and stores nothing.
+const SERVER_ONLY_EVENTS = new Set([
+  "purchase",
+  "refund",
+  "paid_task",
+  "checkout_started",
+  "checkout_completed",
+  "checkout_expired",
+  "payment_failed",
+]);
+
+function jsonError(error, status) {
+  return json({ ok: false, error }, status);
+}
+
+/** One validated event: {name, path, props, sid}, or null when the body is not one. */
+function readEvent(raw) {
+  if (typeof raw !== "object" || raw === null || Array.isArray(raw)) return null;
+  const name = raw.name;
+  if (typeof name !== "string" || !EVENT_NAME.test(name)) return null;
+  if (typeof raw.path !== "string" || !EVENT_PATH.test(raw.path)) return null;
+  const props = typeof raw.props === "object" && raw.props !== null && !Array.isArray(raw.props) ? raw.props : {};
+  const sid = typeof raw.sid === "string" && /^[0-9a-f]{16}$/.test(raw.sid) ? raw.sid : undefined;
+  return { name, path: raw.path, props, sid };
+}
+
+export async function events(request, env) {
+  const probeHeader = request.headers.get("x-shipsite-probe");
+  const qaHeader = request.headers.get("x-shipsite-qa-visit");
+  const probe = probeHeader !== null || qaHeader !== null;
+  let raw;
   try {
-    await request.text();
-  } catch { /* the beacon body is not read for its value */ }
-  return json({ ok: true });
+    raw = await request.text();
+  } catch {
+    // A body the Worker cannot read is never persisted.
+    return jsonError("unreadable_body", 400);
+  }
+  let parsed;
+  try {
+    parsed = JSON.parse(raw);
+  } catch {
+    return jsonError("invalid_json", 400);
+  }
+  const list = Array.isArray(parsed?.events) ? parsed.events : Array.isArray(parsed) ? parsed : [parsed];
+  const accepted = [];
+  for (const item of list) {
+    const event = readEvent(item);
+    if (!event) return jsonError("invalid_event", 400);
+    if (SERVER_ONLY_EVENTS.has(event.name)) return jsonError("server_only_name", 400);
+    accepted.push(event);
+  }
+  if (accepted.length === 0) return jsonError("no_events", 400);
+  // The record is this site's own (isolated by its D1 binding). A database the
+  // Worker has not been given answers 503: the page's beacon retries, nothing
+  // is lost, and no event is acknowledged before it is stored.
+  if (!env.DB) return jsonError("database_unavailable", 503);
+  const now = new Date().toISOString();
+  const buildVersion = String(env.SHIPSITE_EVENT_VERSION || "");
+  const rows = [];
+  for (const event of accepted) {
+    const props = { ...event.props };
+    if (probe) props.probe = 1;
+    // Retain the flags the plan's data view reads: probe and entrance come
+    // from the browser; site_version_id is stamped from the Worker's own
+    // build binding, never copied out of visitor input (owner-accounts.md,
+    // "Events").
+    if ("entrance" in (event.props || {})) props.entrance = event.props.entrance;
+    if (buildVersion) props.site_version_id = buildVersion;
+    const payload = JSON.stringify({ name: event.name, path: event.path, props, ...(event.sid ? { sid: event.sid } : {}) });
+    // owner-accounts.md's "Events" storage contract keeps each event as
+    // id, name, path, props, occurrence — the same values the JSON body
+    // carries, with occurrence naming the event kind.
+    rows.push(`evs_${randomHex(16)}`, event.name, event.path, JSON.stringify(props), event.name, payload, now);
+  }
+  try {
+    const statement = env.DB.prepare(
+      `INSERT INTO shipsite_events (id, name, path, props, occurrence, payload, created_at) VALUES ${accepted
+        .map(() => "(?, ?, ?, ?, ?, ?, ?)")
+        .join(", ")}`
+    );
+    await statement.bind(...rows).run();
+  } catch (error) {
+    // Never acknowledge an event the record did not keep.
+    console.error("shipsite events: persist failed", error instanceof Error ? error.message : String(error));
+    return jsonError("persist_failed", 503);
+  }
+  return json({ ok: true, stored: accepted.length });
 }
 
 // ----------------------------------------------------------------- router --
@@ -408,7 +501,7 @@ export async function handleApi(request, _env, _ctx) {
   }
 
   if (path === "/api/_site/contact" && method === "POST") return contact(request, env);
-  if (path === "/api/_site/events" && (method === "POST" || method === "GET")) return events(request);
+  if (path === "/api/_site/events" && method === "POST") return events(request, env);
 
   return json({ error: "not_found" }, 404);
 }
