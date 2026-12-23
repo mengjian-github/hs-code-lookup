@@ -13,6 +13,10 @@ export default function HowToFindHsCodePage() {
       content={content}
       toolHref="/hts-code-lookup/"
       toolVerb="Try the lookup as you read"
+      related={{
+        href: "/how-hs-codes-are-assigned/",
+        label: "How HS codes are assigned and classified",
+      }}
     />
   );
 }

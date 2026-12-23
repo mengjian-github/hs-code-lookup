@@ -14,7 +14,7 @@
     {
       "id": "step-describe",
       "title": "Step 1: Write the product down precisely",
-      "body": "Classification starts with words, not codes. Before touching any tariff schedule, write one honest sentence about the goods covering four things: what it is made of (material), what it is made from in what proportions (composition), what it does (function), and what the buyer uses it for (intended use). \"Shirt\" is not searchable; \"knitted cotton t-shirt, 100% cotton, for adult wear\" is. Vague descriptions are the most common reason a search returns the wrong chapter — the schedule distinguishes knitted from woven apparel, cotton from synthetic, and garments by use, so every one of those details moves you between codes.",
+      "body": "Classification starts with words, not codes. Before touching any tariff schedule, write one honest sentence about the goods covering four things: what it is made of (material), what it is made from in what proportions (composition), what it does (function), and what the buyer uses it for (intended use). \"Shirt\" is not searchable; \"knitted cotton t-shirt, 100% cotton, for adult wear\" is. Vague descriptions are the most common reason a search returns the wrong chapter — the schedule distinguishes knitted from woven apparel, cotton from synthetic, and garments by use, so every one of those details moves you between codes.\n\nTo understand the legal rules and hierarchy behind a result, read [How HS codes are assigned and classified](/how-hs-codes-are-assigned/).",
       "items": [
         {
           "title": "Material and composition",

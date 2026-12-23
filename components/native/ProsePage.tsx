@@ -71,10 +71,11 @@ function sectionBody(section: SectionNode): ReactNode {
   );
 }
 
-export function ProsePage({ content, toolHref = "/", toolVerb = "Look up an HS code now" }: {
+export function ProsePage({ content, toolHref = "/", toolVerb = "Look up an HS code now", related }: {
   content: PageContent;
   toolHref?: string;
   toolVerb?: string;
+  related?: { href: string; label: string };
 }) {
   const faq = (content.faq as FaqItem[] | undefined) ?? [];
   return (
@@ -103,6 +104,11 @@ export function ProsePage({ content, toolHref = "/", toolVerb = "Look up an HS c
             Enter a product description or a 6-digit/10-digit code and the lookup returns the heading,
             its parents and children, and the official USITC description.
           </p>
+          {related ? (
+            <p>
+              <a href={related.href}>{related.label}</a>
+            </p>
+          ) : null}
           <p>
             <a className="ss-button ss-button-primary" href={toolHref}>
               {toolVerb}

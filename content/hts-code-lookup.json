@@ -37,7 +37,7 @@
     {
       "id": "us-vs-international",
       "title": "International HS vs US HTS",
-      "body": "The harmonized system is the international six-digit nomenclature maintained by the World Customs Organization; the United States extends each line to ten digits for tariff and statistical reporting. A lookup that mixes the two layers without saying so is how a code that looks right ships wrong.",
+      "body": "The harmonized system is the international six-digit nomenclature maintained by the World Customs Organization; the United States extends each line to ten digits for tariff and statistical reporting. A lookup that mixes the two layers without saying so is how a code that looks right ships wrong.\n\nFor the legal and hierarchical rules behind a code, see [How HS codes are assigned and classified](/how-hs-codes-are-assigned/).",
       "items": [
         {
           "title": "Six digits travel",

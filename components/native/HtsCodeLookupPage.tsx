@@ -29,6 +29,9 @@ export default function HtsCodeLookupPage() {
 
         <Section id={usVsInternational.id} title={usVsInternational.title}>
           <p>{usVsInternational.body}</p>
+          <p>
+            <a href="/how-hs-codes-are-assigned/">How HS codes are assigned and classified</a>
+          </p>
           {usVsInternational.items?.length ? (
             <Points items={usVsInternational.items} />
           ) : null}

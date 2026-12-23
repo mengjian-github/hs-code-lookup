@@ -249,6 +249,17 @@
       "navLabel": "How to Find an HS Code",
       "lastModified": "2026-12-22",
       "canonical": "/how-to-find-hs-code/"
+    },
+    {
+      "path": "/how-hs-codes-are-assigned/",
+      "contentKey": "how-hs-codes-are-assigned",
+      "role": "guide",
+      "title": "HS Code Data Methodology: How Codes Are Assigned",
+      "description": "Understand the HS code data methodology: how codes are assigned, why notes and GRI decide borderline cases, and how to verify results in the lookup tool.",
+      "index": true,
+      "navLabel": "How codes are assigned",
+      "lastModified": "2026-12-23",
+      "canonical": "/how-hs-codes-are-assigned/"
     }
   ],
   "nav": [
@@ -1389,6 +1400,10 @@
         {
           "label": "How to Find an HS Code",
           "href": "/how-to-find-hs-code/"
+        },
+        {
+          "label": "How codes are assigned",
+          "href": "/how-hs-codes-are-assigned/"
         },
         {
           "label": "Pricing",

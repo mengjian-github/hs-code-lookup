@@ -1,0 +1,103 @@
+{
+  "title": "HS Code Data Methodology: How Codes Are Assigned",
+  "description": "Understand the HS code data methodology: how codes are assigned, why notes and GRI decide borderline cases, and how to verify results in the lookup tool.",
+  "h1": "How HS Codes Are Assigned and Classified",
+  "heroText": "An HS code is assigned from the goods themselves: their objective characteristics — material, construction, function and sometimes presentation — read through the legal text of headings, section and chapter notes, and the General Rules of Interpretation (GRI). A marketing name or a popular search keyword can help you begin a search, but neither decides classification. Start with a candidate in the [HS Code Lookup](/), then use the method below to test why it should — or should not — apply.",
+  "ctas": [
+    {
+      "label": "Search the lookup",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-determines-a-code",
+      "title": "What determines an HS code",
+      "body": "Classification is a legal comparison between a description of the goods and a structured nomenclature. Begin with facts that would still be true if the packaging label were removed: what the article is made of, how it is made, what it does, and, where the heading wording makes it relevant, how it is presented. Then test that description against the candidate heading and the notes attached to it. Two products with similar retail names can therefore separate by material or construction, while two plainly described names for the same goods should not. The method is hierarchical: first establish the correct heading, then the correct subheading beneath it, and only afterward consider a national tariff extension. Skipping levels hides the reason a code applies and makes a plausible search result look stronger than its legal basis."
+    },
+    {
+      "id": "who-assigns-codes",
+      "title": "Who assigns and maintains HS codes",
+      "body": "Authority is divided by level. The World Customs Organization (WCO) develops and maintains the international Harmonized System, including its six-digit structure. Countries and customs territories implement that system in their own legislation and may add more detailed national provisions. For the United States, the U.S. International Trade Commission (USITC) publishes the Harmonized Tariff Schedule of the United States (HTS). The international six digits provide the shared framework; the US schedule supplies the additional US tariff and reporting detail. This site uses official USITC tariff data downloaded from the USITC, self-hosts it by revision, and links each row to its official source with revision information. It is an unofficial reference, not a customs ruling or a classification guarantee."
+    },
+    {
+      "id": "six-digit-layer",
+      "title": "The six-digit layer, built into one example",
+      "body": "Use one running example throughout this guide: an adult t-shirt that is knitted and made of 100% cotton. The six digits read in pairs. **61** identifies Chapter 61, which covers articles of apparel and clothing accessories, knitted or crocheted. **6109** identifies the heading for T-shirts, singlets and other vests, knitted or crocheted. **610910** identifies the international subheading for those goods of cotton. Written with points for readability, that subheading is **6109.10**. A section is a wider grouping of chapters — here, Section XI groups textiles and textile articles — but it does not add another pair of digits to the code. This example also shows why one product sentence carries so much information: knitted construction supports Chapter 61 rather than a woven-apparel chapter, the garment description supports heading 6109, and cotton supports subheading 610910.",
+      "items": [
+        {
+          "title": "61 → 6109 → 610910",
+          "body": "Chapter, heading, subheading: each pair narrows the level above it. The chapter path and the wording at each level matter as much as the digits themselves."
+        }
+      ]
+    },
+    {
+      "id": "us-ten-digit-extensions",
+      "title": "US ten-digit extensions",
+      "body": "After the international six digits, USITC's schedule adds US detail in two named layers. **Digits 7–8** complete the eight-digit tariff provision, the level used for tariff classification and rates in the US schedule. **Digits 9–10** are statistical suffixes, supplying the finer statistical reporting detail attached to that tariff provision. A full US HTS number is therefore not the international code followed by arbitrary digits: every digit belongs to a defined line in the hierarchy and must be read with its indented descriptions. For the cotton t-shirt example, `610910` is only the shared starting point. The US lines below it must still be compared with the garment's specific descriptions. The first six digits are internationally recognizable; the later digits belong to the US schedule and cannot be assumed to work as extensions in another country."
+    },
+    {
+      "id": "section-and-chapter-notes",
+      "title": "Why section and chapter notes can overturn a plausible heading",
+      "body": "Notes are not commentary sitting beside the tariff. They sit within the legal structure of the sections and chapters and operate through the GRI. A note can define a technical term, state the scope of a group of goods, exclude particular articles from a chapter, establish how related headings are read, and, where applicable, govern subheadings or additional national provisions. A heading can therefore look like a strong match in isolation while a note in its chapter directs the goods elsewhere. For our t-shirt, the apparently simple word \"shirt\" is not enough: construction and chapter scope matter before the cotton subheading is even reached. Read the relevant section and chapter notes before choosing between candidates, and retain the specific exclusion or definition that ruled a candidate out. That reason becomes part of the classification record, not merely a step you performed in your head."
+    },
+    {
+      "id": "general-rules-of-interpretation",
+      "title": "General Rules of Interpretation, in their required order",
+      "body": "The GRI are a sequence, not six interchangeable tie-breakers. Try each rule only in its place and stop at the rule that resolves the classification. **GRI 1** gives legal effect to heading terms and to section and chapter notes; headings titles alone are only indicative. Apply GRI 1 to the running example by reading Chapter 61 and its notes, confirming that knitted apparel belongs there, matching the goods to the wording of heading 6109, and using chapter exclusions to reject competing chapters. **GRI 2** deals, in its two parts, with incomplete, unassembled or disassembled goods presenting the character of a complete article, and with mixtures or composite goods. **GRI 3** applies only when goods remain prima facie classifiable under two or more headings: first prefer the more specific description, then use essential character for mixtures and composite goods that remain unresolved, and finally use the last heading in numerical order among those equally considered.",
+      "items": [
+        {
+          "title": "GRI 4: the residual comparison",
+          "body": "If the earlier rules do not settle the case, classify under the heading appropriate to goods most akin to the goods in question."
+        },
+        {
+          "title": "GRI 5: certain cases and packing",
+          "body": "Special provisions cover specified cases presented with the articles they are designed to hold, and packing materials and packing containers, subject to their stated conditions."
+        },
+        {
+          "title": "GRI 6: subheadings only",
+          "body": "Once GRI 1–5 have fixed the heading, GRI 6 compares subheadings at the same level under that heading, applying relevant subheading notes as well. For our example, after heading 6109 is established, cotton supports `6109.10`; you do not compare its cotton subheading directly against a subheading in another heading."
+        }
+      ]
+    },
+    {
+      "id": "common-mistakes",
+      "title": "Common mistakes and what they cost you",
+      "body": "Use this checklist as an error-to-consequence check on a candidate, not as a substitute for the sequence above.",
+      "items": [
+        {
+          "title": "Taking the first keyword match",
+          "body": "A familiar label can sit at the wrong level or in the wrong branch. Check its chapter → heading → subheading path; otherwise a plausible phrase leads to the wrong hierarchy."
+        },
+        {
+          "title": "Confusing six digits with a US entry line — or exporting US extensions",
+          "body": "Six digits may be enough for an international form but are not a complete US HTS number. Conversely, copying US digits 7–10 into another country's paperwork produces an extension that country never assigned."
+        },
+        {
+          "title": "Skipping note exclusions",
+          "body": "The chosen heading can remain plausible even though a note expressly sends the goods elsewhere. The consequence is a code whose legal basis collapses when checked."
+        },
+        {
+          "title": "Stripping leading zeros or cleaning away punctuation",
+          "body": "Removing characters changes a code fragment and can prevent a prefix from finding its real lines. Enter the code as printed; the lookup preserves leading zeroes and points."
+        }
+      ]
+    },
+    {
+      "id": "check-with-the-tool",
+      "title": "Check the reasoning with the lookup",
+      "body": "For broad candidate discovery, run the exact product query `knitted cotton t-shirt` in the [lookup on the home page](/). For a US ten-digit check, use the [HTS code lookup](/hts-code-lookup/). To work the whole finding workflow with more preparation, follow the [step-by-step HS code guide](/how-to-find-hs-code/). Then run the code fragment `6109.10.00` to confirm the lines beneath that prefix. Do not expect a candidate list to hand you one unquestioned answer: the product's behavior is to return matching rows in context. Use the hierarchy to verify that heading 6109 sits beneath Chapter 61, compare the material and use descriptions, and read the governing note context and official USITC source link with its revision information. Copy or export only after the product description, notes and selected row agree.",
+      "items": [
+        {
+          "title": "Input to checked output",
+          "body": "Query `knitted cotton t-shirt` → candidate hierarchy including chapter 61 and heading 6109 → six-digit subheading `610910` → US rows examined beneath that prefix, with their own source links → final selection justified by cotton, knitted construction and the notes."
+        },
+        {
+          "title": "When the result does not fit",
+          "body": "Treat a missing match as a description or chapter problem, not permission to choose the nearest row. The tool supplies chapter-level guidance on a no-match; revise the material, construction or use detail and search again. Before paperwork, verify the chosen line against the official USITC schedule at hts.usitc.gov."
+        }
+      ]
+    }
+  ]
+}
