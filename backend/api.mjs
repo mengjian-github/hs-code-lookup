@@ -44,6 +44,35 @@ function cookie(name, value, maxAgeSeconds) {
   return bits.join("; ");
 }
 
+function decodeJwtPart(part) {
+  const b64 = String(part).replace(/-/g, "+").replace(/_/g, "/");
+  const pad = b64.length % 4 ? "=".repeat(4 - (b64.length % 4)) : "";
+  return JSON.parse(atob(b64 + pad));
+}
+
+/** OIDC ID token checks: iss, aud, exp, nonce (owner-accounts.md §sign-in). Returns "" when valid. */
+async function verifyIdToken(tokens, { clientId, nonceHash, issuer }) {
+  if (!tokens || typeof tokens.id_token !== "string") return "id_token_missing";
+  const parts = tokens.id_token.split(".");
+  if (parts.length !== 3) return "id_token_malformed";
+  let claims;
+  try {
+    claims = decodeJwtPart(parts[1]);
+  } catch {
+    return "id_token_malformed";
+  }
+  if (claims.iss !== issuer) return "id_token_bad_issuer";
+  const aud = claims.aud;
+  const audOk = Array.isArray(aud) ? aud.includes(clientId) : aud === clientId;
+  if (!audOk) return "id_token_bad_audience";
+  if (typeof claims.exp !== "number" || claims.exp * 1000 <= Date.now()) return "id_token_expired";
+  // Every attempt mints a nonce, so an ID token without one (or whose nonce
+  // does not hash to this attempt's stored value) never signs a session in.
+  if (typeof claims.nonce !== "string") return "id_token_bad_nonce";
+  if (nonceHash == null || (await sha256Hex(claims.nonce)) !== nonceHash) return "id_token_bad_nonce";
+  return "";
+}
+
 function randomHex(bytes) {
   const buf = new Uint8Array(bytes);
   crypto.getRandomValues(buf);
@@ -78,21 +107,24 @@ function authConfig(env) {
 }
 
 // Each start creates its own state row in D1, bound to the browser's durable
-// proof cookie (hashed at rest), so a second Google start never overwrites the
-// first attempt. Every state expires within 600 seconds and is consumed
-// atomically (one UPDATE that claims it) before the token exchange, so a state
-// can be exchanged exactly once.
+// proof cookie (hashed at rest) and to a fresh OIDC nonce, so a second Google
+// start never overwrites the first attempt. Every state expires within 600
+// seconds and is consumed atomically (one UPDATE that claims it) before the
+// token exchange, so a state can be exchanged exactly once.
 const OAUTH_STATE_TTL_MS = 600_000;
 
 async function startGoogleAttempt(request, env, origin) {
   const proof = readCookie(request, "shipsite_oauth_proof") || randomHex(16);
   const state = randomHex(16);
+  // The nonce is what proves the ID token answers this attempt and not an
+  // earlier or replayed one; only its hash is stored.
+  const nonce = randomHex(16);
   const now = Date.now();
   try {
     await env.DB.prepare("DELETE FROM oauth_states WHERE expires_at < ?").bind(now).run();
     await env.DB.prepare(
-      "INSERT INTO oauth_states (state, proof_hash, created_at, expires_at) VALUES (?, ?, ?, ?)"
-    ).bind(state, await sha256Hex(proof), now, now + OAUTH_STATE_TTL_MS).run();
+      "INSERT INTO oauth_states (state, proof_hash, nonce_hash, created_at, expires_at) VALUES (?, ?, ?, ?, ?)"
+    ).bind(state, await sha256Hex(proof), await sha256Hex(nonce), now, now + OAUTH_STATE_TTL_MS).run();
   } catch {
     // No state store means no bound attempt: refuse rather than issue an
     // unbound state.
@@ -104,6 +136,7 @@ async function startGoogleAttempt(request, env, origin) {
   authorize.searchParams.set("response_type", "code");
   authorize.searchParams.set("scope", "openid email profile");
   authorize.searchParams.set("state", state);
+  authorize.searchParams.set("nonce", nonce);
   const headers = new Headers({ location: authorize.toString() });
   // The proof cookie is the browser's identity, not the attempt: it outlives
   // the 600-second state so a slow reader's earlier attempt stays valid.
@@ -133,10 +166,11 @@ async function consumeOAuthState(env, state) {
     "UPDATE oauth_states SET consumed = 1 WHERE state = ? AND consumed = 0 AND expires_at > ?"
   ).bind(String(state), Date.now()).run();
   if (!Number(claim?.meta?.changes)) return null;
-  const row = await env.DB.prepare("SELECT proof_hash FROM oauth_states WHERE state = ?")
+  const row = await env.DB.prepare("SELECT proof_hash, nonce_hash FROM oauth_states WHERE state = ?")
     .bind(String(state))
     .first();
-  return row ? String(row.proof_hash || "") : null;
+  if (!row) return null;
+  return { proofHash: String(row.proof_hash || ""), nonceHash: row.nonce_hash == null ? null : String(row.nonce_hash) };
 }
 
 async function googleCallback(request, env) {
@@ -148,10 +182,13 @@ async function googleCallback(request, env) {
   // Both callback orders consume the state first, before anything else runs:
   // Google's success redirect (code+state) and its error redirect
   // (error+state) each get exactly one shot at the attempt.
-  const expectedProofHash = await consumeOAuthState(env, state);
+  const consumed = await consumeOAuthState(env, state);
+  const expectedProofHash = consumed ? consumed.proofHash : "";
+  const expectedNonceHash = consumed ? consumed.nonceHash : null;
   const proofHash = proof ? await sha256Hex(proof) : "";
   const backTo = (reason) => new Response(null, { status: 302, headers: { location: `${url.origin}/?sign_in=${reason}` } });
-  if (!expectedProofHash || !proofHash || expectedProofHash !== proofHash) {
+
+  if (!consumed || !expectedProofHash || !proofHash || expectedProofHash !== proofHash) {
     if (wantsHtml(request)) return backTo("google_auth_invalid_state");
     return json({ error: "google_auth_invalid_state" }, 400);
   }
@@ -178,6 +215,17 @@ async function googleCallback(request, env) {
     });
     if (!tokenRes.ok) throw new Error("token_exchange_failed");
     const tokens = await tokenRes.json();
+    // Full OIDC verification of the ID token before trusting the user: issuer,
+    // audience (our own client id), expiry and the nonce minted for this flow.
+    const idTokenProblem = await verifyIdToken(tokens, {
+      clientId: env.GOOGLE_CLIENT_ID,
+      nonceHash: expectedNonceHash,
+      issuer: "https://accounts.google.com",
+    });
+    if (idTokenProblem) {
+      if (wantsHtml(request)) return backTo(`google_${idTokenProblem}`);
+      return json({ error: idTokenProblem }, 401);
+    }
     const infoRes = await fetch("https://openidconnect.googleapis.com/v1/userinfo", {
       headers: { authorization: `Bearer ${tokens.access_token}` },
     });
