@@ -94,6 +94,80 @@ function chargeKey(env) {
     : String(env.PAYMENT_TEST_SECRET_KEY || env.PAYMENT_SECRET_KEY || "");
 }
 
+// The price catalog is the environment's declared price ids — never a literal
+// and never a guess. Preview charges the test ids, production the live ones;
+// unset or malformed JSON yields an empty catalog, and an empty catalog blocks
+// every new checkout.
+function catalogPrices(env) {
+  const raw = env.SHIPSITE_ENVIRONMENT === "production"
+    ? env.PAYMENT_PRICE_IDS
+    : (env.PAYMENT_TEST_PRICE_IDS ?? env.PAYMENT_PRICE_IDS);
+  if (!raw) return {};
+  try {
+    const parsed = JSON.parse(String(raw));
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return {};
+    const out = {};
+    for (const [k, v] of Object.entries(parsed)) {
+      if (typeof v === "string" && v) out[k] = v;
+    }
+    return out;
+  } catch {
+    return {};
+  }
+}
+
+// Sales follow the approved release decision: the site launches free-first
+// (lib/site-config.json publicSalesAllowed=false) and a purchase only opens
+// when the Worker is explicitly told sales are live. Absent or anything but
+// "true" keeps them closed.
+function salesOpen(env) {
+  return env.PUBLIC_SALES_OPEN === "true";
+}
+
+// The provider is Stripe, called with the environment's own key. Failures
+// surface as errors the checkout route maps to its documented responses.
+function stripeProvider(key) {
+  return {
+    async createCheckoutSession(request) {
+      const form = new URLSearchParams();
+      for (const [field, value] of Object.entries(request)) {
+        if (value === undefined || value === null) continue;
+        if (Array.isArray(value)) {
+          value.forEach((item, i) => flattenForm(form, `${field}[${i}]`, item));
+        } else if (typeof value === "object") {
+          flattenForm(form, field, value);
+        } else {
+          form.append(field, String(value));
+        }
+      }
+      const res = await fetch("https://api.stripe.com/v1/checkout/sessions", {
+        method: "POST",
+        headers: {
+          authorization: `Bearer ${key}`,
+          "content-type": "application/x-www-form-urlencoded",
+        },
+        body: form.toString(),
+      });
+      const payload = await res.json().catch(() => ({}));
+      if (!res.ok || !payload || !payload.url) {
+        throw Object.assign(new Error("provider_error"), {
+          code: payload && payload.error ? payload.error.code : "provider_error",
+        });
+      }
+      return { id: payload.id, url: payload.url };
+    },
+  };
+}
+
+function flattenForm(form, prefix, value) {
+  if (value === undefined || value === null) return;
+  if (typeof value === "object") {
+    for (const [k, v] of Object.entries(value)) flattenForm(form, `${prefix}[${k}]`, v);
+  } else {
+    form.append(prefix, String(value));
+  }
+}
+
 // ---------------------------------------------------------------- sign-in --
 
 function googleConfigured(env) {
@@ -278,14 +352,19 @@ async function authLogout(request, env) {
 
 function payStatus(env) {
   const key = chargeKey(env);
+  const prices = catalogPrices(env);
+  const open = salesOpen(env);
   return {
     keysBound: Boolean(key),
     mode: key ? (/^s[kr]_live_/.test(key) ? "live" : "test") : "test",
-    ready: Boolean(key),
+    // Ready only when a key is bound, sales are open and the catalog carries
+    // price ids: every missing piece keeps checkout blocked with it.
+    ready: Boolean(key) && open && Object.keys(prices).length > 0,
     project: String(env.SHIPSITE_PROJECT_ID || ""),
-    // No tier is registered yet: the site launches free-first, so checkout
-    // charges nothing and there are no product ids to report.
-    products: {},
+    // The catalog is the environment's declared price ids. The site launches
+    // free-first with sales paused and no price registered, so it reports an
+    // empty catalog and checkout stays blocked until the owner binds them.
+    products: { ...prices },
   };
 }
 
@@ -302,12 +381,68 @@ function payUnavailable() {
   return json({ error: "payments_not_connected" }, 503);
 }
 
-// GET /api/pay/checkout: the documented contract answers 503 without the
-// payment key; with a key and a catalog it would start a hosted session, but
-// sales are paused, so a new purchase is refused either way.
+// GET|POST /api/pay/checkout: the documented contract answers 503 without the
+// payment key, with an empty catalog or with sales paused (release_authority
+// .public_sales false) — each gate independent, so a missing key, a missing
+// price or a paused sale blocks a new purchase on its own. Only when the key
+// is bound, the catalog carries the plan's price id and sales are open does a
+// session start: the plan is resolved against the approved contract first, the
+// order is persisted before any redirect, and nothing here grants anything.
 async function payCheckout(request, env) {
-  if (!chargeKey(env) || !salesOpen(env)) return payUnavailable();
-  return payUnavailable();
+  const key = chargeKey(env);
+  const prices = catalogPrices(env);
+  if (!key || !salesOpen(env) || !Object.keys(prices).length) return payUnavailable();
+  const url = new URL(request.url);
+  const origin = url.origin;
+  const projectId = String(env.SHIPSITE_PROJECT_ID || "");
+  let planId = url.searchParams.get("plan_id") || url.searchParams.get("plan") || "";
+  let period = url.searchParams.get("period") || "";
+  let email = url.searchParams.get("email") || "";
+  if (request.method === "POST") {
+    const raw = await request.text();
+    let body = null;
+    try {
+      body = raw ? JSON.parse(raw) : null;
+    } catch {
+      return json({ error: "invalid_body" }, 400);
+    }
+    planId = planId || String(body?.plan_id || body?.plan || "");
+    period = period || String(body?.period || "");
+    email = email || String(body?.email || "");
+  }
+  planId = String(planId || "").trim();
+  if (!planId) return json({ error: "missing_plan" }, 400);
+  const resolved = resolvePlan({ planId, period: String(period || "").trim(), prices });
+  if (!resolved.ok) {
+    return json({ error: resolved.error || "unknown_plan" }, resolved.error === "unknown_plan" ? 404 : 400);
+  }
+  if (!env.DB) return json({ error: "database_unavailable" }, 503);
+  const orderId = randomHex(16);
+  const plan = resolved.plan;
+  const store = createD1Store(env.DB);
+  // startCheckout persists the opaque order itself before asking the provider
+  // for the hosted session — the order exists before any redirect.
+  const started = await startCheckout({
+    store,
+    planId: plan.planId,
+    period: plan.interval,
+    prices,
+    provider: stripeProvider(key),
+    orderId,
+    projectId,
+    origin,
+    email: String(email || "").trim(),
+    mode: env.SHIPSITE_ENVIRONMENT === "production" ? "live" : "test",
+  });
+  if (!started.ok) return json({ error: "provider_unavailable" }, 503);
+  return json({
+    ok: true,
+    order_id: started.order.id,
+    provider: "stripe",
+    payment_mode: started.order.payment_mode,
+    price_id: started.order.price_id,
+    url: started.session && started.session.url ? String(started.session.url) : "",
+  }, 201);
 }
 
 // GET /api/pay/return: the checkout return page. The visitor arrives with an
@@ -356,6 +491,8 @@ async function paySession(request, env) {
 // nothing to manage. A paused sale never removes an existing subscriber's
 // plan or their cancel path.
 async function payPortal(request, env) {
+  // Only the key gate is documented 503: an existing subscriber's cancel and
+  // management path is preserved while sales stay paused.
   if (!chargeKey(env)) return payUnavailable();
   const email = buyerEmail(request, env);
   if (!email || !env.DB) return json({ error: "no_active_subscription" }, 404);
@@ -633,9 +770,9 @@ export async function handleApi(request, _env, _ctx, opts) {
 
   if (path === "/api/pay/status" && method === "GET") return payStatus(env);
   if (path === "/api/pay/plan" && method === "GET") return payPlan();
-  if (path === "/api/pay/checkout" && method === "GET") return payUnavailable();
-  if (path === "/api/pay/return" && method === "GET") return payReturn();
-  if (path === "/api/pay/portal" && method === "GET") return payUnavailable();
+  if (path === "/api/pay/checkout" && (method === "GET" || method === "POST")) return payCheckout(request, env);
+  if (path === "/api/pay/return" && method === "GET") return payReturn(request, env);
+  if (path === "/api/pay/portal" && (method === "GET" || method === "POST")) return payPortal(request, env);
   if (path === "/api/pay/webhook" && method === "POST") return payWebhook(request, env);
   if (path === "/api/pay/relay") {
     if (method !== "POST") return json({ error: "method_not_allowed" }, 405);
