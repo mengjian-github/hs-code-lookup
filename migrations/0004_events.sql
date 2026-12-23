@@ -19,9 +19,5 @@ CREATE TABLE IF NOT EXISTS shipsite_events (
   payload TEXT,
   created_at TEXT
 );
-ALTER TABLE shipsite_events ADD COLUMN name TEXT;
-ALTER TABLE shipsite_events ADD COLUMN props TEXT;
-ALTER TABLE shipsite_events ADD COLUMN occurrence TEXT;
-
 CREATE INDEX IF NOT EXISTS idx_events_created ON shipsite_events (created_at);
 CREATE INDEX IF NOT EXISTS idx_events_name ON shipsite_events (name);

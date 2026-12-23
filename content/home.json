@@ -17,6 +17,12 @@
   ],
   "sections": [
     {
+      "id": "review",
+      "title": "Tell us how the search worked",
+      "body": "Every result comes from the published schedule and links back to its source, so you can check it yourself. After a lookup, if a code matched, a description confused you or something is missing, tell us through the [contact page](/contact/) — that is how this free tool gets better.",
+      "proof": true
+    },
+    {
       "id": "tool-support",
       "title": "What one search gives you",
       "body": "One box handles both ways people look a code up: a product phrase like \"cotton t-shirt\" or a code with its leading zeroes and dots kept exactly as written. Every match comes back as a row you can read, check and take with you.",

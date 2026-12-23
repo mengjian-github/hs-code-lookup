@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import content from "@/content/pricing.json";
 import { Faq, PlanCard, Plans, Section } from "@/components/Layout";
+import { FeedbackInvite } from "@/components/FeedbackInvite";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import { loadPage } from "@/lib/content";
 import { siteConfig } from "@/lib/site-config";
@@ -125,7 +126,11 @@ export default function PricingPage() {
 
         {rest.map((s) => (
           <Section key={s.id} id={s.id} title={s.title}>
-            <p>{renderCopy(s.body)}</p>
+            {/* Trust: the reproducible paid-outcome example is marked so the funnel
+                records proof_view when a visitor reads it. */}
+            <p data-shipsite-proof={s.id === "pro-example" ? "" : undefined}>
+              {renderCopy(s.body)}
+            </p>
           </Section>
         ))}
 
@@ -142,6 +147,8 @@ export default function PricingPage() {
         </div>
       </main>
       <SiteFooter config={siteConfig} />
+      {/* Owner 2026-12-21 「成功后邀请评价」: the visitor is invited after success, not before. */}
+      <FeedbackInvite />
     </>
   );
 }
