@@ -71,7 +71,9 @@ function pick(...values) {
 // by default: with no catalog there is no price, and a plan without a price is
 // rejected (`missing_price`) instead of charged.
 export function resolvePlan({ planId, period, prices = PRICE_IDS, contract = PLAN_CONTRACT }) {
-  const wanted = asString(planId);
+  // The plan id must match the contract exactly: no trimming, no case
+  // folding. "pro " or "PRO" is not a plan in the catalog.
+  const wanted = planId === undefined || planId === null ? "" : String(planId);
   const plan = contract.find((entry) => entry.planId === wanted);
   if (!plan) return { ok: false, error: "unknown_plan" };
   const wantedPeriod = asString(period);
