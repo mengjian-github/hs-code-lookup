@@ -95,7 +95,7 @@
         },
         {
           "title": "When the result does not fit",
-          "body": "Treat a missing match as a description or chapter problem, not permission to choose the nearest row. The tool supplies chapter-level guidance on a no-match; revise the material, construction or use detail and search again. Before paperwork, verify the chosen line against the official USITC schedule at hts.usitc.gov."
+          "body": "Treat a missing match as a description or chapter problem, not permission to choose the nearest row. The tool supplies chapter-level guidance on a no-match; revise the material, construction or use detail and search again. Before paperwork, verify the chosen line against the official USITC schedule at hts.usitc.gov, and read [How to read HTS chapter notes (and verify them on real codes)](/hts-chapter-notes/) to check the note references that justify the final selection."
         }
       ]
     }

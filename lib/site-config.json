@@ -260,6 +260,17 @@
       "navLabel": "How codes are assigned",
       "lastModified": "2026-12-23",
       "canonical": "/how-hs-codes-are-assigned/"
+    },
+    {
+      "path": "/hts-chapter-notes/",
+      "contentKey": "hts-chapter-notes",
+      "role": "guide",
+      "title": "HTS Chapter Notes: How to Read Them (With Real Lookups)",
+      "description": "Learn how HTS section and chapter notes exclude or limit tariff codes, then verify note references on real 10-digit items with the on-site lookup.",
+      "index": true,
+      "navLabel": "HTS Chapter Notes",
+      "lastModified": "2026-12-24",
+      "canonical": "/hts-chapter-notes/"
     }
   ],
   "nav": [
@@ -278,6 +289,10 @@
     {
       "label": "How to Find an HS Code",
       "href": "/how-to-find-hs-code/"
+    },
+    {
+      "label": "HTS Chapter Notes",
+      "href": "/hts-chapter-notes/"
     }
   ],
   "navGroups": [],
@@ -1404,6 +1419,10 @@
         {
           "label": "How codes are assigned",
           "href": "/how-hs-codes-are-assigned/"
+        },
+        {
+          "label": "HTS Chapter Notes",
+          "href": "/hts-chapter-notes/"
         },
         {
           "label": "Pricing",

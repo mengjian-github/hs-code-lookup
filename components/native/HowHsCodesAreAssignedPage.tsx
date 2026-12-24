@@ -11,6 +11,10 @@ export default function HowHsCodesAreAssignedPage() {
       content={content}
       toolHref="/hts-code-lookup/"
       toolVerb="Try the HTS code lookup"
+      related={{
+        href: "/hts-chapter-notes/",
+        label: "How to read HTS chapter notes (and verify them on real codes)",
+      }}
     />
   );
 }

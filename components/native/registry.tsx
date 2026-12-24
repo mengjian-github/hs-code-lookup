@@ -9,6 +9,7 @@ import ContactPage from "./ContactPage";
 import CookiesPage from "./CookiesPage";
 import HtsCodeLookupPage from "./HtsCodeLookupPage";
 import HowToFindHsCodePage from "./HowToFindHsCodePage";
+import HtsChapterNotesPage from "./HtsChapterNotesPage";
 import HowHsCodesAreAssignedPage from "./HowHsCodesAreAssignedPage";
 import PricingPage from "./PricingPage";
 import PrivacyPage from "./PrivacyPage";
@@ -31,6 +32,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/cookies/": CookiesPage,
   "/hts-code-lookup/": HtsCodeLookupPage,
   "/how-to-find-hs-code/": HowToFindHsCodePage,
+  "/hts-chapter-notes/": HtsChapterNotesPage,
   "/how-hs-codes-are-assigned/": HowHsCodesAreAssignedPage,
   "/pricing/": PricingPage,
   "/privacy/": PrivacyPage,

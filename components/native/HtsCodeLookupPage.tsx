@@ -31,6 +31,8 @@ export default function HtsCodeLookupPage() {
           <p>{usVsInternational.body}</p>
           <p>
             <a href="/how-hs-codes-are-assigned/">How HS codes are assigned and classified</a>
+            {" · "}
+            <a href="/hts-chapter-notes/">How to read HTS chapter notes</a>
           </p>
           {usVsInternational.items?.length ? (
             <Points items={usVsInternational.items} />
@@ -55,7 +57,7 @@ export default function HtsCodeLookupPage() {
 
         <Closing
           title={closing.title}
-          line={closing.body}
+          line={renderCopy(closing.body)}
           action={
             <a className="ss-button" href="#hts-search">{t.homeCta ?? "Search codes now"}</a>
           }

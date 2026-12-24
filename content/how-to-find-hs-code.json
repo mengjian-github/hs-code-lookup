@@ -104,7 +104,7 @@
     {
       "id": "official-check",
       "title": "Finish against the official sources",
-      "body": "Close every search the same way: check the code against the official USITC HTS at hts.usitc.gov and against the WCO HS nomenclature before it goes on paperwork. This site is an unofficial reference — it cites the official sources with revision dates on every row, but it gives no classification guarantee. The defensible position is a code you traced through the notes yourself and confirmed on the official schedule, and a record of the revision you checked it against."
+      "body": "Close every search the same way: check the code against the official USITC HTS at hts.usitc.gov and against the WCO HS nomenclature before it goes on paperwork. This site is an unofficial reference — it cites the official sources with revision dates on every row, but it gives no classification guarantee. The defensible position is a code you traced through the notes yourself and confirmed on the official schedule, and a record of the revision you checked it against. Once you have a candidate heading, [How to read HTS chapter notes (and verify them on real codes)](/hts-chapter-notes/) shows how the governing notes narrow it and how to verify them on the live code."
     }
   ],
   "faq": [
@@ -122,7 +122,7 @@
     },
     {
       "question": "What if several codes seem right, or nothing matches?",
-      "answer": "When several candidates fit, decide by material, composition and intended use, reading the chapter notes shown with each match in the lookup — the notes are what legally distinguish close codes, and the tool separates candidate rows by those differences rather than burying them. When nothing matches, do not guess a near-miss: take the chapter-level guidance the tool gives on a no-match, sharpen your product sentence with the detail it was missing (fiber percentage, construction, use), and search again. If you are still torn, confirm both finalists against the official schedule at hts.usitc.gov and choose the line whose note wording your product actually satisfies."
+      "answer": "When several candidates fit, decide by material, composition and intended use, reading the chapter notes shown with each match in the lookup — the notes are what legally distinguish close codes, and the tool separates candidate rows by those differences rather than burying them. When nothing matches, do not guess a near-miss: take the chapter-level guidance the tool gives on a no-match, sharpen your product sentence with the detail it was missing (fiber percentage, construction, use), and search again. If you are still torn, confirm both finalists against the official schedule at hts.usitc.gov and choose the line whose note wording your product actually satisfies. Then go deeper with How to Read HTS Chapter Notes (and Verify Them on Real Codes), a guide to reading the note references the lookup shows beside each candidate."
     }
   ]
 }

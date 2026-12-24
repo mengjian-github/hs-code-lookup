@@ -75,8 +75,9 @@ export function ProsePage({ content, toolHref = "/", toolVerb = "Look up an HS c
   content: PageContent;
   toolHref?: string;
   toolVerb?: string;
-  related?: { href: string; label: string };
+  related?: { href: string; label: string } | Array<{ href: string; label: string }>;
 }) {
+  const relatedLinks = related ? (Array.isArray(related) ? related : [related]) : [];
   const faq = (content.faq as FaqItem[] | undefined) ?? [];
   return (
     <>
@@ -104,9 +105,14 @@ export function ProsePage({ content, toolHref = "/", toolVerb = "Look up an HS c
             Enter a product description or a 6-digit/10-digit code and the lookup returns the heading,
             its parents and children, and the official USITC description.
           </p>
-          {related ? (
+          {relatedLinks.length ? (
             <p>
-              <a href={related.href}>{related.label}</a>
+              {relatedLinks.map((link, i) => (
+                <span key={link.href}>
+                  {i > 0 ? " · " : null}
+                  <a href={link.href}>{link.label}</a>
+                </span>
+              ))}
             </p>
           ) : null}
           <p>

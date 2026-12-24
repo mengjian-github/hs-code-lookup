@@ -1,0 +1,141 @@
+{
+  "title": "HTS Chapter Notes: How to Read Them (With Real Lookups)",
+  "description": "Learn how HTS section and chapter notes exclude or limit tariff codes, then verify note references on real 10-digit items with the on-site lookup.",
+  "h1": "How to Read HTS Chapter Notes (and Verify Them on Real Codes)",
+  "heroText": "Section and chapter notes are the legal rules printed at the front of each HTS section and chapter, and they settle the first question of classification — does any heading here cover my product? — before heading wording, materials or duty rates are compared at all. This guide shows where each note type sits in the schedule, how an exclusion clause removes a candidate code, and how to check the notes attached to a real ten-digit line in the site's lookup, with one cotton-knit example worked from input to checked output.",
+  "ctas": [
+    {
+      "label": "Open the HTS lookup",
+      "href": "/hts-code-lookup/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "why-notes-come-first",
+      "title": "Why the notes come before the headings",
+      "body": "Every HTS section and chapter opens with notes, and those notes are legal rules rather than commentary. They decide coverage: whether the headings printed underneath can reach your product at all. That question precedes everything else in classification, because a heading that describes your goods perfectly is still the wrong answer if a note has removed it from the chapter. Read in order, the schedule gives you a filter first and a description second. Reading descriptions while skipping the filter is how a plausible-looking code turns out to be wrong.",
+      "items": [
+        {
+          "title": "The question the notes answer",
+          "body": "Does any heading in this section or chapter cover my product? If the answer is no, nothing printed below it matters, however closely the wording resembles your goods."
+        },
+        {
+          "title": "Notes are not optional context",
+          "body": "They carry the same authority as the tariff lines they govern. A note you skipped is a rule you did not apply."
+        }
+      ]
+    },
+    {
+      "id": "where-each-note-sits",
+      "title": "Where each note type sits in the schedule",
+      "body": "Notes exist at four levels, and each one binds only what is printed beneath it. Section notes open a section and govern every chapter inside it. Chapter notes open a chapter and govern its headings. Heading notes and subheading notes sit inside the tariff lines themselves and govern the subheadings and statistical breakouts under them. A higher note cannot be ignored because a lower line looks specific: the lower line only exists inside the boundaries the higher notes drew.",
+      "items": [
+        {
+          "title": "Section notes",
+          "body": "Printed at the front of a section, they apply across all of its chapters. They can rule whole chapters out or fix the meaning of a term used in several of them, so they are worth reading once for the entire section."
+        },
+        {
+          "title": "Chapter notes",
+          "body": "The chapter's own exclusions and definitions. Most close calls are decided at this level, because this is where the schedule says what the chapter does and does not reach."
+        },
+        {
+          "title": "Heading and subheading notes",
+          "body": "Printed with the tariff lines, they narrow a single heading or subheading. This is the last filter before you start choosing digits."
+        }
+      ]
+    },
+    {
+      "id": "how-exclusions-narrow-candidates",
+      "title": "How an exclusion clause narrows your candidates",
+      "body": "An exclusion clause names a class of goods and states that the chapter does not cover them. Treat it as a test rather than as background reading: take your product sentence, hold it against each excluded class, and if your goods fall inside one, that chapter is finished for you — no heading inside it can be your code. Two habits make the test reliable. Read the clause to its end, because exclusions are frequently qualified by conditions and exceptions that change who is actually covered. And where a note also points to the chapter or heading that does cover the excluded goods, follow that pointer: an exclusion then becomes a route to the right place instead of a dead end.",
+      "items": [
+        {
+          "title": "Exclusions remove candidates",
+          "body": "Drop the whole chapter, not just the heading you were eyeing. A chapter you have excluded should not appear in your shortlist again, even if one of its lines reads like a perfect match."
+        },
+        {
+          "title": "Definitions fix the words",
+          "body": "A note can define a term used in the headings below it, and the schedule's meaning of a word may be narrower or wider than everyday speech. Read the definition before you trust the heading text."
+        },
+        {
+          "title": "Limitations set conditions",
+          "body": "Some notes restrict a heading to goods that meet a stated condition — a form, a use, a construction. Your product sentence has to satisfy the condition, not merely resemble the heading."
+        }
+      ]
+    },
+    {
+      "id": "read-notes-in-the-lookup",
+      "title": "Read the notes the lookup attaches to a match",
+      "body": "Notes are only useful when you read them against a real line, and the site's [HTS lookup](/hts-code-lookup/) puts the two side by side. Search a product name or a code — leading zeroes and dots are kept exactly as typed — and each result comes back as a hierarchy path running chapter → heading → subheading, with the note references that govern that match attached to the row, plus a USITC source link and the date the line was last checked. The path tells you which notes to read: start at the chapter named at the top of the path and work downward, because a chapter-level note applies to everything under it.",
+      "items": [
+        {
+          "title": "Search by words or by digits",
+          "body": "A product phrase returns candidate lines to compare. A full or partial code returns every line beneath the prefix, which is how you confirm an extension a supplier gave you instead of trusting it."
+        },
+        {
+          "title": "No match is a signal, not an answer",
+          "body": "When nothing matches, the tool gives chapter-level guidance. Reread your product sentence for a missing material or use detail and search again, rather than settling on the closest row."
+        }
+      ]
+    },
+    {
+      "id": "worked-example-cotton-knit",
+      "title": "Worked example: the cotton-knit row, end to end",
+      "body": "Take a knitted cotton t-shirt and run it in the lookup. The match sits in the knitted apparel chapter, chapter 61, under heading 6109, and 6109.10 — the cotton subheading — is the line that fits the fiber content. The path shown on the row, chapter 61 → heading 6109 → 6109.10, tells you which notes govern it: the section notes for the textile section, then the chapter 61 notes, then anything printed with the heading itself. Read them in that order before accepting the row. If an exclusion in the chapter notes reaches knitted cotton garments, the row is wrong however well its description fits, and the note's pointer tells you where to look instead.",
+      "items": [
+        {
+          "title": "Input",
+          "body": "Type the product phrase as you would describe it — knitted, cotton, t-shirt — or paste a code you already hold. Either entry point reaches the same hierarchy."
+        },
+        {
+          "title": "Output to check",
+          "body": "Confirm the row carries each field described above: the hierarchy path, the note references, the USITC source link and the last-checked date. A row missing any of them is not yet a checked answer."
+        },
+        {
+          "title": "Likely mistakes",
+          "body": "Two errors recur on this line. Stopping at the six digits and assuming the extension below them. And reading the cotton subheading while skipping the chapter notes that decide whether the garment belongs in this chapter at all. Watch the fiber too: a blend is not the cotton subheading."
+        }
+      ]
+    },
+    {
+      "id": "notes-rates-and-ten-digits",
+      "title": "How notes relate to duty rates and the ten-digit code",
+      "body": "A note that excludes a heading removes its duty rate from consideration before you ever read it — the rate belongs to a line your product was never eligible for. That is why the notes are read first and the rate second. Below the note levels the schedule adds digits: the eight-digit tariff line and the ten-digit statistical extension sit under the subheading, and they select the exact US line and the rate attached to it. The lookup's hierarchy display shows where those extensions sit, so you can see that the extra digits refine a line the notes already permitted rather than opening a new one.",
+      "items": [
+        {
+          "title": "Where the extra digits live",
+          "body": "The eight- and ten-digit breakouts are refinements inside the subheading. They never override a note, and a rate printed on an excluded line is not a rate you can choose."
+        }
+      ]
+    },
+    {
+      "id": "when-the-lookup-is-not-enough",
+      "title": "When the lookup is not enough",
+      "body": "This site is an unofficial reference and gives no classification guarantee. The lookup is built for fast, sourced checking, not for the last word, so go to the USITC original text in these situations.",
+      "items": [
+        {
+          "title": "Before filing customs paperwork",
+          "body": "Whatever the tool shows, the entry is filed against the official schedule. Read the line there before the code goes on the form."
+        },
+        {
+          "title": "When an exclusion decides the case",
+          "body": "If your answer depends on whether a note excludes your goods, read that note in the original text rather than relying on the reference attached to the row."
+        },
+        {
+          "title": "When the heading wording is ambiguous",
+          "body": "If two headings both seem to fit, the notes and cross-references in the official text settle it — not the order of search results."
+        },
+        {
+          "title": "After any schedule revision",
+          "body": "Notes change with the schedule. Compare the row's last-checked date with the current revision and recheck anything that moved."
+        }
+      ]
+    },
+    {
+      "id": "verification-loop",
+      "title": "The verification loop to repeat on your own codes",
+      "body": "Run the same four moves on every product. Search the product or the code in the [HTS lookup](/hts-code-lookup/). Check the hierarchy and the note references on the row, and read the notes they point to before you read the description. Open the USITC source link. Compare the row's last-checked date with the current revision — if the two disagree, the official text wins. For the surrounding workflow, [how to find an HS code for your product](/how-to-find-hs-code/) covers the search method from description to six digits, and [how HS codes are assigned and classified](/how-hs-codes-are-assigned/) covers the legal hierarchy the notes sit in."
+    }
+  ]
+}

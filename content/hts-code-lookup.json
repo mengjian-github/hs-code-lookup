@@ -75,7 +75,7 @@
     {
       "id": "closing",
       "title": "Run the search",
-      "body": "Free and anonymous, with the official source one click away. The same box also answers a plain [HS code lookup](/) at the six-digit international level. Prefer to narrow chapter, heading and subheading by hand first? The guide [How to find the right HS code](/how-to-find-hs-code/) walks the method step by step, with worked ambiguous cases and the official check at the end."
+      "body": "Free and anonymous, with the official source one click away. The same box also answers a plain [HS code lookup](/) at the six-digit international level. Prefer to narrow chapter, heading and subheading by hand first? The guide [How to find the right HS code](/how-to-find-hs-code/) walks the method step by step, with worked ambiguous cases and the official check at the end. Before paperwork, read [How to read HTS chapter notes (and verify them on real codes)](/hts-chapter-notes/) to check the chapter and section notes that exclude or limit the code."
     }
   ],
   "faq": [
@@ -132,7 +132,7 @@
             "name": "Is this HTS code lookup free?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Every search runs free and anonymous in your browser, with no account. Paid plans add larger CSV exports, saved searches and export history, but the search itself costs nothing."
+              "text": "Yes. Every search runs free and anonymous in your browser, with no account. Paid plans add larger CSV exports, saved searches and export history, but the search itself costs nothing. For close calls, read How to Read HTS Chapter Notes (and Verify Them on Real Codes) — the notes shown with each match are what legally separate candidates."
             }
           }
         ]
