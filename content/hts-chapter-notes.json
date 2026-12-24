@@ -133,6 +133,29 @@
       ]
     },
     {
+      "id": "decision-rules-and-troubleshooting",
+      "title": "Decision rules and troubleshooting for note conflicts",
+      "body": "When two readings of a note seem possible, decide with a fixed order instead of preference. A specific exclusion beats a general inclusion. A note higher in the hierarchy beats a narrower line beneath it. A stated condition beats a resemblance: if your product fails the condition, the heading is closed no matter how well it describes. Use that order, then check the outcome against the worked example above.",
+      "items": [
+        {
+          "title": "The note and the heading disagree",
+          "body": "The note wins. Headings are descriptions, notes are rules; a line that reads perfectly under a contrary note is not a candidate."
+        },
+        {
+          "title": "Two chapters both look open",
+          "body": "Read each chapter's exclusion clauses first and drop every chapter that names your goods, then compare the survivors on heading wording and material."
+        },
+        {
+          "title": "The row's note reference points elsewhere",
+          "body": "Follow the pointer before accepting the row: an exclusion with a cross-reference is the schedule routing you to the chapter that does cover the product."
+        },
+        {
+          "title": "Nothing in the chapter matches",
+          "body": "Rework the product sentence with its material, construction and use, search again, and if the chapter still closes, the goods belong somewhere else entirely."
+        }
+      ]
+    },
+    {
       "id": "verification-loop",
       "title": "The verification loop to repeat on your own codes",
       "body": "Run the same four moves on every product. Search the product or the code in the [HTS lookup](/hts-code-lookup/). Check the hierarchy and the note references on the row, and read the notes they point to before you read the description. Open the USITC source link. Compare the row's last-checked date with the current revision — if the two disagree, the official text wins. For the surrounding workflow, [how to find an HS code for your product](/how-to-find-hs-code/) covers the search method from description to six digits, and [how HS codes are assigned and classified](/how-hs-codes-are-assigned/) covers the legal hierarchy the notes sit in."

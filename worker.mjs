@@ -1,4 +1,7 @@
 import { handleApi } from "./backend/api.mjs";
+import { handleShipsiteAuth } from "./lib/shipsite-auth.mjs";
+import { handleShipsiteRelay } from "./lib/shipsite-relay.mjs";
+import { fulfillStripeEvent } from "./backend/pay.mjs";
 
 // CSP script-src (CSP_SCRIPT_SRC wrangler var):
 //   unset / anything else -> no script-src of either kind (the default). The
@@ -215,6 +218,19 @@ export default {
     const canonical = publicHostRedirect(request, env);
     if (canonical) return Response.redirect(canonical, 308);
     const url = new URL(request.url);
+    // Shipsite platform mounts: Google sign-in (OAuth start/callback) and the
+    // owner relay for Stripe payment events. They own their paths and answer
+    // null elsewhere; both run before the site's own /api branch, but they
+    // leave /api/auth/me, /api/auth/logout and /api/pay/webhook to the site's
+    // handlers below.
+    const authResponse = await handleShipsiteAuth(request, env, { projectId: env.SHIPSITE_PROJECT_ID });
+    if (authResponse) return finishApiResponse(authResponse, env);
+    const relayResponse = await handleShipsiteRelay(request, env, {
+      projectId: env.SHIPSITE_PROJECT_ID,
+      fulfill: (event, e) => fulfillStripeEvent(event, e),
+    });
+    if (relayResponse) return finishApiResponse(relayResponse, env);
+
     // The site's own API: answered here, before the asset layer, so a route
     // is never treated as a missing page. /api paths skip the slash redirect
     // by design (transport rules: /api/ routes are not redirected).

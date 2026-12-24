@@ -577,3 +577,27 @@ export function createD1Store(db) {
     },
   };
 }
+
+// ---------------------------------------------------------------- fulfillment --
+
+// The one Stripe fulfillment path, shared by the direct webhook and the owner
+// relay. `event` arrives ALREADY VERIFIED (Stripe-Signature or the relay's
+// OWNER_RELAY_SECRET was checked by the caller); nothing here looks at either
+// credential. Dedup runs by Stripe event id and by order/business effect
+// (dedupeKeyFor), so a payment is granted once across both entry points.
+// Returns { received: true } only after the DB writes commit; throws when the
+// database is unavailable so the caller can answer 503 and Stripe retries.
+export async function fulfillStripeEvent(payload, env) {
+  const projectId = String(env.SHIPSITE_PROJECT_ID || "");
+  // A notification that names another project is acknowledged without any
+  // side effect and without reading further.
+  const payloadProject = readProjectId(payload);
+  if (projectId && payloadProject && payloadProject !== projectId) return { received: true };
+  const digest = await sha256Hex(JSON.stringify(payload));
+  const event = normalizePaidEvent(payload, { projectId, digest });
+  // Unrelated event types are acknowledged without side effects.
+  if (event.error) return { received: true };
+  if (!env.DB) throw new Error("database_unavailable");
+  const result = await applyPayEvent(createD1Store(env.DB), event, { source: "fulfill", now: Date.now() });
+  return { received: true, status: result.status, fulfilled: Boolean(result.fulfilled), order_id: event.orderId };
+}

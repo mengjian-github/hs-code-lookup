@@ -8,6 +8,7 @@ import {
   applyPayEvent,
   createD1Store,
   entitlementFor,
+  fulfillStripeEvent,
   normalizePaidEvent,
   PLAN_CONTRACT,
   PRICE_IDS,
@@ -326,25 +327,83 @@ async function googleCallback(request, env) {
   }
 }
 
+// The session store: the platform's auth module writes standard rows into
+// shipsite_sessions (id, token_hash = SHA-256 hex of the shipsite_session
+// cookie token, user_sub, user_email, expires_at as an ISO time). Rows in the
+// site's older `sessions` table stay valid too: a session the visitor already
+// holds is never revoked by a code change.
+async function sessionRow(request, env) {
+  const token = readCookie(request, "shipsite_session");
+  if (!token || !env.DB) return null;
+  const tokenHash = await sha256Hex(token);
+  try {
+    const row = await env.DB.prepare(
+      "SELECT id, user_sub, user_email, expires_at FROM shipsite_sessions WHERE token_hash = ?"
+    ).bind(tokenHash).first();
+    if (row) {
+      if (String(row.expires_at) <= new Date().toISOString()) return null;
+      return { email: String(row.user_email || ""), sub: String(row.user_sub || "") };
+    }
+  } catch { /* the platform table may not exist yet; fall through */ }
+  try {
+    const legacy = await env.DB.prepare(
+      "SELECT email, expires_at FROM sessions WHERE session_id = ?"
+    ).bind(token).first();
+    if (legacy && Number(legacy.expires_at) >= Date.now()) {
+      return { email: String(legacy.email || ""), sub: "" };
+    }
+  } catch { /* the legacy table may not exist either */ }
+  return null;
+}
+
+// The entitlement behind a session row: the tier the buyer's paid orders
+// grant, or free. A cookie alone never grants a plan — the orders behind it do.
+async function sessionEntitlement(request, env) {
+  const session = await sessionRow(request, env);
+  if (!session || !session.email || !env.DB) return { session: null, tier: "free", subscription: false };
+  let tier = "free";
+  try {
+    const orders = await createD1Store(env.DB).listOrdersByEmail(session.email);
+    tier = entitlementFor(orders);
+  } catch { /* an unreadable order list is not a broken session */ }
+  return { session, tier, subscription: tier !== "free" };
+}
+
 async function authMe(request, env) {
-  const sessionId = readCookie(request, "shipsite_session");
-  if (!sessionId || !env.DB) return json({ user: null }, 401);
-  const row = await env.DB.prepare("SELECT email, expires_at FROM sessions WHERE session_id = ?")
-    .bind(sessionId)
-    .first();
-  if (!row || Number(row.expires_at) < Date.now()) return json({ user: null }, 401);
-  return json({ user: { email: row.email } });
+  const { session, tier, subscription } = await sessionEntitlement(request, env);
+  if (!session) return json({ signedIn: false }, 401);
+  const email = session.email;
+  const name = email.includes("@") ? email.slice(0, email.indexOf("@")) : email;
+  return json({
+    signedIn: true,
+    user: { email, name, picture: null },
+    plan: tier,
+    subscription,
+  });
 }
 
 async function authLogout(request, env) {
-  const sessionId = readCookie(request, "shipsite_session");
-  if (sessionId && env.DB) {
+  const token = readCookie(request, "shipsite_session");
+  if (token && env.DB) {
     try {
-      await env.DB.prepare("DELETE FROM sessions WHERE session_id = ?").bind(sessionId).run();
+      const tokenHash = await sha256Hex(token);
+      await env.DB.batch([
+        env.DB.prepare("DELETE FROM shipsite_sessions WHERE token_hash = ?").bind(tokenHash),
+        env.DB.prepare("DELETE FROM sessions WHERE session_id = ?").bind(token),
+      ]);
     } catch { /* logging out never fails for the visitor */ }
   }
   const headers = new Headers(JSON_HEADERS);
   headers.append("set-cookie", cookie("shipsite_session", "", 0));
+  headers.append("set-cookie", cookie("shipsite_session_hint", "", 0));
+  // A browser navigation is sent back to the site's own front page; a fetch
+  // call keeps its JSON answer.
+  if (wantsHtml(request)) {
+    const out = new Headers({ location: "/" });
+    out.append("set-cookie", cookie("shipsite_session", "", 0));
+    out.append("set-cookie", cookie("shipsite_session_hint", "", 0));
+    return new Response(null, { status: 303, headers: out });
+  }
   return new Response(JSON.stringify({ ok: true }), { status: 200, headers });
 }
 
@@ -576,13 +635,10 @@ async function payWebhook(request, env) {
   if (!(await verifyStripeSignature(rawBody, signature, secret))) {
     return json({ error: "invalid_signature" }, 400);
   }
-  const event = normalizePaidEvent(payload, { projectId, digest: await sha256Hex(rawBody) });
-  // Unrelated event types are acknowledged without side effects.
-  if (event.error) return json({ received: true });
-  if (!env.DB) return json({ error: "database_unavailable" }, 503);
+  // Verified from here on: the shared fulfillment path (also used by the
+  // owner relay) does the project check, normalization, dedupe and grant.
   try {
-    const result = await applyPayEvent(createD1Store(env.DB), event, { source: "webhook", now: Date.now() });
-    return json({ received: true, status: result.status, order_id: event.orderId });
+    return json(await fulfillStripeEvent(payload, env));
   } catch {
     return json({ error: "database_unavailable" }, 503);
   }
