@@ -77,6 +77,11 @@
       "body": "Messages are answered by one person, so replies are not instant; most get a response within a few days. Corrections to code data are checked against the published USITC tariff schedule before any change is made."
     },
     {
+      "id": "form",
+      "title": "Send a message",
+      "body": "Write your email and your message below. It goes straight to the site's owner."
+    },
+    {
       "id": "cannot-help",
       "title": "What this site cannot help with",
       "body": "Hs Code Lookup is a search tool over published data, not a customs consultancy. It does not give binding classification advice and cannot tell you which duty rate applies to your shipment. For a ruling you can rely on legally, request a binding ruling from U.S. Customs and Border Protection through [CROSS](https://rulings.cbp.gov/), or work with a licensed customs broker. Questions about a specific import should also go there."

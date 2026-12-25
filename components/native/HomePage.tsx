@@ -1,6 +1,8 @@
 import { Faq, Section, Points, Closing } from "@/components/Layout";
 import { HtsSearchTool } from "./HtsSearchTool";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
+import { ContactForm } from "@/components/site/ContactForm";
+import { Body } from "./Body";
 import { readContent } from "@/lib/content";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { siteConfig } from "@/lib/site-config";
@@ -9,7 +11,12 @@ const content = readContent("home");
 
 export default function HomePage() {
   const t = uiStringsFor("en");
-  const [toolSupport, examples, aboutThisSite, closing] = content.sections;
+  const byId = Object.fromEntries(content.sections.map((s) => [s.id, s]));
+  const review = byId["review"];
+  const toolSupport = byId["tool-support"] ?? content.sections[0];
+  const examples = byId["examples"];
+  const aboutThisSite = byId["about-this-site"];
+  const closing = byId["closing"] ?? content.sections[content.sections.length - 1];
   return (
     <>
       <SiteHeader config={siteConfig} />
@@ -39,23 +46,19 @@ export default function HomePage() {
               ))}
             </ul>
           ) : null}
-        </Section>
-
-        <Section id={aboutThisSite.id} title={aboutThisSite.title}>
-          <p>{aboutThisSite.body}</p>
-          {aboutThisSite.table ? (
+          {examples.table ? (
             <div className="ss-scroll">
               <table className="ss-table">
-                <caption className="ss-visually-hidden">{aboutThisSite.table.caption}</caption>
+                <caption className="ss-visually-hidden">{examples.table.caption}</caption>
                 <thead>
                   <tr>
-                    {aboutThisSite.table.columns.map((col) => (
+                    {examples.table.columns.map((col) => (
                       <th scope="col" key={col}>{col}</th>
                     ))}
                   </tr>
                 </thead>
                 <tbody>
-                  {aboutThisSite.table.rows.map((row, i) => (
+                  {examples.table.rows.map((row, i) => (
                     <tr key={i}>
                       {row.cells.map((cell, j) => (
                         <td key={j}>{cell}</td>
@@ -67,6 +70,17 @@ export default function HomePage() {
             </div>
           ) : null}
         </Section>
+
+        <Section id={aboutThisSite.id} title={aboutThisSite.title}>
+          <Body text={aboutThisSite.body} id={aboutThisSite.id} />
+        </Section>
+
+        {review ? (
+          <Section id={review.id} title={review.title}>
+            <Body text={review.body} id={review.id} />
+            <ContactForm />
+          </Section>
+        ) : null}
 
         {content.faq?.length ? <Faq items={content.faq} /> : null}
 

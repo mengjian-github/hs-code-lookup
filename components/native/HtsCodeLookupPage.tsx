@@ -1,6 +1,7 @@
 import { Section, Closing, Points, Faq } from "@/components/Layout";
 import { HtsSearchTool } from "./HtsSearchTool";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
+import { Body } from "./Body";
 import { readContent } from "@/lib/content";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { siteConfig } from "@/lib/site-config";
@@ -28,7 +29,7 @@ export default function HtsCodeLookupPage() {
         />
 
         <Section id={usVsInternational.id} title={usVsInternational.title}>
-          <p>{usVsInternational.body}</p>
+          <Body text={usVsInternational.body} id={usVsInternational.id} />
           <p>
             <a href="/how-hs-codes-are-assigned/">How HS codes are assigned and classified</a>
             {" · "}
