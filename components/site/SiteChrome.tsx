@@ -40,7 +40,7 @@ export function SiteHeader({ config, path }: { config: SiteConfig; path?: string
           </Link>
         ))}
         actions={
-          <Link className="ss-header-cta" href="/#tool-support">
+          <Link className="ss-header-cta" href={here === "/" ? "#tool-support" : "/#tool-support"}>
             {t.headerCta}
           </Link>
         }

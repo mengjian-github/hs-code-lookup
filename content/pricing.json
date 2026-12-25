@@ -93,7 +93,7 @@
     {
       "id": "pro-monthly",
       "title": "Pro — monthly",
-      "body": "New customers pay $1 for the first month, then $9.99/mo. Cancel anytime. Regular price $9.99/mo, billed monthly."
+      "body": "Cancel anytime, billed monthly at the regular price."
     },
     {
       "id": "pro-yearly",
@@ -108,7 +108,7 @@
     {
       "id": "studio-yearly",
       "title": "Studio — yearly",
-      "body": "$24.99/mo, billed $299.90 yearly — about 17% saved against the monthly plan."
+      "body": "$24.99/mo, billed $299.90 yearly."
     },
     {
       "id": "payments",
