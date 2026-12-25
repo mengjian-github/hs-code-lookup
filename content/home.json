@@ -132,6 +132,76 @@
       }
     },
     {
+      "id": "how-to-read",
+      "title": "How to read a six-digit code: chapter, heading, subheading",
+      "body": "Every [harmonized code lookup](/hts-code-lookup/) ends in a number that only looks like one number. It is three decisions stacked on top of each other, and each pair of digits is one of them. Take 8419.11, the code a search often shortlists for kitchenware and vacuum vessels:\n\n- **84 — the chapter.** The first two digits name one of the tariff schedule's 99 chapters, each drawn around a broad industry or material. Chapter 84 is nuclear reactors, boilers and machinery; chapter 96 is miscellaneous manufactured articles, which is where vacuum flasks live.\n- **8419 — the heading.** Adding two digits picks one heading inside the chapter: 8419 is machinery, plant or laboratory equipment for the treatment of materials by a change of temperature — water heaters, sterilizers, dryers. The heading is the first place the schedule's own wording narrows what the code can cover.\n- **8419.11 — the subheading.** The last pair is the six-digit international level, shared by every country that uses the harmonized system. Here it reads \"instantaneous gas water heaters\" — nothing to do with travel mugs, as the example below shows.\n\nRead a code left to right and each step either confirms your product or rules the branch out. That is why the search returns the whole hierarchy with every row: a code you cannot read apart from its chapter is a code you cannot check."
+    },
+    {
+      "id": "worked-example",
+      "title": "A complete example: from product description to a checked code",
+      "body": "Here is the loop the tool is built around, run the way a real shipment would be, on a phrase people search every day: **insulated travel mug**. Everything below is what the tool actually returns from the current revision — the point is less the answer than the checking steps around it.\n\n- **Describe the product in plain words.** \"Insulated travel mug\" — a vacuum-walled drinking vessel with a lid, no heating element of its own. Write down what it is **and** what it does, because headings are worded by function.\n- **Search the phrase.** The top row the tool returns is 9617.00 — \"Vacuum flasks and other vacuum vessels, complete; parts thereof other than glass inners\". Chapter 96, heading 9617, and beside it the ten-digit US lines: 9617.00.10.00 (flasks and vessels with a capacity of not over 1 liter each) at 7.2%, and the other capacity lines beside it.\n- **Try the tempting shortcut too.** Searching the prefix **8419.11** also returns rows — and that is the lesson. 8419.11.00.00 is \"instantaneous gas water heaters\", duty Free, sitting in chapter 84 machinery. A prefix match is not a classification; it is a candidate to test.\n- **Check the candidates against the wording.** A gas water heater heats water with a burner; a travel mug only keeps liquid warm with a vacuum wall, and does not heat anything. Chapter 84's machinery headings cover treatment of materials by change of temperature — the mug does none. 8419.11 is out. 9617 covers vacuum vessels \"complete\" — a sealed double-wall mug is exactly that. In.\n- **Note the limits.** A four-row walkthrough is not a customs ruling: whether a particular lid assembly counts as a complete vessel, whether a product is a flask **or** a thermos-airpot under another heading, and what the statistical breakout requires are facts the six-digit level cannot settle. Chapter 99 also carries additional-duty lines for some vacuum-insulated coffee servers (9902.15, 9902.16, 9902.17), which apply only under the trade actions those subchapters create. The importer of record confirms the final line.",
+      "items": [
+        {
+          "title": "Input",
+          "body": "The product phrase as written, not a guessed code — the tool matches words before it matches digits."
+        },
+        {
+          "title": "Output",
+          "body": "Ranked rows with code, description, hierarchy path and duty rate, each with its official source link."
+        },
+        {
+          "title": "Verification",
+          "body": "The reading loop above: chapter, heading wording, exclusions, then the ten-digit line."
+        },
+        {
+          "title": "Limitation",
+          "body": "A lookup shortlists and shows the official wording; it never issues a binding classification."
+        }
+      ]
+    },
+    {
+      "id": "verify-usitc",
+      "title": "How to verify a line against the official USITC source",
+      "body": "Every row the tool returns carries a link to where that line is published, and checking one takes under a minute:\n\n- Open the row's source link, or go to the USITC's own [Harmonized Tariff Schedule search](https://hts.usitc.gov/) directly.\n- Paste the ten-digit code with its dots exactly as the tool shows it — leading zeroes and all. The official search is literal; 610910 and 6109.10 are different queries to it.\n- Read the official description beside the code and confirm it matches your product as precisely as the wording allows.\n- Click through to the **chapter notes** the line cites. Section and chapter notes legally override heading text: a product can read like a heading and still be excluded by a note.\n- Note the revision shown (this site tracks **Revision 24, released 12/07/2026**) so you can compare it with the revision your filing uses.\n\nIf the official line and the tool's row ever disagree, the official line wins — and the [contact page](/contact/) would like to hear about it, because that is a bug in this site's copy of the data."
+    },
+    {
+      "id": "free-limits",
+      "title": "What a free lookup can and cannot decide",
+      "body": "A free [harmonized code lookup](/hts-code-lookup/) is genuinely useful, and it is honest about where it stops. Here is the line, stated plainly.",
+      "items": [
+        {
+          "title": "It can: find the candidates",
+          "body": "Given a product phrase or a partial code, the search returns every row that matches, ranked, with the official description and the chapter-heading-subheading path for each."
+        },
+        {
+          "title": "It can: show duty rates and sources",
+          "body": "General rates, special program rates and the USITC page each row came from, so you can re-check anything without trusting this site."
+        },
+        {
+          "title": "It can: rule branches out",
+          "body": "Reading the hierarchy against your product, as in the worked example, eliminates wrong headings before they cost you a reclassification."
+        },
+        {
+          "title": "It cannot: classify",
+          "body": "The final code is the importer of record's responsibility, judged against the full product details, the section and chapter notes, and where needed a binding ruling from Customs."
+        },
+        {
+          "title": "It cannot: replace a ruling",
+          "body": "Binding rulings, exclusions from trade actions and statistical breakout rules live outside the six-digit schedule; a free search surfaces where they attach but does not decide them."
+        }
+      ]
+    },
+    {
+      "id": "six-or-ten",
+      "title": "Six digits or ten: when you need the ten-digit line",
+      "body": "Six digits get you to the international code every trading partner shares, and for understanding what a product group is, that is often all you need. A United States entry, though, is filed at ten digits, where the last four are the US statistical breakout — and the duty rate can differ between the lines under one six-digit code, as it does under 9617.00. When you are preparing paperwork, not just reading, run the [HTS code lookup](/hts-code-lookup/) to the ten-digit line; the tool page explains the extension layer in detail."
+    },
+    {
+      "id": "next-chapter-notes",
+      "title": "From a lookup to the chapter notes: the next step",
+      "body": "The single most common way a plausible code turns out to be wrong is a note nobody read. Every chapter of the schedule opens with notes that define terms, redirect products to other chapters and exclude whole families — chapter 84's notes alone reroute more machinery than most people expect. When a lookup gives you a candidate, read its chapter's notes before you commit: the [chapter notes guide](/hts-chapter-notes/) walks through where they sit, how they override heading text, and how to reach them from any row this tool returns."
+    },
+    {
       "id": "about-this-site",
       "title": "What this site is",
       "body": "Hs Code Lookup is an independent, unofficial reference for the harmonized system of tariff names and codes. It is run by its owner, reads only the published USITC data, and never fills a gap with a guess: a search with no match says so plainly. A returned code is a starting point, not a legal classification — the importer of record is responsible for the final ruling."
@@ -158,6 +228,14 @@
     {
       "question": "Do you keep my searches or files?",
       "answer": "No. The schedule data loads into your browser and the search runs on your device, so nothing you type is sent to this site's server, stored, or tracked. If a result looks wrong or a feature is missing, tell us through the [contact page](/contact/) — include the term or code you searched."
+    },
+    {
+      "question": "How accurate are the results?",
+      "answer": "Every row comes from the official Harmonized Tariff Schedule file the USITC publishes, so the codes, descriptions and duty rates are as accurate as that publication itself. The search does not interpret the schedule's legal notes for you — the [chapter notes guide](/hts-chapter-notes/) explains what to check next."
+    },
+    {
+      "question": "When is the data updated?",
+      "answer": "The dataset is the current revision of the official schedule (2026 Revision 24, released December 7, 2026), refreshed each time the USITC publishes a new revision, and each result links back to the official line so you can confirm the current text."
     },
     {
       "question": "Can the site tell me the right code for my product?",
