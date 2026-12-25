@@ -17,16 +17,19 @@ export default function HtsCodeLookupPage() {
       <main id="main" className="page page-tool">
         <section className="page-head page-head-tool">
           <h1>{content.h1}</h1>
-          {content.heroText ? <p className="page-lede">{renderCopy(content.heroText)}</p> : null}
         </section>
 
         <HtsSearchTool
           id="hts-search"
           t={t}
           headline={toolSupport.title}
-          lead={toolSupport.body}
           examples={["insulated travel mug", "8419.11", "fresh apples"]}
         />
+
+        <section className="page-intro">
+          {content.heroText ? <p className="page-lede">{renderCopy(content.heroText)}</p> : null}
+          <p>{renderCopy(toolSupport.body)}</p>
+        </section>
 
         <Section id={usVsInternational.id} title={usVsInternational.title}>
           <Body text={usVsInternational.body} id={usVsInternational.id} />

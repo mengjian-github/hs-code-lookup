@@ -93,6 +93,10 @@ button.ss-secondary{font-family:var(--font-text)}
 /* Sections below the first screen */
 .ss-section-title{font-size:var(--step-title);margin:0 0 0.75rem}
 .ss-measure{max-width:62ch}
+/* The kit's 80ch measure is wide in this typeface (over 100 characters a line);
+   62ch keeps reading text inside the 45-90 character measure everywhere. */
+:root{--ss-measure:62ch}
+.page-lede,.prose-lede,.prose p,.prose-list,.ss-steps,.ss-steps li,.ss-tool-lead,.page-intro p{max-inline-size:var(--ss-measure,62ch);max-width:62ch}
 .ss-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.25rem}
 .ss-band{background:var(--surface-alt)}
 
