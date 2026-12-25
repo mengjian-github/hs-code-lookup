@@ -14,7 +14,22 @@ export function FeedbackInvite() {
     ? ((siteConfig as { reviewSites?: ReviewSite[] }).reviewSites || [])
     : [];
   const list = sites.filter((s) => typeof s?.name === "string" && typeof s?.url === "string" && s.name && s.url);
-  if (!list.length) return null;
+  if (!list.length) {
+    // No review site is configured yet: the invite goes to the site's own
+    // contact form instead of inventing a review destination. No review, user
+    // count or refund promise is claimed here.
+    return (
+      <div className="page-close feedback-invite">
+        <h2 className="feedback-invite-title">Tell us what you need</h2>
+        <p data-shipsite-review-prompt="">
+          Reached the plans after using the free lookup? If a plan is missing
+          something or a sample does not match your product, tell us through
+          the <a href="/contact/">contact page</a> — that is what shapes the
+          paid plans next.
+        </p>
+      </div>
+    );
+  }
   return (
     <div className="page-close feedback-invite">
       <h2 className="feedback-invite-title">Used the lookup?</h2>

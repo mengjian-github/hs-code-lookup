@@ -201,6 +201,16 @@ export function HtsSearchTool({ t, id, headline, lead, hint, examples }: {
               </div>
             ) : null}
             {hits.length > 0 ? <p className="ss-source-note">{t.sourceNote}</p> : null}
+            {hits.length > 0 ? (
+              <details className="ss-feedback-invite" data-shipsite-review-prompt="">
+                <summary>Did this answer your question?</summary>
+                <p>
+                  Tell us how the search worked through the <a href="/contact/">contact page</a> —
+                  what you looked for and whether the result was clear. That is
+                  what shapes the site next.
+                </p>
+              </details>
+            ) : null}
           </div>
         ) : null
       }
