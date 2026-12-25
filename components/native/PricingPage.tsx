@@ -114,6 +114,29 @@ export default function PricingPage() {
         {payments ? (
           <Section id="payments" title={payments.title}>
             <p>{renderCopy(payments.body)}</p>
+            {payments.table ? (
+              <div className="ss-scroll">
+                <table className="ss-table">
+                  <caption className="ss-visually-hidden">{payments.table.caption}</caption>
+                  <thead>
+                    <tr>
+                      {payments.table.columns.map((col) => (
+                        <th scope="col" key={col}>{col}</th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {payments.table.rows.map((row, i) => (
+                      <tr key={i}>
+                        {row.cells.map((cell, j) => (
+                          <td key={j}>{renderCopy(cell)}</td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            ) : null}
             {payments.items?.length ? (
               <ul>
                 {payments.items.map((i, index) => (

@@ -113,7 +113,29 @@
     {
       "id": "payments",
       "title": "Payment and upgrades",
-      "body": "Checkout runs on Stripe with your own Google login on a Pro or Studio account. Upgrade or cancel from your account at any time; cancelling keeps your paid features until the end of the period you have paid for. Refund and cancellation details: see [refunds](/refund/) and the [terms of service](/terms/)."
+      "body": "Checkout runs on Stripe with your own Google login on a Pro or Studio account. Upgrade or cancel from your account at any time; cancelling keeps your paid features until the end of the period you have paid for. Refund and cancellation details: see [refunds](/refund/) and the [terms of service](/terms/).",
+      "table": {
+        "caption": "Price and billing period by plan",
+        "columns": ["Plan", "Monthly", "Yearly", "When you cancel"],
+        "rows": [
+          {
+            "cells": [
+              "Pro",
+              "$9.99/mo ($1 first month for new customers)",
+              "$8.33/mo, billed $99.90/year",
+              "Paid features stay until the end of the period you have paid for"
+            ]
+          },
+          {
+            "cells": [
+              "Studio",
+              "$29.99/mo",
+              "$24.99/mo, billed $299.90/year",
+              "Paid features stay until the end of the period you have paid for"
+            ]
+          }
+        ]
+      }
     }
   ],
   "faq": [
