@@ -1,0 +1,180 @@
+{
+  "title": "HTS Revision Guide: Check Your Code Is Still Current",
+  "description": "Before you rely on an HTS code, find which revision it came from and whether the line is still current. Read the revision stamp, then verify against USITC.",
+  "h1": "HTS Revisions: Which Revision Is Your Code From?",
+  "heroText": "A ten-digit HTS code is not a permanent identifier. It belongs to a published edition of the US tariff schedule, and the line you saved may since have been renamed, split, merged or removed. Before you put that code on an entry, find the revision behind it, read the stamp on a fresh lookup, and confirm the line on the official USITC schedule. This guide shows that check step by step using 6109.10.00.",
+  "ctas": [
+    {
+      "label": "Check a code in the lookup",
+      "href": "/hts-code-lookup/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-is-hts-revision",
+      "title": "What an HTS revision is",
+      "body": "An HTS revision is a published edition of the Harmonized Tariff Schedule of the United States issued by the US International Trade Commission, or USITC. The schedule is the official table of tariff lines used for US imports: ten-digit lines, their descriptions and their duty provisions sit inside a larger structure of sections, chapters, headings, notes and legal rules.\n\nA ten-digit line is only meaningful as part of that published structure at a particular point in time. The digits are a position in a schedule, not a name permanently attached to one product description. An authority can revise the wording around that position, divide one line into narrower lines, combine lines, or stop using a line altogether. The number alone therefore cannot tell you which description or duty provision it carried when it was issued.\n\nPeople identify an edition in two common ways. The edition-year label names the yearly basic schedule — an HTS 2026 revision reference uses that year-based way of naming the edition, without by itself telling you which in-year change set you hold. The HTS revision number identifies a specific revision within that publication sequence. When someone asks for the current HTS revision, the useful answer is not merely the year: it is the exact release label shown by USITC, together with the date you checked it. Likewise, an HTS revision number copied from a spreadsheet is evidence of where the code came from, not evidence that it remains the release in force.",
+      "items": [
+        {
+          "title": "Edition year",
+          "body": "A year label such as an HTS 2026 reference names the edition year. It is convenient shorthand, but leave room for revisions issued within that year."
+        },
+        {
+          "title": "Revision number or release label",
+          "body": "A more specific label narrows the edition to a published release. Copy it exactly as the source displays it rather than converting it into an approximate year."
+        }
+      ]
+    },
+    {
+      "id": "how-often-revised",
+      "title": "How often the schedule is revised — and when it was last updated",
+      "body": "The schedule starts with an annual basic edition. USITC can then issue revisions within the year, so the calendar does not move through a neat sequence of one change per month or one change only at New Year. That is why “when was the HTS last updated?” has two different answers depending on what you mean: the annual edition has a publication identity, while the latest published release may be a later in-year revision of it.\n\nTo answer the question for a real shipment, open hts.usitc.gov and read the current release information published there. Verify the current release name on USITC before repeating it in an entry memo, supplier email or internal checklist; do not infer the latest release by incrementing a revision label you found in an old document.\n\nThis guide is itself tied to a snapshot. Its last-updated date is the page update date carried in this guide's own publication metadata, and the dataset revision it was checked against is the dataset revision displayed alongside that date in this site's lookup results. Read those two values as a pair: the date tells you when this site's check was made, while the dataset revision identifies what that check examined. Neither value is a promise that USITC has published nothing since. For a filing decision, treat the live release information on hts.usitc.gov as the release authority.",
+      "items": [
+        {
+          "title": "Answering “when was the HTS last updated?” for your work",
+          "body": "Use USITC's current release name and its publication information for the latest official release. Use a row's last-checked date only for the more limited statement that this site's dataset was checked then."
+        },
+        {
+          "title": "Do not convert a date into a revision number",
+          "body": "A revision label and a last-checked date describe different things. A row checked recently still belongs to the dataset revision named in its stamp."
+        }
+      ]
+    },
+    {
+      "id": "revision-for-entry",
+      "title": "Which revision applies to your entry",
+      "body": "For an import entry, the revision in force on the relevant entry or filing date governs. Start from that date, not from the day you happened to save a code, the day a supplier sent a catalogue, or the date printed on a past invoice. If an entry is filed under a particular published schedule, that is the edition in which you must establish the line's wording and legal context.\n\nThis matters whenever a code has travelled through time. A code copied from last season's listing, a freight forwarder's old template or a broker worksheet may have come from an earlier revision. Its digits may still appear in a newer schedule with different wording. It may have been replaced by child lines, or it may no longer exist as an active line at all. A code that worked on a previous shipment is therefore a useful lead for a new classification, not a reusable filing instruction.\n\nBuild the habit around your own records. Alongside each code in a product master or quote sheet, keep the official revision label and the date you verified it. Then, when the entry date arrives, you can see immediately whether your evidence predates a newer release. If it does, repeat the check rather than editing the date by hand.",
+      "items": [
+        {
+          "title": "Saved on Tuesday is not the governing test",
+          "body": "The date you found the code explains provenance. The entry or filing date determines which schedule context you must check."
+        },
+        {
+          "title": "Keep the label with the code",
+          "body": "A bare ten-digit number stripped from its source link and revision label forces the next person to reconstruct its history."
+        }
+      ]
+    },
+    {
+      "id": "what-moves-between-revisions",
+      "title": "What moves between revisions",
+      "body": "Changes are not limited to duty rates. Classification-facing text and structure can move too, and a code can survive visually while its meaning shifts. Learn the change types generically so you can recognise them when comparing your saved row with the official release.",
+      "items": [
+        {
+          "title": "Renamed or reworded",
+          "body": "The digits remain, but the description or surrounding wording changes. Read the new text against the goods rather than assuming a familiar label covers the same scope."
+        },
+        {
+          "title": "Split",
+          "body": "One former line becomes several narrower lines, often distinguished by a characteristic such as material, specification or use. Your old code may now be a heading-like step on the way to a more specific line rather than the reporting line itself."
+        },
+        {
+          "title": "Merged",
+          "body": "Several former lines are brought together. A code once used for a narrower subset may no longer be the right ten-digit reporting line, or the combined line may carry different distinctions that you need to read."
+        },
+        {
+          "title": "Deactivated or removed",
+          "body": "A line stops being an active reporting line in the newer release. A search result, old PDF or supplier sheet can still display it; its continued appearance in an old document does not keep it active."
+        },
+        {
+          "title": "Changed above or beside the line",
+          "body": "A change in a superior heading, a chapter note or the structure above a candidate can alter where goods belong even when the ten-digit text looks unchanged. Always read the surrounding hierarchy and applicable notes."
+        }
+      ]
+    },
+    {
+      "id": "read-revision-stamp",
+      "title": "Step by step: run 6109.10.00 and read the revision stamp",
+      "body": "Try the check now in the site's [HTS code lookup](/hts-code-lookup/). Use the code as printed, with its dots, and read the result row from left to right rather than stopping at the digits. For an editable first pass, copy the input below into the lookup box. The example uses the same cotton T-shirt line already used elsewhere on this site.\n\nA successful run is not a wall of unrelated text: you should get candidate rows organised by their hierarchy, with the matching code and description, governing note context and source information. Read the international six-digit layer separately from the US ten-digit extension. Then find the row's dataset revision, its last-checked date and its link to the official USITC page. Those three elements answer three different questions: which data edition this site used, when that edition was checked, and where to verify the line officially.\n\nIf you are classifying a product rather than checking an inherited code, replace the code input with a precise product phrase and compare the candidate rows. For a cotton T-shirt, material and knitted construction are not decorative details; they are the facts that separate this path from nearby apparel lines.",
+      "items": [
+        {
+          "title": "Editable input — known code",
+          "body": "6109.10.00 — paste it exactly as shown, or try the prefix 6109.10 to see the lines beneath that prefix."
+        },
+        {
+          "title": "Editable input — product words",
+          "body": "knitted cotton t-shirt, 100% cotton, adult wear — use this when you want to test classification rather than merely validate a saved number."
+        },
+        {
+          "title": "Checked output to expect for 6109.10.00",
+          "body": "The cotton T-shirts, knitted line at the US ten-digit level, with its hierarchy path and note references, the six-digit and ten-digit layers kept distinct, and a source block carrying the dataset revision, last-checked date and USITC link. The site's live stamp, not this guide's text, is the value you should copy into a verification note."
+        },
+        {
+          "title": "What a checked row does and does not establish",
+          "body": "It establishes what this site's versioned dataset holds and where its official source is. It does not by itself establish that the line suits your goods, that it governs your entry date, or that USITC has published no later revision."
+        }
+      ]
+    },
+    {
+      "id": "one-code-across-revisions",
+      "title": "Follow one code across revisions",
+      "body": "Now compare 6109.10.00 with its past using the stamp you just read. First write down three things from the live row: the code and description exactly as shown, the dataset revision, and the last-checked date. Keep the row open. This is your current-lookup evidence.\n\nNext, open the row's USITC source link. On the official page, locate the line itself and read it in its hierarchy, not as a detached search snippet. Check whether the ten digits and the description match what the lookup row showed. Also read the release label on the official site so you know which revision you are looking at. Any difference you find here is a real verification difference — for example, current official wording where your lookup shows dataset wording, or an official release label newer than the dataset revision on your row — and it should send you back to the official text rather than to guesswork.\n\nTo see an earlier state, follow the official archive or search controls from hts.usitc.gov and select an earlier published revision. Search again for 6109.10.00, then compare four things side by side: existence, ten-digit code, full description and position in the hierarchy. If the line is present with the same description, record that narrow conclusion only: it was present with that description in the revision you selected. If you find different wording, a different position, child lines where you expected one line, or no active line at all, use the change types above to describe what happened. Do not fill the gap by copying a neighbouring line.",
+      "items": [
+        {
+          "title": "A simple comparison record",
+          "body": "Write: code checked; lookup dataset revision and last-checked date; official release label; earlier revision selected in the USITC archive; result for each of existence, code, description and hierarchy position."
+        },
+        {
+          "title": "Interpret matches narrowly",
+          "body": "Matching digits prove continuity of the number, not necessarily continuity of scope. Matching full text in its surrounding notes is stronger evidence, still tied to the revision you read."
+        },
+        {
+          "title": "Return to the live tool for a fresh baseline",
+          "body": "After an archive comparison, run 6109.10.00 again in [the lookup](/hts-code-lookup/) and confirm that the row's dataset revision is the one you intend to rely on. The archive comparison explains change; the fresh lookup gives you the site's current baseline to verify."
+        }
+      ]
+    },
+    {
+      "id": "limitations-troubleshooting",
+      "title": "Limitations and what to do when the check does not line up",
+      "body": "A lookup stamp is provenance, not a legal classification opinion. This site is an unofficial reference built from versioned USITC data; it does not guarantee classification and cannot replace the official schedule or advice on a disputed case. Even a perfectly matching row only tells you where the code sits. You still have to establish that its description, section and chapter notes and the General Rules of Interpretation fit the goods in front of you.",
+      "items": [
+        {
+          "title": "The code is absent from a fresh lookup",
+          "body": "Do not immediately conclude that USITC deleted it: first rule out punctuation mistakes and a prefix copied as a complete line. Try the dotted code, then the shorter prefix. If the official current schedule also shows no active line at that position, treat the old code as unusable until you classify the goods into a current line."
+        },
+        {
+          "title": "The code appears, but the description differs",
+          "body": "Compare the complete official wording and the level of the line, not a shortened label. A split, merge or scope revision can leave digits familiar while the meaning changes. Classify from your product facts again rather than editing the description to match your old code."
+        },
+        {
+          "title": "The official release is newer than the dataset revision",
+          "body": "You have found a freshness difference, and that is exactly what the stamp is for. Use the current official release for the official check, and do not describe the site's row as reflecting the newer release merely because its last-checked date looks recent."
+        },
+        {
+          "title": "Several rows fit the product words",
+          "body": "That is expected where candidates differ by material, construction or use. Read the distinguishing text and governing notes on each row. The notes linked in the result context — and the fuller explanation on [HTS chapter notes](/hts-chapter-notes/) — help you apply the legal exclusions and definitions rather than choosing by popularity."
+        },
+        {
+          "title": "You only hold a label such as “hts revision 24”",
+          "body": "Treat “hts revision 24” as an example of a revision label you might inherit from older paperwork: search for the exact official label on USITC and confirm which release it identifies before using it in an archive comparison. Do not assume that a number from old paperwork is a revision in force today."
+        }
+      ]
+    },
+    {
+      "id": "verify-usitc",
+      "title": "Verify against the USITC source",
+      "body": "No third-party row — including a row on this site — substitutes for the official schedule at hts.usitc.gov. The row's source link gets you to the right starting place quickly; the verification itself happens on USITC's page. Confirm three things there, in this order.\n\nFirst, confirm that the ten-digit line still exists as an active line in the release that applies to your entry. Second, confirm that its full description matches the goods and matches what you intended to copy; read enough of the hierarchy above it to be sure you are looking at the same branch. Third, confirm the revision label shown on the official page and record it with your verification date.\n\nIf your purpose is classification from scratch rather than code maintenance, pair that check with [HTS chapter notes](/hts-chapter-notes/) so you read the notes that govern a candidate line. Notes can rule out an apparently perfect description or define a term more narrowly than ordinary language. Keep a record of the official link, release label and date checked alongside the code in your product records; that record is what lets a colleague repeat your reasoning later.",
+      "items": [
+        {
+          "title": "Line still exists",
+          "body": "Check active presence at the ten-digit reporting level in the applicable release, not merely a mention in historical text or an old archive."
+        },
+        {
+          "title": "Description matches",
+          "body": "Compare the official wording with the product and with the lookup row. Investigate differences instead of averaging them away."
+        },
+        {
+          "title": "Revision label matches the task",
+          "body": "Record the official release label you actually read. It should be the release applicable to the entry or filing date you established earlier."
+        }
+      ]
+    },
+    {
+      "id": "standing-habit",
+      "title": "The standing habit before every filing",
+      "body": "Make revision checking part of release discipline rather than an emergency reaction to a rejected entry. Before every filing, open the [HTS lookup](/hts-code-lookup/), run the saved code, read its dataset revision and last-checked date, and follow through to USITC to confirm existence, description and the applicable release label. Then revisit your saved codes after each published USITC revision — especially codes tied to high-volume products, supplier templates and standing shipping instructions.\n\nA good standing record is short and repeatable: product description, ten-digit code, official release label, official link, date checked and any note reference that decided a close call. When a new revision appears, you are not redoing classification blindly; you are reviewing a documented position against a named change. Codes whose records no longer hold up go back through classification from the product facts, with [the working lookup](/hts-code-lookup/) as the starting point and USITC as the final check."
+    }
+  ]
+}

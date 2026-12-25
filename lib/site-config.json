@@ -271,6 +271,17 @@
       "navLabel": "HTS Chapter Notes",
       "lastModified": "2026-12-24",
       "canonical": "/hts-chapter-notes/"
+    },
+    {
+      "path": "/hts-updates/",
+      "contentKey": "hts-updates",
+      "role": "guide",
+      "title": "HTS Revision Guide: Check Your Code Is Still Current",
+      "description": "Before you rely on an HTS code, find which revision it came from and whether the line is still current. Read the revision stamp, then verify against USITC.",
+      "index": true,
+      "navLabel": "HTS revisions",
+      "lastModified": "2026-12-25",
+      "canonical": "/hts-updates/"
     }
   ],
   "nav": [
@@ -293,6 +304,10 @@
     {
       "label": "HTS Chapter Notes",
       "href": "/hts-chapter-notes/"
+    },
+    {
+      "label": "HTS revisions",
+      "href": "/hts-updates/"
     }
   ],
   "navGroups": [],

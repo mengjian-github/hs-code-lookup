@@ -2,7 +2,7 @@
   "title": "HTS Code Lookup — US 10-Digit Tariff Codes by Product",
   "description": "Look up US HTS 10-digit tariff codes by product or code number. Official USITC data, full hierarchy, chapter notes, duty rates and CSV export — free, in your browser.",
   "h1": "HTS Code Lookup",
-  "heroText": "This variant of the search is preset for United States imports: a product phrase or code returns every US ten-digit HTS line that matches, shown under its international six-digit parent. Each row carries the official description, the general duty rate, the special program rates, the governing chapter notes and a link to the USITC source, with the revision date it was checked on. Copy a code or export the matched rows as CSV — free, anonymous, nothing leaves your browser.",
+  "heroText": "This variant of the search is preset for United States imports: a product phrase or code returns every US ten-digit HTS line that matches, shown under its international six-digit parent. Each row carries the official description, the general duty rate, the special program rates, the governing chapter notes and a link to the USITC source, with the revision date it was checked on. Copy a code or export the matched rows as CSV — free, anonymous, nothing leaves your browser. To tell which revision a returned code came from and whether the line is still current, read [HTS Revisions: Which Revision Is Your Code From?](/hts-updates/).",
   "ctas": [
     {
       "label": "See what Pro adds",
