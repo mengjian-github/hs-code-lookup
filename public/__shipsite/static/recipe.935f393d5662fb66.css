@@ -20,4 +20,28 @@ th,td{text-align:left;padding:0.55rem 0.75rem}
 thead{border-bottom:2px solid var(--text-strong)}
 tbody tr+tr{border-top:1px solid var(--line)}
 tbody tr:nth-child(even){background:var(--surface-alt)}
+/* Inner-page heads (prose pages + plain page-head pages): the h1 was inheriting
+   body size and sat flush under the header; the lede sat tight under it. Scoped
+   to these two heads only — never a global h1 change. */
+main.page.prose-page > header.prose-hero > h1,
+main.page > .page-head:not(.page-head-tool) > h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.875rem, 1.5rem + 1.4vw, 2.75rem);
+  line-height: 1.12;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+main.page.prose-page > header.prose-hero { padding-block-start: clamp(24px, 3vw, 40px); }
+main.page.prose-page > header.prose-hero > p,
+main.page > .page-head:not(.page-head-tool) > p {
+  margin: 14px 0 0;
+  max-width: 70ch;
+  line-height: 1.55;
+}
+/* Section rhythm on prose pages: one interval of 32–48px between sections
+   (the adjacent section's top padding stays 0), never stacked gaps. */
+main.page.prose-page .ss-section { padding-block: clamp(32px, 4vw, 48px); }
+main.page.prose-page .ss-section + .ss-section { padding-block-start: 0; }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
