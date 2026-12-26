@@ -3,10 +3,13 @@ import { HtsSearchTool } from "./HtsSearchTool";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import { Body } from "./Body";
 import { readContent } from "@/lib/content";
+import { dataset } from "@/lib/hts/search";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { siteConfig } from "@/lib/site-config";
 
 const content = readContent("hts-code-lookup");
+// The tariff data's own last-checked stamp (show_last_updated), as on the home page.
+const lastUpdated = dataset().lastCheckedAt.slice(0, 10);
 
 export default function HtsCodeLookupPage() {
   const t = uiStringsFor("en");
@@ -29,6 +32,12 @@ export default function HtsCodeLookupPage() {
         <section className="page-intro">
           {content.heroText ? <p className="page-lede">{renderCopy(content.heroText)}</p> : null}
           <p>{renderCopy(toolSupport.body)}</p>
+          {lastUpdated ? (
+            <p className="ss-updated">
+              Last updated{" "}
+              <time dateTime={lastUpdated}>{lastUpdated}</time>
+            </p>
+          ) : null}
         </section>
 
         <Section

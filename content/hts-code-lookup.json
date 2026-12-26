@@ -182,6 +182,7 @@
     "@graph": [
       {
         "@type": "SoftwareApplication",
+        "dateModified": "2026-12-21",
         "name": "HTS Code Lookup",
         "url": "https://hscode-lookup.com/hts-code-lookup/",
         "applicationCategory": "BusinessApplication",
