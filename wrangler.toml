@@ -53,6 +53,8 @@ database_id = "bab2b200-9e55-4ee4-bb08-07fb69e868e9"
 NEXT_PUBLIC_SITE_URL = "https://prj-cf96174f-4ef-hs-code-lookup.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
 SHIPSITE_PROJECT_ID = "prj_cf96174f-4ef"
+PUBLIC_SALES_OPEN = "true"
+PAYMENT_TEST_PRICE_IDS = '{"pro":"__SET_AFTER_STRIPE_SETUP__","pro-annual":"__SET_AFTER_STRIPE_SETUP__","studio":"__SET_AFTER_STRIPE_SETUP__","studio-annual":"__SET_AFTER_STRIPE_SETUP__"}'
 
 [env.production]
 name = "hscode-lookup-com"
@@ -76,6 +78,8 @@ database_name = "hscode-lookup-db-prod"
 database_id = "690ad714-6377-4728-ab00-5ce3555d63fd"
 
 [env.production.vars]
-NEXT_PUBLIC_SITE_URL = "https://prj-cf96174f-4ef-hs-code-lookup.shipsite-preview.dev"
+NEXT_PUBLIC_SITE_URL = "https://hscode-lookup.com"
 SHIPSITE_ENVIRONMENT = "production"
 SHIPSITE_PROJECT_ID = "prj_cf96174f-4ef"
+PUBLIC_SALES_OPEN = "true"
+PAYMENT_PRICE_IDS = '{"pro":"__SET_AFTER_STRIPE_SETUP__","pro-annual":"__SET_AFTER_STRIPE_SETUP__","studio":"__SET_AFTER_STRIPE_SETUP__","studio-annual":"__SET_AFTER_STRIPE_SETUP__"}'

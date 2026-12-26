@@ -1055,9 +1055,9 @@
       "Searches official USITC HTS data in the browser: a product keyword or 6/10-digit code (leading zeroes, dots kept) returns every matching row with hierarchy, official description, source link and revision date, for copy or CSV export."
     ],
     "requiresAuth": true,
-    "requiresBilling": false
+    "requiresBilling": true
   },
-  "publicSalesAllowed": false,
+  "publicSalesAllowed": true,
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -1477,13 +1477,6 @@
   "footerNote": "An independent, unofficial reference run by its owner, reading only published USITC data. Nothing here is a classification guarantee or customs advice.",
   "contactEmail": "hello@hscode-lookup.com",
   "attribution": false,
-  "freeFirstLaunch": {
-    "reason": "no_domain",
-    "deferred": [
-      "own_domain",
-      "google_sign_in"
-    ]
-  },
   "analyticsTags": {
     "ga4": "G-5VETHG9JTG",
     "clarity": "zwjkdynnzs",

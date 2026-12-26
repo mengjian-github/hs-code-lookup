@@ -221,8 +221,9 @@ test("subscription checkouts carry metadata on subscription_data and payment mod
 test("the Pro intro is a first-purchase-only coupon, never a base-price change", () => {
   const built = buildCheckoutRequest({ planId: "pro", prices: ALL_PRICE_IDS, origin: "https://s.example" });
   assert.equal(built.plan.amountCents, usdToCents(9.99));
-  assert.ok(built.request.discounts?.[0].restrictions.first_time_transaction);
-  assert.equal(built.request.discounts[0].duration_in_months, 1);
+  // The discount carries only the code; first-time-only and one-period limits
+  // live on the promotion code / coupon objects on Stripe.
+  assert.deepEqual(built.request.discounts, [{ promotion_code: "shipsite-pro-intro" }]);
   // No intro on any other plan.
   for (const planId of ["pro-annual", "studio", "studio-annual"]) {
     const other = buildCheckoutRequest({ planId, prices: ALL_PRICE_IDS, origin: "https://s.example" });

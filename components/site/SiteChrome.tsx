@@ -7,6 +7,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Brand, Footer, Header } from "@/components/Layout";
+import { AccountArea } from "@/components/AccountArea";
 import type { SiteConfig } from "@/lib/site-config";
 import { uiStringsFor } from "@/lib/ui-strings";
 
@@ -15,8 +16,8 @@ function currentPath(href: string, path: string | null): boolean {
   return href === path || (href !== "/" && path.startsWith(href));
 }
 
-// Free-first launch: the header never shows a sign-in control; sign-in comes
-// back with the account launch, when /api/auth/config reports it ready.
+// Free-first launch ended: the header shows the account area (sign-in turns on
+// when /api/auth/config reports it ready); the words stay the site's own.
 export function SiteHeader({ config, path }: { config: SiteConfig; path?: string | null }) {
   const t = uiStringsFor(config.language);
   const here = usePathname() ?? path ?? null;
@@ -40,9 +41,12 @@ export function SiteHeader({ config, path }: { config: SiteConfig; path?: string
           </Link>
         ))}
         actions={
-          <Link className="ss-header-cta" href={here === "/" ? "#tool-support" : "/#tool-support"}>
-            {t.headerCta}
-          </Link>
+          <>
+            <AccountArea />
+            <Link className="ss-header-cta" href={here === "/" ? "#tool-support" : "/#tool-support"}>
+              {t.headerCta}
+            </Link>
+          </>
         }
         menuLabel={t.navToggleLabel}
         group={{

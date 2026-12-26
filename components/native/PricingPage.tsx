@@ -58,11 +58,9 @@ export default function PricingPage() {
                 featured
                 features={features("pro")}
                 action={
-                  // Free-first launch: no checkout yet — the plan stays readable,
-                  // buying opens with the payment launch.
-                  <span className="ss-button ss-button-primary" data-shipsite-coming-soon="pro">
-                    Coming soon
-                  </span>
+                  <a className="ss-button ss-button-primary" href="/api/pay/checkout?plan=pro" data-shipsite-checkout data-product="pro">
+                    Get Pro — $1 first month
+                  </a>
                 }
               />
               <PlanCard
@@ -72,9 +70,9 @@ export default function PricingPage() {
                 billing="month"
                 features={features("studio")}
                 action={
-                  <span className="ss-button ss-button-primary" data-shipsite-coming-soon="studio">
-                    Coming soon
-                  </span>
+                  <a className="ss-button ss-button-primary" href="/api/pay/checkout?plan=studio" data-shipsite-checkout data-product="studio">
+                    Get Studio
+                  </a>
                 }
               />
               <PlanCard
@@ -85,9 +83,9 @@ export default function PricingPage() {
                 billing="year"
                 features={features("pro")}
                 action={
-                  <span className="ss-button ss-button-primary" data-shipsite-coming-soon="pro">
-                    Coming soon
-                  </span>
+                  <a className="ss-button ss-button-primary" href="/api/pay/checkout?plan=pro-annual" data-shipsite-checkout data-product="pro-annual">
+                    Get Pro yearly
+                  </a>
                 }
               />
               <PlanCard
@@ -98,9 +96,9 @@ export default function PricingPage() {
                 billing="year"
                 features={features("studio")}
                 action={
-                  <span className="ss-button ss-button-primary" data-shipsite-coming-soon="studio">
-                    Coming soon
-                  </span>
+                  <a className="ss-button ss-button-primary" href="/api/pay/checkout?plan=studio-annual" data-shipsite-checkout data-product="studio-annual">
+                    Get Studio yearly
+                  </a>
                 }
               />
             </Plans>

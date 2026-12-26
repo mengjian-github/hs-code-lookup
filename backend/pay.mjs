@@ -149,15 +149,11 @@ export function buildCheckoutRequest({
   if (email) request.customer_email = email;
   if (mode === "subscription") request.subscription_data = { metadata };
   else request.payment_intent_data = { metadata };
+  // The first-time and one-period limits live on the promotion code itself in
+  // Stripe (restrictions.first_time_transaction on the code, duration=once on
+  // its coupon); a checkout discount carries only the code reference.
   if (introApplies(plan, intro, firstPurchase)) {
-    request.discounts = [
-      {
-        promotion_code: intro.promotionCode,
-        restrictions: { first_time_transaction: true },
-        duration: "once",
-        duration_in_months: 1,
-      },
-    ];
+    request.discounts = [{ promotion_code: intro.promotionCode }];
   }
   return { ok: true, plan, mode, metadata, request, orderId };
 }
