@@ -6,7 +6,7 @@
 
 import { useMemo, useState } from "react";
 import { Field, PrimaryAction, ToolFrame } from "@/components/Layout";
-import { runQuery, looksLikeCode, dutyText, pathOf, datasetSize, dataset, type Hit, type QueryResult } from "@/lib/hts/search";
+import { getEngine, looksLikeCode, dutyText, pathOf, datasetRelease, type Hit, type QueryResult } from "@/lib/hts/search";
 import { formatMessage, type UiStrings } from "@/lib/ui-strings";
 import { track } from "@/lib/shipsite-events";
 
@@ -35,7 +35,7 @@ export function HtsSearchTool({ t, id, headline, lead, hint, examples }: {
   const ready = query.trim().length > 0;
   const isCode = useMemo(() => looksLikeCode(query), [query]);
 
-  function run(event: React.FormEvent) {
+  async function run(event: React.FormEvent) {
     event.preventDefault();
     if (!ready) return;
     setExpanded(false);
@@ -46,7 +46,8 @@ export function HtsSearchTool({ t, id, headline, lead, hint, examples }: {
     }
     setBadCode(false);
     track("task_start", { tool: id, query_kind: isCode ? "code" : "text" });
-    const outcome = runQuery(query);
+    const engine = await getEngine();
+    const outcome = engine.runQuery(query);
     const outcomeHits = outcome.kind !== "empty" && outcome.kind !== "unknown-code" ? outcome.hits : [];
     if (outcomeHits.length > 0) {
       track("task_complete", { tool: id, hits: outcomeHits.length });
@@ -230,10 +231,4 @@ export function HtsSearchTool({ t, id, headline, lead, hint, examples }: {
     />
     </div>
   );
-}
-
-let release: string | null = null;
-export function datasetRelease(): string {
-  if (release === null) release = datasetSize() > 0 ? dataset().release : "2026";
-  return release;
 }

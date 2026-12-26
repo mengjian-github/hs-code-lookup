@@ -46,16 +46,19 @@ main.page > .page-head:not(.page-head-tool) > p {
 /* Section rhythm on prose pages: one interval of 32–48px between sections
    (the adjacent section's top padding stays 0), never stacked gaps. */
 main.page.prose-page .ss-section { padding-block: clamp(32px, 4vw, 48px); }
-main.page.prose-page .ss-section + .ss-section { padding-block-start: 0; }
 /* One reading measure and one vertical rhythm on the tool-led pages (QA
    page-order): prose and lists share the intro's 62ch measure, headings cap at
    the same width, and every section opens with one interval. */
-main.page.page-home, main.page.page-tool { --ss-measure: 62ch; }
+main.page.page-home, main.page.page-tool { --ss-measure: 640px; }
 main.page.page-home :is(h2,h3,h4), main.page.page-tool :is(h2,h3,h4) { max-inline-size: var(--ss-measure); }
 main.page.page-home :is(ul,ol), main.page.page-tool :is(ul,ol) { max-inline-size: var(--ss-measure); }
 main.page.page-home > .ss-section, main.page.page-tool > .ss-section { padding-block: clamp(32px,4vw,48px); }
-main.page.page-home > .ss-section + .ss-section, main.page.page-tool > .ss-section + .ss-section { padding-block-start: 0; }
-main.page.page-home > .page-intro + .ss-section, main.page.page-tool > .page-intro + .ss-section { padding-block-start: 0; }
+main.page.page-home > .page-intro, main.page.page-tool > .page-intro { margin-block-start: 0; }
+/* One reading measure: prose paragraphs share the lists'/headings' measure. */
+main.page.page-home > :is(.page-intro,.ss-section) :is(p,dl),
+main.page.page-tool > :is(.page-intro,.ss-section) :is(p,dl),
+main.page.page-home > .ss-faq :is(p,dl),
+main.page.page-tool > .ss-faq :is(p,dl) { max-inline-size: var(--ss-measure); }
 /* Long bold-led lists read as points, not a wall: the bold phrase on its own
    line, room between items. */
 main.page .ss-point-list li + li, main.page .ss-steps li + li, main.page .prose-list li + li { margin-block-start: 0.75em; }

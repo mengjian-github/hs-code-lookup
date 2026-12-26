@@ -3,16 +3,17 @@ import { HtsSearchTool } from "./HtsSearchTool";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import { Body } from "./Body";
 import { readContent } from "@/lib/content";
-import { dataset } from "@/lib/hts/search";
+import { getEngine } from "@/lib/hts/search";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { siteConfig } from "@/lib/site-config";
 
 const content = readContent("hts-code-lookup");
-// The tariff data's own last-checked stamp (show_last_updated), as on the home page.
-const lastUpdated = dataset().lastCheckedAt.slice(0, 10);
 
-export default function HtsCodeLookupPage() {
+export default async function HtsCodeLookupPage() {
   const t = uiStringsFor("en");
+  // The tariff data's own last-checked stamp (show_last_updated), as on the home page.
+  const engine = await getEngine();
+  const lastUpdated = engine.dataset().lastCheckedAt.slice(0, 10);
   const [toolSupport, usVsInternational, workedExample, closing] = content.sections;
   return (
     <>
