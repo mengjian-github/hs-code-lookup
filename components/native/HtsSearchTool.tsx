@@ -91,7 +91,7 @@ export function HtsSearchTool({ t, id, headline, lead, hint, examples }: {
     : null;
 
   return (
-    <div id="tool-support" data-capability="hts-search-dataset-query" data-operation="dataset-query">
+    <div id="tool-support" data-capability="hts-search" data-capability-id="hts-search-dataset-query" data-operation="dataset-query" data-state={state}>
     <ToolFrame
       id={id}
       label={t.resultsLabel}
@@ -105,6 +105,7 @@ export function HtsSearchTool({ t, id, headline, lead, hint, examples }: {
             <input
               id={`${id}-q`}
               name="query"
+              data-tool-input="query"
               type="text"
               inputMode="search"
               autoComplete="off"
@@ -121,6 +122,8 @@ export function HtsSearchTool({ t, id, headline, lead, hint, examples }: {
           )}
           <PrimaryAction
             type="submit"
+            className="primary"
+            data-jtbd-action=""
             aria-disabled={!ready}
             hint={ready ? undefined : t.notReadyQuery}
             onClick={ready ? undefined : (e) => e.preventDefault()}

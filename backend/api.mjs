@@ -447,14 +447,31 @@ function payUnavailable() {
 // is bound, the catalog carries the plan's price id and sales are open does a
 // session start: the plan is resolved against the approved contract first, the
 // order is persisted before any redirect, and nothing here grants anything.
+function isBrowserNavigation(request) {
+  const accept = (request.headers.get("accept") || "").toLowerCase();
+  const fetchMode = (request.headers.get("sec-fetch-mode") || "").toLowerCase();
+  return accept.includes("text/html") || fetchMode === "navigate";
+}
+
+function checkoutUnavailableRedirect(request, planId) {
+  if (!isBrowserNavigation(request)) return null;
+  const location = `/pricing/?checkout=unavailable&plan=${encodeURIComponent(String(planId || ""))}`;
+  return new Response(null, { status: 302, headers: { Location: location, "Cache-Control": "no-store" } });
+}
+
 async function payCheckout(request, env) {
+  const url = new URL(request.url);
+  const queryPlanId = url.searchParams.get("plan_id") || url.searchParams.get("plan") || "";
   const key = chargeKey(env);
   const prices = catalogPrices(env);
-  if (!key || !salesOpen(env) || !Object.keys(prices).length) return payUnavailable();
-  const url = new URL(request.url);
+  if (!key || !salesOpen(env) || !Object.keys(prices).length) {
+    const redirect = checkoutUnavailableRedirect(request, queryPlanId);
+    if (redirect) return redirect;
+    return payUnavailable();
+  }
   const origin = url.origin;
   const projectId = String(env.SHIPSITE_PROJECT_ID || "");
-  let planId = url.searchParams.get("plan_id") || url.searchParams.get("plan") || "";
+  let planId = queryPlanId;
   let period = url.searchParams.get("period") || "";
   let email = url.searchParams.get("email") || "";
   if (request.method === "POST") {
@@ -493,7 +510,11 @@ async function payCheckout(request, env) {
     email: String(email || "").trim(),
     mode: env.SHIPSITE_ENVIRONMENT === "production" ? "live" : "test",
   });
-  if (!started.ok) return json({ error: "provider_unavailable" }, 503);
+  if (!started.ok) {
+    const redirect = checkoutUnavailableRedirect(request, planId);
+    if (redirect) return redirect;
+    return json({ error: "provider_unavailable" }, 503);
+  }
   return json({
     ok: true,
     order_id: started.order.id,
@@ -538,7 +559,7 @@ async function paySession(request, env) {
   try {
     const orders = await createD1Store(env.DB).listOrdersByEmail(email);
     const tier = entitlementFor(orders);
-    return json({ tier, limits: tier === "free" ? { export_rows: 25 } : { export_rows: Infinity } });
+    return json({ tier, limits: tier === "free" ? { export_rows: 25 } : { export_rows: 1000000 } });
   } catch {
     return json({ tier: "free", limits: { export_rows: 25 } });
   }
@@ -616,7 +637,11 @@ async function verifyStripeSignature(payload, header, secret) {
 // pushed through the one fulfillment path shared with the relay.
 async function payWebhook(request, env) {
   const secret = String(env.PAYMENT_WEBHOOK_SECRET || "");
+  const signature = request.headers.get("stripe-signature");
   const rawBody = await request.text();
+  if (!secret || !signature || !(await verifyStripeSignature(rawBody, signature, secret))) {
+    return json({ error: "invalid_signature" }, 400);
+  }
   let payload;
   try {
     payload = JSON.parse(rawBody);
@@ -625,15 +650,10 @@ async function payWebhook(request, env) {
   }
   const projectId = String(env.SHIPSITE_PROJECT_ID || "");
   // A notification that names another project is acknowledged without any
-  // side effect and without reading further.
+  // side effect and without reading further (only after signature check).
   const payloadProject = readProjectId(payload);
   if (projectId && payloadProject && payloadProject !== projectId) {
     return json({ received: true });
-  }
-  if (!secret) return json({ error: "payments_not_connected" }, 503);
-  const signature = request.headers.get("stripe-signature");
-  if (!(await verifyStripeSignature(rawBody, signature, secret))) {
-    return json({ error: "invalid_signature" }, 400);
   }
   // Verified from here on: the shared fulfillment path (also used by the
   // owner relay) does the project check, normalization, dedupe and grant.
@@ -827,6 +847,7 @@ export async function handleApi(request, _env, _ctx, opts) {
   if (path === "/api/pay/status" && method === "GET") return payStatus(env);
   if (path === "/api/pay/plan" && method === "GET") return payPlan();
   if (path === "/api/pay/checkout" && (method === "GET" || method === "POST")) return payCheckout(request, env);
+  if (path === "/api/pay/session" && (method === "GET" || method === "POST")) return paySession(request, env);
   if (path === "/api/pay/return" && method === "GET") return payReturn(request, env);
   if (path === "/api/pay/portal" && (method === "GET" || method === "POST")) return payPortal(request, env);
   if (path === "/api/pay/webhook" && method === "POST") return payWebhook(request, env);

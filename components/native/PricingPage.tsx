@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import content from "@/content/pricing.json";
 import { Faq, PlanCard, Plans, Section } from "@/components/Layout";
 import { FeedbackInvite } from "@/components/FeedbackInvite";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import { loadPage } from "@/lib/content";
 import { siteConfig } from "@/lib/site-config";
+import CheckoutStatusBanner from "./CheckoutStatusBanner";
 
 export const metadata: Metadata = {
   title: content.title,
@@ -33,6 +35,10 @@ export default function PricingPage() {
           <h1>{content.h1}</h1>
           {content.heroText ? <p className="page-lede">{renderCopy(content.heroText)}</p> : null}
         </div>
+
+        <Suspense fallback={null}>
+          <CheckoutStatusBanner />
+        </Suspense>
 
         {plans ? (
           <Section id="plans" title={plans.title}>

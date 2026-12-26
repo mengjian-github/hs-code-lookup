@@ -250,3 +250,16 @@ button.ss-secondary{font-family:var(--font-text)}
 .contact-form .btn-primary:disabled { opacity: 0.6; cursor: default; }
 .contact-form .btn-primary:focus-visible { outline: 2px solid var(--accent-deep); outline-offset: 2px; }
 .contact-status { margin: 0; min-block-size: 1.25em; color: var(--text-muted); }
+
+/* Plain-language checkout return notice above the pricing plans. */
+.checkout-notice {
+  margin: 0 0 2rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--accent-line, var(--line));
+  border-radius: var(--radius);
+  background: var(--surface-alt);
+  color: var(--text-strong);
+}
+.checkout-notice p { margin: 0 0 0.5rem; }
+.checkout-notice p:last-child { margin-bottom: 0; }
+.checkout-notice a { color: var(--accent-deep); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
