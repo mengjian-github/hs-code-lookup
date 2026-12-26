@@ -45,6 +45,15 @@ export default function HtsCodeLookupPage() {
           title={usVsInternational.title}
           aside={
             <>
+              <figure className="ss-figure">
+                <div className="ss-code-legend" aria-hidden="true">
+                  <div><span>09</span>Chapter — coffee, tea, maté and spices</div>
+                  <div><span>0901</span>Heading — coffee</div>
+                  <div><span>0901.21</span>Six-digit HS subheading (international)</div>
+                  <div><span>.00</span>US statistical suffix (10-digit HTSUS)</div>
+                </div>
+                <figcaption>The same coffee reads <span className="ss-code">0901.21.00</span> in the US HTS: the international six digits stay, the US adds the statistical suffix.</figcaption>
+              </figure>
               <p>
                 <a href="/how-hs-codes-are-assigned/">How HS codes are assigned and classified</a>
               </p>

@@ -118,6 +118,11 @@ export default function PricingPage() {
         {payments ? (
           <Section id="payments" title={payments.title}>
             <p>{renderCopy(payments.body)}</p>
+            <p className="price-manage">
+              Already on Pro or Studio?{" "}
+              <a href="/api/pay/portal" data-shipsite-billing-portal="">Manage your subscription or cancel</a>{" "}
+              — the same Stripe billing portal that opens from “Manage subscription” in your account menu.
+            </p>
             {payments.table ? (
               <div className="ss-scroll">
                 <table className="ss-table">
