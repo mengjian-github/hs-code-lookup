@@ -1405,8 +1405,7 @@
     "backendMode": "WORKER_REQUIRED"
   },
   "fontLinks": [
-    "https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;700&display=swap",
-    "https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@400;700&display=swap"
+    "/fonts/fonts.css"
   ],
   "ogImage": "/images/home-hero.png",
   "brandLogo": "/brand/logo.svg",
