@@ -78,7 +78,8 @@ a[data-prose-link] { text-decoration: underline; text-underline-offset: 2px; }
 .ss-hint{color:var(--text-muted);font-size:var(--step-small);margin:0.35rem 0 0}
 .ss-error{color:var(--bad);font-size:var(--step-small);font-weight:600;margin:0.35rem 0 0}
 .ss-chips{display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:0.75rem;padding:0;list-style:none}
-.ss-chip{background:var(--surface-alt);border:1px solid var(--line-strong);border-radius:999px;min-height:36px;padding:0.25rem 0.75rem;font-size:var(--step-small);color:var(--text);cursor:pointer}
+/* Examples are quiet, link-like affordances — the search button is the page's one primary action. */
+.ss-chip{background:transparent;border:1px solid var(--line-strong);border-radius:999px;min-height:40px;padding:0.3rem 0.9rem;font-size:var(--step-small);color:var(--text-strong);cursor:pointer}
 .ss-chip:hover{border-color:var(--accent);color:var(--accent-deep);background:var(--accent-soft)}
 .ss-secondary{background:var(--surface);border:2px solid var(--line-strong);border-radius:var(--radius-sm);min-height:44px;padding:0.3rem 0.9rem;font-weight:500;color:var(--text-strong);cursor:pointer}
 .ss-secondary:hover{border-color:var(--accent);color:var(--accent-deep)}
@@ -110,3 +111,77 @@ button.ss-secondary{font-family:var(--font-text)}
 .page-intro { max-inline-size: var(--ss-measure, 62ch); margin-inline: auto; }
 .prose-list > li + li { margin-block-start: var(--ss-related, 1rem); }
 .prose-list > li { margin-block-start: 0; }
+
+/* ---------- First screen: page head + the search tool (repair 2026-12-22) ----------
+   The page heart and the control height are the frame's tokens, retuned here for
+   this site: a 1100px container (1040–1120) and 48px controls (input and buttons). */
+:root { --ss-feature: 1100px; --ss-control: 48px; }
+
+/* Page head: the h1 was inheriting body size and sat flush under the header. */
+.page-head { padding-block: clamp(1.5rem, 2.5vw, 2.5rem); }
+.page-head-tool h1 {
+  font-size: clamp(1.875rem, 1.25rem + 2.4vw, 3rem); /* 30px mobile → 48px desktop */
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  margin: 0;
+  max-inline-size: 26ch;
+}
+
+/* Header: full words never break mid-word; the kit's own menu handles the narrow bar. */
+.ss-header-nav { overflow-wrap: normal; }
+.ss-header-nav a { white-space: nowrap; }
+
+/* The search form: input fills the row, the primary action beside it on desktop,
+   one column on mobile; the hint stays under its own field. */
+.ss-hts-form { display: grid; gap: var(--ss-related, 1rem); grid-template-columns: minmax(0, 1fr); align-items: start; }
+.ss-hts-form .ss-tool-headline { margin: 0; font-size: var(--step-heading); line-height: 1.2; }
+.ss-hts-form .ss-tool-lead { margin: 0; color: var(--text-muted); }
+.ss-hts-field { display: grid; gap: 0.35rem; grid-column: 1 / -1; }
+.ss-hts-field input {
+  inline-size: 100%;
+  min-block-size: var(--ss-control);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  padding-inline: 0.9rem;
+  background: var(--surface);
+  font: inherit;
+  color: var(--text-strong);
+}
+.ss-hts-field input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ss-hts-form .ss-action { grid-column: 1 / -1; }
+.ss-hts-form .ss-action .ss-primary { inline-size: 100%; }
+.ss-hint-error { color: var(--bad); }
+
+/* Example chips sit as a quiet row under the controls. */
+.ss-examples { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+.ss-examples-label { font-size: var(--step-small); color: var(--text-muted); }
+
+@media (min-width: 46rem) {
+  .ss-hts-form { grid-template-columns: minmax(0, 1fr) auto; }
+  .ss-hts-form > .ss-tool-headline, .ss-hts-form > .ss-tool-lead { grid-row: 1; grid-column: 1 / -1; }
+  .ss-hts-form > .ss-hts-field { grid-row: 2; grid-column: 1; }
+  .ss-hts-form > .ss-action { grid-row: 2; grid-column: 2; align-self: end; justify-self: start; }
+  .ss-hts-form > .ss-hint, .ss-hts-form > .ss-tool-hint, .ss-hts-form > .ss-examples { grid-column: 1 / -1; }
+  .ss-hts-form .ss-action .ss-primary { inline-size: auto; padding-inline: 1.5rem; }
+}
+
+/* Result: one prominent count line, a shared left rule, export actions together. */
+.ss-hts-result { display: grid; gap: var(--ss-related, 1rem); border-inline-start: 3px solid var(--accent); padding-inline-start: var(--space-s); }
+.ss-result-count { margin: 0; font-size: var(--step-1); font-weight: 600; color: var(--text-strong); }
+.ss-hts-table .ss-code { font-family: var(--font-mono); white-space: nowrap; }
+.ss-hts-table .ss-duty { font-variant-numeric: tabular-nums; }
+.ss-hts-table .ss-desc { display: block; }
+.ss-hts-table .ss-path { display: block; font-size: var(--step-small); color: var(--text-muted); }
+.ss-export { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.ss-more { margin-block-start: var(--ss-related, 1rem); }
+.ss-feedback-invite { font-size: var(--step-small); color: var(--text-muted); }
+
+/* Spacing between the tool, the intro and the guide sections (32–56px), and one
+   shared left rule for the reading lists. */
+#tool-support { margin-block-end: clamp(2rem, 4vw, 3.5rem); }
+.page-intro { margin-block-start: clamp(2rem, 4vw, 3.5rem); }
+.ss-point-list { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--ss-related, 1rem); border-inline-start: 2px solid var(--line-strong); padding-inline-start: var(--space-s); }
+.ss-point-list p { margin: 0.25rem 0 0; color: var(--text-muted); }
+
+/* A caption the page hides visually stays available to assistive tech. */
+.ss-visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
