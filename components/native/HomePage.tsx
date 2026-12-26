@@ -7,6 +7,11 @@ import { siteConfig } from "@/lib/site-config";
 
 const content = readContent("home");
 
+// The page shows its data's last-checked date (show_last_updated); every
+// observedAt stamp in the home copy is a candidate, newest wins.
+const lastUpdated =
+  (JSON.stringify(content).match(/20\d{2}-\d{2}-\d{2}/g) ?? []).sort().at(-1) ?? null;
+
 export default function HomePage() {
   const t = uiStringsFor("en");
   const byId = Object.fromEntries(content.sections.map((s) => [s.id, s]));
@@ -33,6 +38,12 @@ export default function HomePage() {
         <section className="page-intro">
           {content.heroText ? <p className="page-lede">{renderCopy(content.heroText)}</p> : null}
           <p>{renderCopy(toolSupport.body)}</p>
+          {lastUpdated ? (
+            <p className="ss-updated">
+              Last updated{" "}
+              <time dateTime={lastUpdated}>{lastUpdated}</time>
+            </p>
+          ) : null}
         </section>
 
         <Section id={examples.id} title={examples.title}>

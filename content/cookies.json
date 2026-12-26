@@ -16,6 +16,11 @@
       "body": "The site does not run advertising networks, analytics trackers or social pixels, and does not build profiles of visitors. Nothing about your searches leaves your device, so there is nothing to follow you across the web."
     },
     {
+      "id": "non-affiliation",
+      "title": "Non-affiliation",
+      "body": "HS Code Lookup is an independent tool. It is not affiliated with, endorsed by or connected to the USITC, U.S. Customs and Border Protection or any other government agency, and it does not act as their agent. All official data comes from files those agencies publish for public download, and every result links back to the official source."
+    },
+    {
       "id": "paid-accounts",
       "title": "Signed-in accounts",
       "body": "If you sign in to a Pro or Studio plan, your sign-in session is kept so you stay logged in, and billing runs on Stripe under its own privacy terms. Cookie questions about a paid account go through the [contact page](/contact/)."

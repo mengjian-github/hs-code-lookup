@@ -12,7 +12,9 @@ button.ss-primary:disabled,button.ss-primary[aria-disabled=true]{opacity:0.5;cur
 button.ss-secondary{background:var(--surface);color:var(--text-strong);border:2px solid var(--line-strong);border-radius:var(--radius-sm);min-height:44px;font-weight:500}
 button.ss-secondary:hover{border-color:var(--accent);color:var(--accent-deep)}
 .ss-tool{background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--radius)}
-.ss-field input,.ss-field select{background:var(--surface);border:1.5px solid var(--line-strong);border-radius:var(--radius-sm);color:var(--text-strong);font-family:inherit}
+/* Field edges sit on white and must read at 3:1 (WCAG 1.4.11); --line-strong alone is 2.6:1. */
+:root{--field-line:#64748b}
+.ss-field input,.ss-field select{background:var(--surface);border:1.5px solid var(--field-line);border-radius:var(--radius-sm);color:var(--text-strong);font-family:inherit}
 .ss-field input:focus-visible,.ss-field select:focus-visible{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
 .ss-code{font-family:var(--font-mono);font-variant-numeric:tabular-nums;letter-spacing:0.01em}
 table{border-collapse:collapse;width:100%}
@@ -44,4 +46,5 @@ main.page > .page-head:not(.page-head-tool) > p {
    (the adjacent section's top padding stays 0), never stacked gaps. */
 main.page.prose-page .ss-section { padding-block: clamp(32px, 4vw, 48px); }
 main.page.prose-page .ss-section + .ss-section { padding-block-start: 0; }
+.ss-updated{color:var(--text-soft,var(--text-strong));font-size:0.875rem;margin:8px 0 0}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

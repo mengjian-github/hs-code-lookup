@@ -68,6 +68,7 @@ export default function HtsCodeLookupPage() {
         {content.faq?.length ? <Faq items={content.faq} /> : null}
 
         <Closing
+          id={closing.id}
           title={closing.title}
           line={renderCopy(closing.body)}
           action={

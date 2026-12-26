@@ -8,6 +8,7 @@ import { useMemo, useState } from "react";
 import { Field, PrimaryAction, ToolFrame } from "@/components/Layout";
 import { runQuery, looksLikeCode, dutyText, pathOf, datasetSize, dataset, type Hit, type QueryResult } from "@/lib/hts/search";
 import { formatMessage, type UiStrings } from "@/lib/ui-strings";
+import { track } from "@/lib/shipsite-events";
 
 const VISIBLE_ROWS = 12;
 
@@ -44,7 +45,15 @@ export function HtsSearchTool({ t, id, headline, lead, hint, examples }: {
       return;
     }
     setBadCode(false);
-    setResult(runQuery(query));
+    track("task_start", { tool: id, query_kind: isCode ? "code" : "text" });
+    const outcome = runQuery(query);
+    const outcomeHits = outcome.kind !== "empty" && outcome.kind !== "unknown-code" ? outcome.hits : [];
+    if (outcomeHits.length > 0) {
+      track("task_complete", { tool: id, hits: outcomeHits.length });
+    } else {
+      track("task_error", { tool: id, kind: outcome.kind });
+    }
+    setResult(outcome);
   }
 
   const hits: Hit[] = result && result.kind !== "empty" && result.kind !== "unknown-code" ? result.hits : [];
@@ -194,6 +203,7 @@ export function HtsSearchTool({ t, id, headline, lead, hint, examples }: {
                   className="ss-secondary"
                   onClick={downloadCsv}
                   data-action="download-csv"
+                  data-shipsite-export="csv"
                   aria-label={t.downloadCsv}
                 >
                   {t.downloadCsv}
