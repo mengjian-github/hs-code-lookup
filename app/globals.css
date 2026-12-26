@@ -106,5 +106,7 @@ button.ss-secondary{font-family:var(--font-text)}
 
 /* Approved-copy pages: paragraphs and list items need room to read (spacing scale). */
 .page-intro p + p { margin-block-start: var(--ss-related, 1.5rem); }
+/* The intro reads in the kit's measure, centred in the container — never an empty half-screen beside it. */
+.page-intro { max-inline-size: var(--ss-measure, 62ch); margin-inline: auto; }
 .prose-list > li + li { margin-block-start: var(--ss-related, 1rem); }
 .prose-list > li { margin-block-start: 0; }

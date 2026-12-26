@@ -31,13 +31,21 @@ export default function HtsCodeLookupPage() {
           <p>{renderCopy(toolSupport.body)}</p>
         </section>
 
-        <Section id={usVsInternational.id} title={usVsInternational.title}>
+        <Section
+          id={usVsInternational.id}
+          title={usVsInternational.title}
+          aside={
+            <>
+              <p>
+                <a href="/how-hs-codes-are-assigned/">How HS codes are assigned and classified</a>
+              </p>
+              <p>
+                <a href="/hts-chapter-notes/">How to read HTS chapter notes</a>
+              </p>
+            </>
+          }
+        >
           <Body text={usVsInternational.body} id={usVsInternational.id} />
-          <p>
-            <a href="/how-hs-codes-are-assigned/">How HS codes are assigned and classified</a>
-            {" · "}
-            <a href="/hts-chapter-notes/">How to read HTS chapter notes</a>
-          </p>
           {usVsInternational.items?.length ? (
             <Points items={usVsInternational.items} />
           ) : null}
