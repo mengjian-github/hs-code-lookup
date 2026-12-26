@@ -1,8 +1,8 @@
 {
-  "title": "Hs Code Lookup Pricing — Free, Pro and Studio",
+  "title": "HS Code Lookup Pricing — Free, Pro and Studio",
   "description": "Free search with no account. Pro from $1 for the first month, then $9.99/mo. Studio for bulk CSV work. Cancel anytime.",
   "h1": "Pricing",
-  "heroText": "Hs Code Lookup is free to use for everyday searches, with no account. Pro and Studio add larger exports, saved searches and export history for people who classify goods regularly — importers, brokers and compliance teams.",
+  "heroText": "HS Code Lookup is free to use for everyday searches, with no account. Pro and Studio add larger exports, saved searches and export history for people who classify goods regularly — importers, brokers and compliance teams.",
   "ctas": [
     {
       "label": "Open the free lookup",
@@ -171,7 +171,7 @@
     "url": "https://hscode-lookup.com/pricing/",
     "isPartOf": {
       "@type": "WebSite",
-      "name": "Hs Code Lookup",
+      "name": "HS Code Lookup",
       "url": "https://hscode-lookup.com/"
     }
   }

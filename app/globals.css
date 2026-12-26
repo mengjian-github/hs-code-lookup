@@ -47,7 +47,7 @@ a[data-prose-link] { text-decoration: underline; text-underline-offset: 2px; }
   --radius-control: var(--radius-control);
 }
 
-/* ---------- Hs Code Lookup: the ledger look (tokens come from the recipe) ---------- */
+/* ---------- HS Code Lookup: the ledger look (tokens come from the recipe) ---------- */
 
 /* Chrome */
 .ss-header{background:var(--surface);border-bottom:1px solid var(--line)}
@@ -149,7 +149,7 @@ button.ss-secondary{font-family:var(--font-text)}
 }
 .ss-hts-field input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .ss-hts-form .ss-action { grid-column: 1 / -1; }
-.ss-hts-form .ss-action .ss-primary { inline-size: 100%; }
+.ss-hts-form .ss-action .ss-primary { inline-size: 100%; min-block-size: var(--ss-control); }
 .ss-hint-error { color: var(--bad); }
 
 /* Example chips sit as a quiet row under the controls. */
@@ -161,7 +161,9 @@ button.ss-secondary{font-family:var(--font-text)}
   .ss-hts-form > .ss-tool-headline, .ss-hts-form > .ss-tool-lead { grid-row: 1; grid-column: 1 / -1; }
   .ss-hts-form > .ss-hts-field { grid-row: 2; grid-column: 1; }
   .ss-hts-form > .ss-action { grid-row: 2; grid-column: 2; align-self: end; justify-self: start; }
-  .ss-hts-form > .ss-hint, .ss-hts-form > .ss-tool-hint, .ss-hts-form > .ss-examples { grid-column: 1 / -1; }
+  .ss-hts-form > .ss-hint { grid-column: 1; }
+  .ss-hts-form > .ss-tool-hint { grid-row: 3; grid-column: 2; margin: 0; align-self: start; font-size: var(--step-small); color: var(--text-muted); }
+  .ss-hts-form > .ss-examples { grid-column: 1 / -1; }
   .ss-hts-form .ss-action .ss-primary { inline-size: auto; padding-inline: 1.5rem; }
 }
 
@@ -185,3 +187,66 @@ button.ss-secondary{font-family:var(--font-text)}
 
 /* A caption the page hides visually stays available to assistive tech. */
 .ss-visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* Header nav: every link keeps its own room (no text may touch), links never shrink. */
+.ss-header-nav { gap: 0.75rem; flex: none; }
+.ss-header-nav > * { flex: none; }
+.ss-header-group > summary { white-space: nowrap; }
+.ss-header-drop .ss-menu-cta { display: none; }
+
+/* The row's CTA travels into the drawer once the row is tight, so the brand keeps its full name. */
+@media (max-width: 47.99rem) {
+  .ss-header-actions .ss-header-cta { display: none; }
+}
+.ss-header-drawer .ss-menu-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  margin-block-start: 0.5rem;
+  padding: 0.5rem 1rem;
+  background: var(--accent);
+  color: var(--on-accent);
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  text-decoration: none;
+}
+.ss-header-drawer .ss-menu-cta:hover { background: var(--accent-deep); color: var(--on-accent); }
+
+/* Contact form: one easy column, label above its control, visible borders. */
+.contact-form {
+  display: grid;
+  gap: 1.25rem;
+  max-inline-size: 44rem;
+}
+.contact-field { display: grid; gap: 0.4rem; }
+.contact-label { font-weight: 600; font-size: var(--step-small); color: var(--text-strong); }
+.contact-field input,
+.contact-field textarea {
+  inline-size: 100%;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text-strong);
+  font: inherit;
+  padding: 0.6rem 0.9rem;
+}
+.contact-field input { min-block-size: 44px; }
+.contact-field textarea { min-block-size: 140px; resize: vertical; }
+.contact-field input:focus-visible,
+.contact-field textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.contact-form .btn-primary {
+  justify-self: start;
+  min-height: 48px;
+  padding: 0.5rem 1.5rem;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: var(--accent);
+  color: var(--on-accent);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.contact-form .btn-primary:disabled { opacity: 0.6; cursor: default; }
+.contact-form .btn-primary:focus-visible { outline: 2px solid var(--accent-deep); outline-offset: 2px; }
+.contact-status { margin: 0; min-block-size: 1.25em; color: var(--text-muted); }

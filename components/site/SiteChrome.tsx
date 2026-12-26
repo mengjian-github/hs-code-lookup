@@ -47,16 +47,37 @@ export function SiteHeader({ config, path }: { config: SiteConfig; path?: string
         menuLabel={t.navToggleLabel}
         group={{
           label: t.footerGroupsLabel,
-          links: (config.footerGroups ?? []).map((group) => (
-            <div key={group.title} className="ss-phone-group">
-              <p className="ss-phone-group-title">{group.title}</p>
-              {group.links.map((link) => (
-                <Link key={link.href} href={link.href}>
-                  {link.label}
-                </Link>
-              ))}
-            </div>
-          )),
+          links: (() => {
+            const seen = new Set(config.nav.map((entry) => entry.href));
+            const seenNodes: React.ReactNode[] = [];
+            for (const group of config.footerGroups ?? []) {
+              const kept = group.links.filter((link) => {
+                if (seen.has(link.href)) return false;
+                seen.add(link.href);
+                return true;
+              });
+              if (kept.length === 0) continue;
+              seenNodes.push(
+                <div key={group.title} className="ss-phone-group">
+                  <p className="ss-phone-group-title">{group.title}</p>
+                  {kept.map((link) => (
+                    <Link key={link.href} href={link.href}>
+                      {link.label}
+                    </Link>
+                  ))}
+                </div>,
+              );
+            }
+            // The header's CTA travels inside the drawer too, where the row's
+            // copy of it is hidden; on the desktop row only the Site map menu
+            // carries it, so no action appears twice in one place.
+            return [
+              <Link key="menu-cta" className="ss-menu-cta" href={here === "/" ? "#tool-support" : "/#tool-support"}>
+                {t.headerCta}
+              </Link>,
+              ...seenNodes,
+            ];
+          })(),
         }}
       />
     </div>

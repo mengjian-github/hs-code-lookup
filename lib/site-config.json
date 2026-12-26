@@ -1,7 +1,7 @@
 {
   "title": "HS Code Lookup — Free 6-Digit & 10-Digit Search",
   "description": "Search official USITC data in your browser: find HS 6-digit and US HTS 10-digit codes by product or code, with source links and revision date. No sign-up.",
-  "brandName": "Hs Code Lookup",
+  "brandName": "HS Code Lookup",
   "domain": "hscode-lookup.com",
   "language": "en",
   "locales": [],
@@ -9,7 +9,7 @@
     {
       "path": "/",
       "contentKey": "home",
-      "title": "Hs Code Lookup — Free 6-Digit & 10-Digit Search",
+      "title": "HS Code Lookup — Free 6-Digit & 10-Digit Search",
       "description": "Free HS code lookup in your browser: search official USITC tariff data by product or code, get 6-digit HS and 10-digit HTS matches with hierarchy, duty rates and sources.",
       "index": true,
       "canonical": "/",
@@ -75,7 +75,7 @@
     {
       "path": "/pricing/",
       "contentKey": "pricing",
-      "title": "Hs Code Lookup Pricing — Free, Pro and Studio",
+      "title": "HS Code Lookup Pricing — Free, Pro and Studio",
       "description": "Free search with no account. Pro from $1 for the first month, then $9.99/mo. Studio for bulk CSV work. Cancel anytime.",
       "index": true,
       "canonical": "/pricing/",
@@ -104,7 +104,7 @@
     {
       "path": "/contact/",
       "contentKey": "contact",
-      "title": "Contact Hs Code Lookup",
+      "title": "Contact HS Code Lookup",
       "description": "Write to the site about a wrong result, a missing feature, a billing question or a data correction. No forms to sign up for.",
       "index": false,
       "canonical": "/contact/",
@@ -132,8 +132,8 @@
     {
       "path": "/privacy/",
       "contentKey": "privacy",
-      "title": "Privacy Policy — Hs Code Lookup",
-      "description": "How Hs Code Lookup handles data: searches run in your browser, nothing is uploaded or tracked, and the data shown comes from published USITC files.",
+      "title": "Privacy Policy — HS Code Lookup",
+      "description": "How HS Code Lookup handles data: searches run in your browser, nothing is uploaded or tracked, and the data shown comes from published USITC files.",
       "index": false,
       "canonical": "/privacy/",
       "navLabel": "Privacy",
@@ -160,8 +160,8 @@
     {
       "path": "/terms/",
       "contentKey": "terms",
-      "title": "Terms of Service — Hs Code Lookup",
-      "description": "Terms for using Hs Code Lookup: what the tool is for, what it does not guarantee, and the terms that apply to Pro and Studio subscriptions.",
+      "title": "Terms of Service — HS Code Lookup",
+      "description": "Terms for using HS Code Lookup: what the tool is for, what it does not guarantee, and the terms that apply to Pro and Studio subscriptions.",
       "index": false,
       "canonical": "/terms/",
       "navLabel": "Terms",
@@ -188,11 +188,11 @@
     {
       "path": "/cookies/",
       "contentKey": "cookies",
-      "title": "Cookie Statement — Hs Code Lookup",
-      "description": "Hs Code Lookup sets no tracking cookies. Searches run locally in your browser; this page explains the few things the site keeps on your device.",
+      "title": "Cookie Statement — HS Code Lookup",
+      "description": "HS Code Lookup sets no tracking cookies. Searches run locally in your browser; this page explains the few things the site keeps on your device.",
       "index": false,
       "canonical": "/cookies/",
-      "navLabel": "Cookie Statement — Hs Code Lookup",
+      "navLabel": "Cookie Statement — HS Code Lookup",
       "routeArchetype": "legal",
       "indexPolicy": "noindex",
       "publicExposure": true,
@@ -215,11 +215,11 @@
     {
       "path": "/refund/",
       "contentKey": "refund",
-      "title": "Refund Policy — Hs Code Lookup",
+      "title": "Refund Policy — HS Code Lookup",
       "description": "Refunds and cancellation for Pro and Studio subscriptions: cancel anytime, what happens to the current period, and how to ask for a refund.",
       "index": false,
       "canonical": "/refund/",
-      "navLabel": "Refund Policy — Hs Code Lookup",
+      "navLabel": "Refund Policy — HS Code Lookup",
       "routeArchetype": "legal",
       "indexPolicy": "noindex",
       "publicExposure": true,
@@ -297,28 +297,12 @@
   ],
   "nav": [
     {
-      "label": "Home",
-      "href": "/"
-    },
-    {
-      "label": "Pricing",
-      "href": "/pricing/"
-    },
-    {
       "label": "HTS Code Lookup",
       "href": "/hts-code-lookup/"
     },
     {
-      "label": "How to Find an HS Code",
-      "href": "/how-to-find-hs-code/"
-    },
-    {
-      "label": "HTS Chapter Notes",
-      "href": "/hts-chapter-notes/"
-    },
-    {
-      "label": "HTS revisions",
-      "href": "/hts-revisions/"
+      "label": "Pricing",
+      "href": "/pricing/"
     }
   ],
   "navGroups": [],
@@ -1453,6 +1437,10 @@
         {
           "label": "HTS revision updates",
           "href": "/hts-updates/"
+        },
+        {
+          "label": "HTS revisions",
+          "href": "/hts-revisions/"
         },
         {
           "label": "Pricing",

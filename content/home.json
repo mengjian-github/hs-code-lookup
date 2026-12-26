@@ -1,5 +1,5 @@
 {
-  "title": "Hs Code Lookup — Free 6-Digit & 10-Digit Search",
+  "title": "HS Code Lookup — Free 6-Digit & 10-Digit Search",
   "description": "Free HS code lookup in your browser: search official USITC tariff data by product or code, get 6-digit HS and 10-digit HTS matches with hierarchy, duty rates and sources.",
   "h1": "HS Code Lookup",
   "heroText": "Type a product name or a code and get every matching row from the official USITC tariff schedule, right in your browser. Nothing is uploaded, no account is needed, and every row carries its official description, its place in the hierarchy, and a link back to the source. For the full United States [HTS code lookup](/hts-code-lookup/) with ten-digit statistical extensions, that page runs the same search preset for US tariffs.",
@@ -198,7 +198,7 @@
     "@graph": [
       {
         "@type": "SoftwareApplication",
-        "name": "Hs Code Lookup",
+        "name": "HS Code Lookup",
         "url": "https://hscode-lookup.com/",
         "applicationCategory": "BusinessApplication",
         "operatingSystem": "Any (web browser)",

@@ -1,5 +1,5 @@
 {
-  "title": "Contact Hs Code Lookup",
+  "title": "Contact HS Code Lookup",
   "description": "Write to the site about a wrong result, a missing feature, a billing question or a data correction. No forms to sign up for.",
   "h1": "Contact",
   "heroText": "Use the message form below. It reaches the site's owner directly, and every message is read.",
@@ -84,7 +84,7 @@
     {
       "id": "cannot-help",
       "title": "What this site cannot help with",
-      "body": "Hs Code Lookup is a search tool over published data, not a customs consultancy. It does not give binding classification advice and cannot tell you which duty rate applies to your shipment. For a ruling you can rely on legally, request a binding ruling from U.S. Customs and Border Protection through [CROSS](https://rulings.cbp.gov/), or work with a licensed customs broker. Questions about a specific import should also go there."
+      "body": "HS Code Lookup is a search tool over published data, not a customs consultancy. It does not give binding classification advice and cannot tell you which duty rate applies to your shipment. For a ruling you can rely on legally, request a binding ruling from U.S. Customs and Border Protection through [CROSS](https://rulings.cbp.gov/), or work with a licensed customs broker. Questions about a specific import should also go there."
     }
   ],
   "schema": {

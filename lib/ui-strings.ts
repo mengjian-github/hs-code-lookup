@@ -27,7 +27,7 @@ const primary = {
   // --- the footer ---
   headerCta: "Look up a code",
   footerGroupsLabel: "Site map",
-  footerHomeLabel: "Hs Code Lookup home",
+  footerHomeLabel: "HS Code Lookup home",
 
   // --- the closing call to action on the authored pages ---
   navCta: "Search codes now",

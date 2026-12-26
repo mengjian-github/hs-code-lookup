@@ -53,7 +53,7 @@ export default function PricingPage() {
                 name="Pro"
                 price="$1"
                 period="first month, then $9.99/mo"
-                terms="**$1 first month** for new customers, then ~~$9.99~~ $9.99/mo — the intro is one per customer, code-free."
+                terms={<><strong>$1 first month</strong> for new customers, then <del>$9.99</del> $9.99/mo — the intro is one per customer, code-free.</>}
                 billing="month"
                 featured
                 features={features("pro")}
@@ -81,7 +81,7 @@ export default function PricingPage() {
                 name="Pro"
                 price="$8.33"
                 period="per month, billed $99.90 yearly"
-                terms="~~$119.88~~ **$99.90** a year — save 17% (two months free)."
+                terms={<><del>$119.88</del> <strong>$99.90</strong> a year — save 17% (two months free).</>}
                 billing="year"
                 features={features("pro")}
                 action={
@@ -94,7 +94,7 @@ export default function PricingPage() {
                 name="Studio"
                 price="$24.99"
                 period="per month, billed $299.90 yearly"
-                terms="~~$359.88~~ **$299.90** a year — save 17% (two months free)."
+                terms={<><del>$359.88</del> <strong>$299.90</strong> a year — save 17% (two months free).</>}
                 billing="year"
                 features={features("studio")}
                 action={
