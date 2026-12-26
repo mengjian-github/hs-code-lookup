@@ -2,7 +2,7 @@
   "title": "HTS Code Lookup — US 10-Digit Tariff Codes by Product",
   "description": "Look up US HTS 10-digit tariff codes by product or code number. Official USITC data, full hierarchy, chapter notes, duty rates and CSV export — free, in your browser.",
   "h1": "HTS Code Lookup",
-  "heroText": "This variant of the search is preset for United States imports: a product phrase or code returns every US ten-digit HTS line that matches, shown under its international six-digit parent. Each row carries the official description, the general duty rate, the special program rates, the governing chapter notes and a link to the USITC source, with the revision date it was checked on. Copy a code or export the matched rows as CSV — free, anonymous, nothing leaves your browser. To tell which revision a returned code came from and whether the line is still current, read [HTS Revisions: Which Revision Is Your Code From?](/hts-updates/).",
+  "heroText": "This variant of the search is preset for United States imports: a product phrase or code returns every US ten-digit HTS line that matches, shown under its international six-digit parent. Each row carries the official description, the general duty rate, the special program rates, the governing chapter notes and a link to the USITC source, with the revision date it was checked on. Copy a code or export the matched rows as CSV — free, anonymous, nothing leaves your browser. To tell which revision a returned code came from and whether the line is still current, read [HTS Revisions: Which Revision Is Your Code From?](/hts-revisions/) and [HTS revision updates](/hts-updates/).",
   "ctas": [
     {
       "label": "See what Pro adds",
@@ -73,15 +73,84 @@
       ]
     },
     {
+      "id": "read-ten-digit-result",
+      "title": "Reading and verifying a ten-digit result",
+      "body": "A ten-digit row is a small document. Read it from left to right and every part answers a different question about your goods. The hierarchy — chapter, heading, subheading, then the four US digits — tells you which family of products the line belongs to. The official description in the row's own words is the sentence you match your goods against: it is the wording the importer of record is held to, not the wording on the supplier's invoice. The general rate is the duty that applies with no special claim; the special program rates beside it are the preferences you may or may not qualify for, so the general rate is the number to plan with until an exemption is confirmed. The note context under the row names the section and chapter notes that govern the choice — the legal text that excludes one candidate and keeps another. The USITC source link opens the official schedule at that line, and the revision date beside it says which published revision the row was checked against. Together those six pieces are the whole result: hierarchy, description, rates, notes, source, revision. A row that is missing one of them is a row you should not file from.",
+      "items": [
+        {
+          "title": "Hierarchy first",
+          "body": "Read chapter → heading → subheading → ten digits in order. The path tells you the family the line belongs to before you read a single word of description, and a path that does not match your product's family means the row is a false match however close the words look."
+        },
+        {
+          "title": "Description against your goods",
+          "body": "Match the official description word by word against what you actually import — material, use, form. The description is the sentence a dispute is decided on, so compare it with the goods, not with the phrase you typed into the search box."
+        },
+        {
+          "title": "General rate, then the specials",
+          "body": "Plan with the general rate. The special program rates in the same row apply only when the preference's conditions are met and documented; until then the general column is the number that belongs in your landed-cost model."
+        },
+        {
+          "title": "Notes, source and revision date",
+          "body": "The note context names the section and chapter notes that govern the line, the USITC source link opens the official schedule at that row, and the revision date says which published revision it came from. Read all three before you cite the code in paperwork."
+        }
+      ]
+    },
+    {
+      "id": "search-empty",
+      "title": "When the search comes up empty or looks wrong",
+      "body": "An empty result is almost never a broken tool — it is a phrase the official schedule does not use. The schedule's descriptions are terse legal English, and a sentence that reads naturally to a buyer rarely matches it word for word. Work through these four checks in order and the row usually appears.",
+      "items": [
+        {
+          "title": "Too many words",
+          "body": "Drop the adjectives. \"Insulated stainless steel travel mug with handle\" matches nothing because the schedule says \"flasks and other vacuum vessels\". Keep the noun and the material, cut the marketing language, and search again."
+        },
+        {
+          "title": "Leading zeroes and dots",
+          "body": "Keep both as written. 0901 and 0901.10.00 are different lengths of the same code, and a six-digit prefix typed without its leading zeroes searches the wrong range. Type the code exactly as the schedule prints it, dots included."
+        },
+        {
+          "title": "Statistical suffixes hide in the packaging",
+          "body": "Some US suffixes turn on packing, net weight or content — coffee with or without caffeine, goods packed for retail or not. If the six digits are right but no ten-digit line fits, the distinguishing fact is in the suffix, not in your product phrase; search the six-digit prefix and read the suffix descriptions."
+        },
+        {
+          "title": "Start at six digits, then narrow",
+          "body": "Search the six-digit prefix first. It returns every sibling line under the heading — the full family your product can belong to — and from that list you pick the ten-digit line by reading the suffixes against your goods. It is the fastest route from nothing to a shortlist."
+        }
+      ]
+    },
+    {
+      "id": "six-vs-ten-boundary",
+      "title": "Ten-digit HTS and the six-digit HS: the boundary",
+      "body": "The six-digit international code and the ten-digit US line answer to different authorities, and knowing which one a document needs prevents most classification mistakes. The four US extension digits decide two things and only two: the rate line — which duty applies to your goods — and the statistics the US collects on the entry. Everything above those four digits is shared with the rest of the HS world, which is why the same six digits appear on your supplier's paperwork and in the US schedule without contradiction.",
+      "items": [
+        {
+          "title": "What the four US digits decide",
+          "body": "They select the tariff line and the statistical suffix. Two products with identical six digits can carry different general rates under the US extension, and the suffix can split them further by packing or content. That is the whole job of the US layer — no more, no less."
+        },
+        {
+          "title": "When six digits are enough",
+          "body": "For quoting, purchase orders, your supplier's export documents and any classification conversation at the HS level, the six digits carry the meaning. Suppliers quote in six digits because their customers import everywhere; that is not a mistake, it is the international layer doing its job."
+        },
+        {
+          "title": "When US entry needs ten",
+          "body": "Filing an entry into the United States needs the ten-digit line: the broker has to name a rate line and a statistical suffix, and neither exists at six digits. Confirm the six early with your supplier, then expand to ten with this lookup before the entry is filed."
+        },
+        {
+          "title": "The notes decide, not the digits",
+          "body": "Counting digits never classifies a product. Section notes, chapter notes and the General Rules of Interpretation decide which line the goods fall under; the digits are the address of that decision, not the decision itself. When two candidates fit, the notes shown with each row are what settle it."
+        }
+      ]
+    },
+    {
       "id": "closing",
-      "title": "Run the search",
+      "title": "Where this page stops",
       "body": "Free and anonymous, with the official source one click away. The same box also answers a plain [HS code lookup](/) at the six-digit international level. Prefer to narrow chapter, heading and subheading by hand first? The guide [How to find the right HS code](/how-to-find-hs-code/) walks the method step by step, with worked ambiguous cases and the official check at the end. Before paperwork, read [How to read HTS chapter notes (and verify them on real codes)](/hts-chapter-notes/) to check the chapter and section notes that exclude or limit the code."
     }
   ],
   "faq": [
     {
       "question": "How do I find the full 10-digit code for my product?",
-      "answer": "Search the product phrase and scan the matched rows: the international six digits identify the goods, and the US statistical extension completes the ten-digit line. Where the extension depends on details such as material or packaging, the distinguishing rows are shown apart so you can match your exact goods."
+      "answer": "Search the product phrase and scan the matched rows: the international six digits identify the goods, and the US statistical extension completes the ten-digit line. Where the extension depends on details such as material or packaging, the distinguishing rows are shown apart so you can match your exact goods. If the first search returns nothing, shorten the phrase to the official vocabulary or drop to the six-digit prefix and narrow from the candidates it returns — the prefix search is also the fastest way to see every sibling suffix your product could fall under."
     },
     {
       "question": "Is this HTS code lookup free?",
@@ -93,11 +162,19 @@
     },
     {
       "question": "Which revision of the tariff schedule does the search use?",
-      "answer": "The current official revision published by the USITC — Revision 24, released 12/07/2026 — and the revision date is shown with your results so you can cite it in your paperwork."
+      "answer": "The current official revision published by the USITC — Revision 24, released 12/07/2026 — and the revision date is shown with your results so you can cite it in your paperwork. Before you file, compare that stamp against the [HTS revisions](/hts-revisions/) listing: if the USITC has published a newer revision, re-run the search so the rate, the suffix and the notes you cite are the ones in force on your date of entry."
     },
     {
       "question": "Something looks wrong — who do I tell?",
       "answer": "Send it through the [contact page](/contact/) with the term or code you searched and the result you expected, and the row gets rechecked against the official source."
+    },
+    {
+      "question": "Why does the same product show several ten-digit codes?",
+      "answer": "Because the four US extension digits split on facts about the goods that six digits cannot see: material and use decide the tariff line, while packing, net weight, content (coffee with or without coffee, for instance) and form decide the statistical suffix. A family of t-shirts in one material can sit on three different ten-digit lines, and roasted beans split from decaffeinated ones before the US layer is even applied. The rows are shown together precisely so the differences are visible: read the official descriptions and the note context beside each candidate, match them against your goods, and the right line — usually only one — falls out."
+    },
+    {
+      "question": "Do I need the ten-digit code for every shipment?",
+      "answer": "For US entry, yes: the filing has to name the rate line and the statistical suffix, and both exist only in the ten digits the US adds to the six-digit international code. Six digits are enough everywhere upstream of that — quoting, purchase orders, your supplier's export documents, and classification questions at the HS level. The practical pattern is to confirm the six digits early with your supplier, then expand them to ten with this lookup before the entry is filed, checking each suffix against the notes; once you have the ten-digit line for a product, the same code carries to repeat shipments until the schedule changes underneath it."
     }
   ],
   "schema": {
@@ -129,10 +206,26 @@
           },
           {
             "@type": "Question",
+            "name": "Why does the same product show several ten-digit codes?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Because the four US extension digits split on facts about the goods that six digits cannot see: material and use decide the tariff line, while packing, net weight, content (coffee with or without caffeine, for instance) and form decide the statistical suffix. A family of t-shirts in one material can sit on three different ten-digit lines, and roasted beans split from decaffeinated ones before the US layer is even applied. The rows are shown together precisely so the differences are visible: read the official descriptions and the note context beside each candidate, match them against your goods, and the right line — usually only one — falls out."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need the ten-digit code for every shipment?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "For US entry, yes: the filing has to name the rate line and the statistical suffix, and both exist only in the ten digits the US adds to the six-digit international code. Six digits are enough everywhere upstream of that — quoting, purchase orders, your supplier's export documents, and classification questions at the HS level. The practical pattern is to confirm the six digits early with your supplier, then expand them to ten with this lookup before the entry is filed, checking each suffix against the notes; once you have the ten-digit line for a product, the same code carries to repeat shipments until the schedule changes underneath it."
+            }
+          },
+          {
+            "@type": "Question",
             "name": "Is this HTS code lookup free?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Every search runs free and anonymous in your browser, with no account. Paid plans add larger CSV exports, saved searches and export history, but the search itself costs nothing. For close calls, read How to Read HTS Chapter Notes (and Verify Them on Real Codes) — the notes shown with each match are what legally separate candidates."
+              "text": "Yes. Every search runs free and anonymous in your browser, with no account. The paid plans on the [pricing page](/pricing/) add larger CSV exports, saved searches and export history, but the search itself costs nothing. For close calls, read How to Read HTS Chapter Notes (and Verify Them on Real Codes) — the notes shown with each match are what legally separate candidates."
             }
           }
         ]

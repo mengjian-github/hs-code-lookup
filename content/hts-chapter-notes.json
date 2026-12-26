@@ -128,7 +128,7 @@
         },
         {
           "title": "After any schedule revision",
-          "body": "Notes change with the schedule. Compare the row's last-checked date with the current revision and recheck anything that moved. The [HTS revisions](/hts-updates/) guide explains how to read a revision stamp and confirm an older code against the current schedule."
+          "body": "Notes change with the schedule. Compare the row's last-checked date with the current revision and recheck anything that moved. The [HTS revisions](/hts-revisions/) guide explains how to read a revision stamp and confirm an older code against the current schedule; the [HTS revision updates](/hts-updates/) page lists what each revision changed."
         }
       ]
     },
