@@ -149,7 +149,7 @@
     },
     {
       "question": "How do I cancel?",
-      "answer": "Cancel from your account settings at any time. Your paid features stay active until the end of the period you have already paid for, then the account returns to the free tier."
+      "answer": "Cancel from your account menu — Manage subscription — or from the Manage subscription link in the Payment and upgrades section of this page; both open the same Stripe billing portal. Your paid features stay active until the end of the period you have already paid for, then the account returns to the free tier."
     },
     {
       "question": "Can I get a refund?",

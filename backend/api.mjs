@@ -447,14 +447,31 @@ function payUnavailable() {
 // is bound, the catalog carries the plan's price id and sales are open does a
 // session start: the plan is resolved against the approved contract first, the
 // order is persisted before any redirect, and nothing here grants anything.
+function isBrowserNavigation(request) {
+  const accept = (request.headers.get("accept") || "").toLowerCase();
+  const fetchMode = (request.headers.get("sec-fetch-mode") || "").toLowerCase();
+  return accept.includes("text/html") || fetchMode === "navigate";
+}
+
+function checkoutUnavailableRedirect(request, planId) {
+  if (!isBrowserNavigation(request)) return null;
+  const location = `/pricing/?checkout=unavailable&plan=${encodeURIComponent(String(planId || ""))}`;
+  return new Response(null, { status: 302, headers: { Location: location, "Cache-Control": "no-store" } });
+}
+
 async function payCheckout(request, env) {
+  const url = new URL(request.url);
+  const queryPlanId = url.searchParams.get("plan_id") || url.searchParams.get("plan") || "";
   const key = chargeKey(env);
   const prices = catalogPrices(env);
-  if (!key || !salesOpen(env) || !Object.keys(prices).length) return payUnavailable();
-  const url = new URL(request.url);
+  if (!key || !salesOpen(env) || !Object.keys(prices).length) {
+    const redirect = checkoutUnavailableRedirect(request, queryPlanId);
+    if (redirect) return redirect;
+    return payUnavailable();
+  }
   const origin = url.origin;
   const projectId = String(env.SHIPSITE_PROJECT_ID || "");
-  let planId = url.searchParams.get("plan_id") || url.searchParams.get("plan") || "";
+  let planId = queryPlanId;
   let period = url.searchParams.get("period") || "";
   let email = url.searchParams.get("email") || "";
   if (request.method === "POST") {
@@ -493,15 +510,23 @@ async function payCheckout(request, env) {
     email: String(email || "").trim(),
     mode: env.SHIPSITE_ENVIRONMENT === "production" ? "live" : "test",
   });
-  if (!started.ok) return json({ error: "provider_unavailable" }, 503);
-  return json({
+  if (!started.ok) {
+    const redirect = checkoutUnavailableRedirect(request, planId);
+    if (redirect) return redirect;
+    return json({ error: "provider_unavailable" }, 503);
+  }
+  const emailKnown = String(email || "").trim();
+  const body = JSON.stringify({
     ok: true,
     order_id: started.order.id,
     provider: "stripe",
     payment_mode: started.order.payment_mode,
     price_id: started.order.price_id,
     url: started.session && started.session.url ? String(started.session.url) : "",
-  }, 201);
+  });
+  const headers = new Headers(JSON_HEADERS);
+  if (emailKnown) for (const value of buyerCookieHeaders(emailKnown).getSetCookie()) headers.append("set-cookie", value);
+  return new Response(body, { status: 201, headers });
 }
 
 // GET /api/pay/return: the checkout return page. The visitor arrives with an
@@ -533,12 +558,12 @@ async function payReturn(request, env) {
 // cookie or the buyer cookie. Anonymous visitors get the free tier. Paused
 // sales do not affect an existing subscriber's entitlement.
 async function paySession(request, env) {
-  const email = buyerEmail(request, env);
+  const email = await buyerEmail(request, env);
   if (!email || !env.DB) return json({ tier: "free", limits: { export_rows: 25 } });
   try {
     const orders = await createD1Store(env.DB).listOrdersByEmail(email);
     const tier = entitlementFor(orders);
-    return json({ tier, limits: tier === "free" ? { export_rows: 25 } : { export_rows: Infinity } });
+    return json({ tier, limits: tier === "free" ? { export_rows: 25 } : { export_rows: 1000000 } });
   } catch {
     return json({ tier: "free", limits: { export_rows: 25 } });
   }
@@ -549,37 +574,93 @@ async function paySession(request, env) {
 // portal is not connected (documented 503), and with no subscriber there is
 // nothing to manage. A paused sale never removes an existing subscriber's
 // plan or their cancel path.
+function payPortalRedirect(request, location) {
+  if (!isBrowserNavigation(request)) return null;
+  return new Response(null, { status: 302, headers: { Location: location, "Cache-Control": "no-store" } });
+}
+
+// GET /api/pay/portal: the billing-portal entry the pricing page links. A
+// browser navigation never receives a bare JSON error — it is redirected to a
+// friendly page (sign-in when unknown, pricing with an explanatory banner
+// otherwise); fetch/API callers keep the JSON contract.
 async function payPortal(request, env) {
-  // Only the key gate is documented 503: an existing subscriber's cancel and
-  // management path is preserved while sales stay paused.
-  if (!chargeKey(env)) return payUnavailable();
-  const email = buyerEmail(request, env);
-  if (!email || !env.DB) return json({ error: "no_active_subscription" }, 404);
+  const browserNav = isBrowserNavigation(request);
+  const email = await buyerEmail(request, env);
+  if (!email) {
+    const redirect = payPortalRedirect(
+      request,
+      `/api/auth/google/start?returnTo=${encodeURIComponent("/api/pay/portal")}`,
+    );
+    if (redirect) return redirect;
+    return json({ error: "sign_in_required" }, 401);
+  }
+  if (!chargeKey(env) || !env.DB) {
+    const redirect = payPortalRedirect(request, "/pricing/?checkout=manage_unavailable");
+    if (redirect) return redirect;
+    return payUnavailable();
+  }
   try {
     const orders = await createD1Store(env.DB).listOrdersByEmail(email);
     const tier = entitlementFor(orders);
-    if (tier === "free") return json({ error: "no_active_subscription" }, 404);
-    return json({ tier, email, portal: "available" });
+    if (tier === "free") {
+      const redirect = payPortalRedirect(request, "/pricing/?checkout=no_subscription");
+      if (redirect) return redirect;
+      return json({ error: "no_active_subscription" }, 404);
+    }
+    const key = chargeKey(env);
+    const customer = (orders.find((o) => o.stripe_customer_id) || {}).stripe_customer_id;
+    if (!customer) {
+      const redirect = payPortalRedirect(request, "/pricing/?checkout=manage_unavailable");
+      if (redirect) return redirect;
+      return payUnavailable();
+    }
+    const origin = new URL(request.url).origin;
+    const form = new URLSearchParams();
+    form.append("customer", String(customer));
+    form.append("return_url", `${origin}/pricing/`);
+    const res = await fetch("https://api.stripe.com/v1/billing_portal/sessions", {
+      method: "POST",
+      headers: { authorization: `Bearer ${key}`, "content-type": "application/x-www-form-urlencoded" },
+      body: form.toString(),
+    });
+    const payload = await res.json().catch(() => ({}));
+    if (!res.ok || !payload || !payload.url) {
+      const redirect = payPortalRedirect(request, "/pricing/?checkout=manage_unavailable");
+      if (redirect) return redirect;
+      return payUnavailable();
+    }
+    if (browserNav) {
+      return new Response(null, { status: 302, headers: { Location: payload.url, "Cache-Control": "no-store" } });
+    }
+    return json({ tier, email, url: payload.url });
   } catch {
+    const redirect = payPortalRedirect(request, "/pricing/?checkout=manage_unavailable");
+    if (redirect) return redirect;
     return json({ error: "database_unavailable" }, 503);
   }
 }
 
-// The buyer's identity: the Google session cookie first, then the buyer
-// cookie set at checkout. Both are server-verified; a cookie alone never
-// grants an entitlement — the orders behind it do.
-function buyerEmail(request, env) {
-  const sessionId = readCookie(request, "shipsite_session");
-  if (sessionId && env.DB) {
-    try {
-      const row = env.DB.prepare("SELECT email, expires_at FROM sessions WHERE session_id = ?")
-        .bind(sessionId)
-        .first();
-      // Synchronous-looking D1 calls are not available here; the async path
-      // below handles it.
-    } catch { /* fall through to the buyer cookie */ }
-  }
+// The buyer's identity: the Google session cookie first (verified against the
+// sessions / shipsite_sessions tables, expiry checked), then the buyer cookie
+// set at checkout (shipsite_buyer_email, an HttpOnly cookie the Worker writes
+// when a checkout session starts for a known email). Both are server-verified
+// identities; a cookie alone never grants an entitlement — the orders behind
+// it do.
+async function buyerEmail(request, env) {
+  const session = await sessionRow(request, env);
+  if (session && session.email) return session.email;
+  const buyer = readCookie(request, "shipsite_buyer_email");
+  if (buyer && buyer.includes("@")) return buyer;
   return null;
+}
+
+// A buyer cookie is written when a checkout session starts for a known email,
+// so the buyer can reach /api/pay/portal and /api/pay/session without signing
+// in again. It names the buyer; the orders behind it decide the entitlement.
+function buyerCookieHeaders(email) {
+  const headers = new Headers();
+  headers.append("set-cookie", cookie("shipsite_buyer_email", email, 180 * 24 * 60 * 60));
+  return headers;
 }
 
 async function verifyStripeSignature(payload, header, secret) {
@@ -616,7 +697,11 @@ async function verifyStripeSignature(payload, header, secret) {
 // pushed through the one fulfillment path shared with the relay.
 async function payWebhook(request, env) {
   const secret = String(env.PAYMENT_WEBHOOK_SECRET || "");
+  const signature = request.headers.get("stripe-signature");
   const rawBody = await request.text();
+  if (!secret || !signature || !(await verifyStripeSignature(rawBody, signature, secret))) {
+    return json({ error: "invalid_signature" }, 400);
+  }
   let payload;
   try {
     payload = JSON.parse(rawBody);
@@ -625,15 +710,10 @@ async function payWebhook(request, env) {
   }
   const projectId = String(env.SHIPSITE_PROJECT_ID || "");
   // A notification that names another project is acknowledged without any
-  // side effect and without reading further.
+  // side effect and without reading further (only after signature check).
   const payloadProject = readProjectId(payload);
   if (projectId && payloadProject && payloadProject !== projectId) {
     return json({ received: true });
-  }
-  if (!secret) return json({ error: "payments_not_connected" }, 503);
-  const signature = request.headers.get("stripe-signature");
-  if (!(await verifyStripeSignature(rawBody, signature, secret))) {
-    return json({ error: "invalid_signature" }, 400);
   }
   // Verified from here on: the shared fulfillment path (also used by the
   // owner relay) does the project check, normalization, dedupe and grant.
@@ -827,6 +907,7 @@ export async function handleApi(request, _env, _ctx, opts) {
   if (path === "/api/pay/status" && method === "GET") return payStatus(env);
   if (path === "/api/pay/plan" && method === "GET") return payPlan();
   if (path === "/api/pay/checkout" && (method === "GET" || method === "POST")) return payCheckout(request, env);
+  if (path === "/api/pay/session" && (method === "GET" || method === "POST")) return paySession(request, env);
   if (path === "/api/pay/return" && method === "GET") return payReturn(request, env);
   if (path === "/api/pay/portal" && (method === "GET" || method === "POST")) return payPortal(request, env);
   if (path === "/api/pay/webhook" && method === "POST") return payWebhook(request, env);

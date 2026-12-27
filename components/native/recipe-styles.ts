@@ -9,7 +9,8 @@
 export const recipeStyles: string = `:root{--background:#eef2f7;--surface:#ffffff;--surface-alt:#e3eaf3;--surface-deep:#1d3557;--surface-deep-2:#24466e;--text:#1d3557;--text-strong:#12253c;--text-muted:#4a6079;--on-deep:#f2f6fb;--on-deep-muted:#a9bfd8;--accent:#2b6cb0;--accent-deep:#20568f;--on-accent:#ffffff;--accent-soft:#ddeafa;--accent-line:#9fc0e2;--line:#c9d5e3;--line-strong:#8ba3bd;--ok:#2f855a;--warn:#b7791f;--bad:#c53030;--radius:10px;--radius-sm:7px;--font-text:'Source Sans 3','Source Sans Pro',system-ui,sans-serif;--font-display:'Barlow Semi Condensed','Source Sans 3',system-ui,sans-serif;--font-mono:ui-monospace,'SFMono-Regular','Menlo','Consolas',monospace;--step-display:clamp(2.1rem,4vw,3.3rem);--step-title:1.7rem;--step-heading:1.2rem;--step-body:1.0625rem;--step-small:0.875rem}
 html,body{background:var(--background);color:var(--text);font-family:var(--font-text);line-height:1.6}
 h1,h2,h3,h4{font-family:var(--font-display);font-weight:600;letter-spacing:0;color:var(--text-strong);text-wrap:balance}
-p{text-wrap:pretty}
+p,li{text-wrap:pretty}
+.ss-lead.lead,.page-lede,.prose-lede{text-wrap:balance}
 a{color:var(--accent);text-underline-offset:2px}
 a:hover{color:var(--accent-deep)}
 ::selection{background:var(--accent);color:var(--on-accent)}
@@ -53,7 +54,29 @@ main.page > .page-head:not(.page-head-tool) > p {
 /* Section rhythm on prose pages: one interval of 32–48px between sections
    (the adjacent section's top padding stays 0), never stacked gaps. */
 main.page.prose-page .ss-section { padding-block: clamp(32px, 4vw, 48px); }
-main.page.prose-page .ss-section + .ss-section { padding-block-start: 0; }
+/* One reading measure and one vertical rhythm on the tool-led pages (QA
+   page-order): prose and lists share the intro's 62ch measure, headings cap at
+   the same width, and every section opens with one interval. */
+main.page.page-home, main.page.page-tool { --ss-measure: 640px; }
+main.page.page-home :is(h2,h3,h4), main.page.page-tool :is(h2,h3,h4) { max-inline-size: var(--ss-measure); }
+main.page.page-home :is(ul,ol), main.page.page-tool :is(ul,ol) { max-inline-size: var(--ss-measure); }
+main.page.page-home > .ss-section, main.page.page-tool > .ss-section { padding-block: clamp(32px,4vw,48px); }
+main.page.page-home > .page-intro, main.page.page-tool > .page-intro { margin-block-start: 0; }
+/* One reading measure: prose paragraphs share the lists'/headings' measure. */
+main.page.page-home > :is(.page-intro,.ss-section) :is(p,dl),
+main.page.page-tool > :is(.page-intro,.ss-section) :is(p,dl),
+main.page.page-home > .ss-faq :is(p,dl),
+main.page.page-tool > .ss-faq :is(p,dl) { max-inline-size: var(--ss-measure); }
+/* Long bold-led lists read as points, not a wall: the bold phrase on its own
+   line, room between items. */
+main.page .ss-point-list li + li, main.page .ss-steps li + li, main.page .prose-list li + li { margin-block-start: 0.75em; }
+main.page .ss-point-list li > strong:first-child, main.page .ss-steps li > strong:first-child, main.page .prose-list li > strong:first-child { display: block; margin-block-end: 0.3em; }
+/* The code-anatomy figures the guide pages show beside their prose. */
+.ss-code-legend{list-style:none;margin:0.5rem 0 0;padding:0;font-size:var(--step-small);line-height:1.7}
+.ss-code-legend span{font-family:var(--font-mono);font-weight:600;color:var(--text-strong);margin-inline-end:0.5rem}
+.ss-code-legend figcaption,.ss-figure figcaption{color:var(--text-muted);font-size:var(--step-small);margin-block-start:0.5rem}
+.ss-figure{margin:0}
+.ss-code-legend{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-sm);padding:0.75rem 1rem}
 .ss-updated{color:var(--text-soft,var(--text-strong));font-size:0.875rem;margin:8px 0 0}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 `;
