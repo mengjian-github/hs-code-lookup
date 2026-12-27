@@ -3,16 +3,17 @@ import { HtsSearchTool } from "./HtsSearchTool";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import { Body } from "./Body";
 import { readContent } from "@/lib/content";
-import { dataset } from "@/lib/hts/search";
+import { getEngine } from "@/lib/hts/search";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { siteConfig } from "@/lib/site-config";
 
 const content = readContent("hts-code-lookup");
-// The tariff data's own last-checked stamp (show_last_updated), as on the home page.
-const lastUpdated = dataset().lastCheckedAt.slice(0, 10);
 
-export default function HtsCodeLookupPage() {
+export default async function HtsCodeLookupPage() {
   const t = uiStringsFor("en");
+  // The tariff data's own last-checked stamp (show_last_updated), as on the home page.
+  const engine = await getEngine();
+  const lastUpdated = engine.dataset().lastCheckedAt.slice(0, 10);
   const [toolSupport, usVsInternational, workedExample, closing] = content.sections;
   return (
     <>
@@ -45,6 +46,15 @@ export default function HtsCodeLookupPage() {
           title={usVsInternational.title}
           aside={
             <>
+              <figure className="ss-figure">
+                <div className="ss-code-legend" aria-hidden="true">
+                  <div><span>09</span>Chapter — coffee, tea, maté and spices</div>
+                  <div><span>0901</span>Heading — coffee</div>
+                  <div><span>0901.21</span>Six-digit HS subheading (international)</div>
+                  <div><span>.00</span>US statistical suffix (10-digit HTSUS)</div>
+                </div>
+                <figcaption>The same coffee reads <span className="ss-code">0901.21.00</span> in the US HTS: the international six digits stay, the US adds the statistical suffix.</figcaption>
+              </figure>
               <p>
                 <a href="/how-hs-codes-are-assigned/">How HS codes are assigned and classified</a>
               </p>

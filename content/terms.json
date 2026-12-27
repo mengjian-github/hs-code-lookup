@@ -24,7 +24,7 @@
     {
       "id": "paid-plans",
       "title": "Paid plans",
-      "body": "Pro and Studio are monthly or yearly subscriptions billed through Stripe, with Google sign-in for the account. Plan features and limits are those shown on the [pricing page](/pricing/) when you subscribe. You can cancel at any time; cancelling keeps paid features until the end of the current period. Refunds follow the [refund policy](/refund/). Abuse of the export feature, automated scraping of the site, or resale of its data as your own service are grounds to end an account."
+      "body": "Pro and Studio are monthly or yearly subscriptions billed through Stripe, with Google sign-in for the account. Plan features and limits are those shown on the [pricing page](/pricing/) when you subscribe. You can cancel at any time from your account menu (Manage subscription) or the Manage subscription link on the [pricing page](/pricing/) — both open the same Stripe billing portal; cancelling keeps paid features until the end of the current period. Refunds follow the [refund policy](/refund/). Abuse of the export feature, automated scraping of the site, or resale of its data as your own service are grounds to end an account."
     },
     {
       "id": "changes",

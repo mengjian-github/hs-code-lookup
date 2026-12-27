@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import content from "@/content/pricing.json";
 import { Faq, PlanCard, Plans, Section } from "@/components/Layout";
 import { FeedbackInvite } from "@/components/FeedbackInvite";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import { loadPage } from "@/lib/content";
 import { siteConfig } from "@/lib/site-config";
+import CheckoutStatusBanner from "./CheckoutStatusBanner";
 
 export const metadata: Metadata = {
   title: content.title,
@@ -34,6 +36,10 @@ export default function PricingPage() {
           {content.heroText ? <p className="page-lede">{renderCopy(content.heroText)}</p> : null}
         </div>
 
+        <Suspense fallback={null}>
+          <CheckoutStatusBanner />
+        </Suspense>
+
         {plans ? (
           <Section id="plans" title={plans.title}>
             <Plans periods={{ month: "Monthly", year: "Yearly", label: "Billing period" }}>
@@ -58,11 +64,9 @@ export default function PricingPage() {
                 featured
                 features={features("pro")}
                 action={
-                  // Free-first launch: no checkout yet — the plan stays readable,
-                  // buying opens with the payment launch.
-                  <span className="ss-button ss-button-primary" data-shipsite-coming-soon="pro">
-                    Coming soon
-                  </span>
+                  <a className="ss-button ss-button-primary" href="/api/pay/checkout?plan=pro" data-shipsite-checkout data-product="pro">
+                    Get Pro — $1 first month
+                  </a>
                 }
               />
               <PlanCard
@@ -72,9 +76,9 @@ export default function PricingPage() {
                 billing="month"
                 features={features("studio")}
                 action={
-                  <span className="ss-button ss-button-primary" data-shipsite-coming-soon="studio">
-                    Coming soon
-                  </span>
+                  <a className="ss-button ss-button-primary" href="/api/pay/checkout?plan=studio" data-shipsite-checkout data-product="studio">
+                    Get Studio
+                  </a>
                 }
               />
               <PlanCard
@@ -85,9 +89,9 @@ export default function PricingPage() {
                 billing="year"
                 features={features("pro")}
                 action={
-                  <span className="ss-button ss-button-primary" data-shipsite-coming-soon="pro">
-                    Coming soon
-                  </span>
+                  <a className="ss-button ss-button-primary" href="/api/pay/checkout?plan=pro-annual" data-shipsite-checkout data-product="pro-annual">
+                    Get Pro yearly
+                  </a>
                 }
               />
               <PlanCard
@@ -98,9 +102,9 @@ export default function PricingPage() {
                 billing="year"
                 features={features("studio")}
                 action={
-                  <span className="ss-button ss-button-primary" data-shipsite-coming-soon="studio">
-                    Coming soon
-                  </span>
+                  <a className="ss-button ss-button-primary" href="/api/pay/checkout?plan=studio-annual" data-shipsite-checkout data-product="studio-annual">
+                    Get Studio yearly
+                  </a>
                 }
               />
             </Plans>
@@ -114,6 +118,11 @@ export default function PricingPage() {
         {payments ? (
           <Section id="payments" title={payments.title}>
             <p>{renderCopy(payments.body)}</p>
+            <p className="price-manage">
+              Already on Pro or Studio?{" "}
+              <a href="/api/pay/portal" data-shipsite-billing-portal="">Manage your subscription or cancel</a>{" "}
+              — the same Stripe billing portal that opens from “Manage subscription” in your account menu.
+            </p>
             {payments.table ? (
               <div className="ss-scroll">
                 <table className="ss-table">

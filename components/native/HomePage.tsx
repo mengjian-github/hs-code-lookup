@@ -83,7 +83,21 @@ export default function HomePage() {
           ) : null}
         </Section>
 
-        <Section id={freeLimits.id} title={freeLimits.title}>
+        <Section
+          id={freeLimits.id}
+          title={freeLimits.title}
+          aside={
+            <figure className="ss-figure">
+              <div className="ss-code-legend" aria-hidden="true">
+                <div><span>84</span>Chapter — machinery and electrical equipment</div>
+                <div><span>8419</span>Heading — instantaneous water heaters</div>
+                <div><span>8419.11</span>Six-digit HS subheading (international)</div>
+                <div><span>2000</span>US statistical suffix (10-digit HTSUS)</div>
+              </div>
+              <figcaption>How one code <span className="ss-code">8419.11.2000</span> is built, layer by layer.</figcaption>
+            </figure>
+          }
+        >
           <p>{renderCopy(freeLimits.body)}</p>
           {freeLimits.items?.length ? (
             <ul className="ss-point-list">

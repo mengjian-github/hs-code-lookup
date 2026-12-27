@@ -250,3 +250,80 @@ button.ss-secondary{font-family:var(--font-text)}
 .contact-form .btn-primary:disabled { opacity: 0.6; cursor: default; }
 .contact-form .btn-primary:focus-visible { outline: 2px solid var(--accent-deep); outline-offset: 2px; }
 .contact-status { margin: 0; min-block-size: 1.25em; color: var(--text-muted); }
+
+/* Plain-language checkout return notice above the pricing plans. */
+.checkout-notice {
+  margin: 0 0 2rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--accent-line, var(--line));
+  border-radius: var(--radius);
+  background: var(--surface-alt);
+  color: var(--text-strong);
+}
+.checkout-notice p { margin: 0 0 0.5rem; }
+.checkout-notice p:last-child { margin-bottom: 0; }
+.checkout-notice a { color: var(--accent-deep); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+
+/* Keep the product guides and policy index distinct, including at tablet widths. */
+.ss-chrome-head :is(.ss-header-drawer, .ss-header-drop) {
+  max-block-size: calc(100svh - 6rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: .75rem;
+  gap: .25rem;
+}
+.ss-chrome-head .ss-header-drop {
+  display: grid;
+  inline-size: min(32rem, 58vw);
+  max-inline-size: min(32rem, 58vw);
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  align-items: start;
+  column-gap: 1rem;
+}
+.ss-chrome-head :is(.ss-header-drop, .ss-header-drawer) > .ss-phone-group {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  align-items: start;
+  flex: none;
+  min-inline-size: 0;
+}
+.ss-chrome-head .ss-header-drawer > .ss-phone-group {
+  border-block-start: 1px solid var(--line);
+  margin-block-start: .5rem;
+  padding-block-start: .5rem;
+}
+.ss-chrome-head .ss-phone-group > .ss-phone-group-title {
+  color: var(--text-strong);
+  font: 650 .875rem/1.45 var(--font-display);
+  margin: 0;
+  padding: .5rem;
+}
+.ss-chrome-head .ss-header :is(.ss-phone-group, .ss-header-drawer) > a:not(.ss-menu-cta) {
+  display: flex;
+  align-items: center;
+  min-block-size: 44px;
+  min-inline-size: 0;
+  padding: .5rem;
+  line-height: 1.4;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.ss-chrome-head .ss-header-row > .ss-brand:first-child > .ss-brand-name {
+  overflow-wrap: normal;
+  white-space: normal;
+  text-wrap: balance;
+}
+.ss-chrome-head .ss-header-actions [data-shipsite-google-login]:disabled {
+  --accent: var(--background);
+  --on-accent: var(--text-strong);
+}
+@media (max-width: 26rem) {
+  .ss-chrome-head .ss-header-row > .ss-brand { font-size: .875rem; gap: .25rem; max-inline-size: none; }
+  .ss-chrome-head .ss-header-row { gap: .375rem; }
+  .ss-chrome-head .ss-header-actions { gap: .375rem; }
+  .ss-chrome-head .ss-header-actions [data-shipsite-google-login]:disabled {
+    max-inline-size: 7rem;
+    text-wrap: balance;
+  }
+}
