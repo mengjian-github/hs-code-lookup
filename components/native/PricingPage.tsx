@@ -116,44 +116,53 @@ export default function PricingPage() {
         ) : null}
 
         {payments ? (
-          <Section id="payments" title={payments.title}>
-            <p>{renderCopy(payments.body)}</p>
-            <p className="price-manage">
-              Already on Pro or Studio?{" "}
-              <a href="/api/pay/portal" data-shipsite-billing-portal="">Manage your subscription or cancel</a>{" "}
-              — the same Stripe billing portal that opens from “Manage subscription” in your account menu.
-            </p>
+          <>
+            <Section
+              id="payments"
+              title={payments.title}
+              aside={
+                <p className="price-manage">
+                  Already on Pro or Studio?{" "}
+                  <a href="/api/pay/portal" data-shipsite-billing-portal="">Manage your subscription or cancel</a>{" "}
+                  — the same Stripe billing portal that opens from “Manage subscription” in your account menu.
+                </p>
+              }
+            >
+              <p>{renderCopy(payments.body)}</p>
+              {payments.items?.length ? (
+                <ul>
+                  {payments.items.map((i, index) => (
+                    <li key={index}>{i.title ? `${i.title}: ${i.body}` : String(i)}</li>
+                  ))}
+                </ul>
+              ) : null}
+            </Section>
             {payments.table ? (
-              <div className="ss-scroll">
-                <table className="ss-table">
-                  <caption className="ss-visually-hidden">{payments.table.caption}</caption>
-                  <thead>
-                    <tr>
-                      {payments.table.columns.map((col) => (
-                        <th scope="col" key={col}>{col}</th>
-                      ))}
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {payments.table.rows.map((row, i) => (
-                      <tr key={i}>
-                        {row.cells.map((cell, j) => (
-                          <td key={j}>{renderCopy(cell)}</td>
+              <Section>
+                <div className="ss-scroll">
+                  <table className="ss-table">
+                    <caption className="ss-visually-hidden">{payments.table.caption}</caption>
+                    <thead>
+                      <tr>
+                        {payments.table.columns.map((col) => (
+                          <th scope="col" key={col}>{col}</th>
                         ))}
                       </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
+                    </thead>
+                    <tbody>
+                      {payments.table.rows.map((row, i) => (
+                        <tr key={i}>
+                          {row.cells.map((cell, j) => (
+                            <td key={j}>{renderCopy(cell)}</td>
+                          ))}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </Section>
             ) : null}
-            {payments.items?.length ? (
-              <ul>
-                {payments.items.map((i, index) => (
-                  <li key={index}>{i.title ? `${i.title}: ${i.body}` : String(i)}</li>
-                ))}
-              </ul>
-            ) : null}
-          </Section>
+          </>
         ) : null}
 
         {rest.map((s) => (
