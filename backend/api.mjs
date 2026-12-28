@@ -904,7 +904,7 @@ export async function handleApi(request, _env, _ctx, opts) {
   if (path === "/api/auth/me" && method === "GET") return authMe(request, env);
   if (path === "/api/auth/logout" && (method === "POST" || method === "GET")) return authLogout(request, env);
 
-  if (path === "/api/pay/status" && method === "GET") return payStatus(env);
+  if (path === "/api/pay/status" && method === "GET") return json(payStatus(env));
   if (path === "/api/pay/plan" && method === "GET") return payPlan();
   if (path === "/api/pay/checkout" && (method === "GET" || method === "POST")) return payCheckout(request, env);
   if (path === "/api/pay/session" && (method === "GET" || method === "POST")) return paySession(request, env);
