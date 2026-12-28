@@ -127,11 +127,39 @@ function salesOpen(env) {
 
 // The provider is Stripe, called with the environment's own key. Failures
 // surface as errors the checkout route maps to its documented responses.
+// Stripe checkout discounts take the promotion code's id (promo_…), not its
+// code string, so a code reference is resolved against the account first.
+// A code that does not resolve fails the checkout here, before the order is
+// charged with a discount the provider never applied.
+async function resolvePromotionCodes(request, key) {
+  const discounts = request?.discounts;
+  if (!Array.isArray(discounts)) return request;
+  const resolved = await Promise.all(
+    discounts.map(async (d) => {
+      const ref = d?.promotion_code;
+      if (!ref || String(ref).startsWith("promo_")) return d;
+      const q = new URLSearchParams({ code: String(ref), active: "true", limit: "1" });
+      const res = await fetch(`https://api.stripe.com/v1/promotion_codes?${q}`, {
+        headers: { authorization: `Bearer ${key}` },
+      });
+      const payload = await res.json().catch(() => ({}));
+      const id = payload?.data?.[0]?.id;
+      if (!id) {
+        throw Object.assign(new Error("provider_error"), { code: "promotion_code_not_found" });
+      }
+      return { ...d, promotion_code: id };
+    })
+  );
+  return { ...request, discounts: resolved };
+}
+
 function stripeProvider(key) {
   return {
     async createCheckoutSession(request) {
+      const req = await resolvePromotionCodes(request, key);
       const form = new URLSearchParams();
-      for (const [field, value] of Object.entries(request)) {
+      for (const [field, value] of Object.entries(req)) {
+
         if (value === undefined || value === null) continue;
         if (Array.isArray(value)) {
           value.forEach((item, i) => flattenForm(form, `${field}[${i}]`, item));
