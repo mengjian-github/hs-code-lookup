@@ -14,7 +14,14 @@ export default async function HtsCodeLookupPage() {
   // The tariff data's own last-checked stamp (show_last_updated), as on the home page.
   const engine = await getEngine();
   const lastUpdated = engine.dataset().lastCheckedAt.slice(0, 10);
-  const [toolSupport, usVsInternational, workedExample, closing] = content.sections;
+  const byId = Object.fromEntries(content.sections.map((s) => [s.id, s]));
+  const toolSupport = byId["tool-support"];
+  const usVsInternational = byId["us-vs-international"];
+  const workedExample = byId["worked-example"];
+  const readTenDigitResult = byId["read-ten-digit-result"];
+  const searchEmpty = byId["search-empty"];
+  const sixVsTenBoundary = byId["six-vs-ten-boundary"];
+  const closing = byId["closing"];
   return (
     <>
       <SiteHeader config={siteConfig} />
@@ -81,6 +88,27 @@ export default async function HtsCodeLookupPage() {
                 </li>
               ))}
             </ol>
+          ) : null}
+        </Section>
+
+        <Section id={readTenDigitResult.id} title={readTenDigitResult.title}>
+          <p>{renderCopy(readTenDigitResult.body)}</p>
+          {readTenDigitResult.items?.length ? (
+            <Points items={readTenDigitResult.items} />
+          ) : null}
+        </Section>
+
+        <Section id={searchEmpty.id} title={searchEmpty.title}>
+          <p>{renderCopy(searchEmpty.body)}</p>
+          {searchEmpty.items?.length ? (
+            <Points items={searchEmpty.items} />
+          ) : null}
+        </Section>
+
+        <Section id={sixVsTenBoundary.id} title={sixVsTenBoundary.title}>
+          <p>{renderCopy(sixVsTenBoundary.body)}</p>
+          {sixVsTenBoundary.items?.length ? (
+            <Points items={sixVsTenBoundary.items} />
           ) : null}
         </Section>
 
