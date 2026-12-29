@@ -543,6 +543,20 @@ async function payCheckout(request, env) {
     if (redirect) return redirect;
     return json({ error: "provider_unavailable" }, 503);
   }
+  // A visitor who opens the checkout link by clicking must land on Stripe's
+  // hosted checkout, not on raw JSON: answer a browser navigation (or the
+  // inline handoff from checkoutHandoff) with a 303 to the session URL.
+  // Fetch/API callers keep the documented 201 JSON contract.
+  const sessionUrl = started.session && started.session.url ? String(started.session.url) : "";
+  const inlineHandoff = (request.headers.get("x-shipsite-checkout") || "") === "inline-v1";
+  if (sessionUrl && (isBrowserNavigation(request) || inlineHandoff)) {
+    const redirectHeaders = new Headers({ Location: sessionUrl, "Cache-Control": "no-store" });
+    const buyerEmailKnown = String(email || "").trim();
+    if (buyerEmailKnown) for (const value of buyerCookieHeaders(buyerEmailKnown).getSetCookie()) {
+      redirectHeaders.append("set-cookie", value);
+    }
+    return new Response(null, { status: 303, headers: redirectHeaders });
+  }
   const emailKnown = String(email || "").trim();
   const body = JSON.stringify({
     ok: true,
