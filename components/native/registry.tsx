@@ -35,7 +35,6 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/how-to-find-hs-code/": HowToFindHsCodePage,
   "/hts-chapter-notes/": HtsChapterNotesPage,
   "/hts-revisions/": HtsUpdatesPage,
-  "/hts-updates/": HtsUpdatesPage,
   "/how-hs-codes-are-assigned/": HowHsCodesAreAssignedPage,
   "/pricing/": PricingPage,
   "/privacy/": PrivacyPage,

@@ -12,9 +12,9 @@ function inline(text: string | undefined | null): string {
 }
 
 export async function GET(): Promise<Response> {
-  const routes = siteConfig.routes.filter((route) => route.index !== false);
+  const routes = siteConfig.routes.filter((route) => route.index !== false && route.contentKey);
   const pages = await Promise.all(routes.map(async (route) => {
-    const content = await loadPageContent(route.contentKey, route);
+    const content = await loadPageContent(route.contentKey!, route);
     const lines: string[] = [`# ${inline(content.h1 || content.title || route.title)}`, "", `Source: ${absoluteSiteUrl(route.path)}`, ""];
     if (inline(content.heroText)) lines.push(inline(content.heroText), "");
     for (const section of content.sections ?? []) {

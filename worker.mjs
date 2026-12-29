@@ -176,6 +176,19 @@ export function publicHostRedirect(request, env) {
   return url.href;
 }
 
+// Permanent route redirect for a path the site merged into another page
+// (/hts-updates/ now lives at /hts-revisions/). GET and HEAD get 301; any
+// other method keeps its body with 308. Query string is preserved.
+export function permanentRouteRedirect(request) {
+  if (!["GET", "HEAD"].includes(request.method)) return null;
+  let url;
+  try { url = new URL(request.url); } catch { return null; }
+  const path = url.pathname.replace(/\/+$/, "/");
+  if (path !== "/hts-updates" && path !== "/hts-updates/") return null;
+  url.pathname = "/hts-revisions/";
+  return url.href;
+}
+
 // Keep only public content-addressed styles at the edge. Never substitute a
 // different version for a replay, or cache the HTML of a missing asset.
 async function retainedStyle(request, response, env, ctx) {
@@ -218,6 +231,8 @@ export default {
     const canonical = publicHostRedirect(request, env);
     if (canonical) return Response.redirect(canonical, 308);
     const url = new URL(request.url);
+    const routeRedirect = permanentRouteRedirect(request);
+    if (routeRedirect) return Response.redirect(routeRedirect, 301);
     // Shipsite platform mounts: Google sign-in (OAuth start/callback) and the
     // owner relay for Stripe payment events. They own their paths and answer
     // null elsewhere; both run before the site's own /api branch, but they

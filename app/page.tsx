@@ -4,9 +4,10 @@ import { loadPageContent } from "@/lib/content-loader";
 import { PageRenderer } from "@/components/PageRenderer";
 
 const homeRoute = findRoute("/") ?? siteConfig.routes[0];
+if (!homeRoute?.contentKey) throw new Error("home_route_missing_content_key");
 
 export async function generateMetadata(): Promise<Metadata> {
-  const content = await loadPageContent(homeRoute.contentKey, homeRoute);
+  const content = await loadPageContent(homeRoute.contentKey!, homeRoute);
   return {
     // The same chain PageRenderer uses for pageTitle/pageDescription.
     title: content.title || homeRoute.title || content.h1,
@@ -18,6 +19,6 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function HomePage() {
-  const content = await loadPageContent(homeRoute.contentKey, homeRoute);
+  const content = await loadPageContent(homeRoute.contentKey!, homeRoute);
   return <PageRenderer route={homeRoute} content={content} config={siteConfig} />;
 }

@@ -15,9 +15,9 @@ function inline(text: string): string {
 }
 
 export async function GET(): Promise<Response> {
-  const routes = siteConfig.routes.filter((route) => route.index !== false);
+  const routes = siteConfig.routes.filter((route) => route.index !== false && route.contentKey);
   const pages = await Promise.all(routes.map(async (route) => {
-    const content = await loadPageContent(route.contentKey, route);
+    const content = await loadPageContent(route.contentKey!, route);
     const title = inline(content.title || route.title || content.h1);
     // Mirrors the meta-description precedence in PageRenderer, so the answer
     // engine sees the same one-liner a search snippet would.
