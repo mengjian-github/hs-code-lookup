@@ -611,6 +611,25 @@ async function paySession(request, env) {
   }
 }
 
+// POST /api/pay/restore: a guest buyer who signs in restores the purchase to
+// this account on any device. Only the verified session email (never a return
+// URL, query or request body) is matched to the order's paid email server-side;
+// only an active, unrefunded order grants the tier.
+async function payRestore(request, env) {
+  if (request.method !== "POST") return json({ error: "method_not_allowed" }, 405);
+  const session = await sessionRow(request, env);
+  if (!session || !session.email) return json({ error: "sign_in_required" }, 401);
+  if (!env.DB) return json({ error: "database_unavailable" }, 503);
+  try {
+    const orders = await createD1Store(env.DB).listOrdersByEmail(session.email);
+    const tier = entitlementFor(orders);
+    if (tier === "free") return json({ restored: false, tier: "free", email: session.email });
+    return json({ restored: true, tier, entitlement: tier, email: session.email });
+  } catch {
+    return json({ error: "database_unavailable" }, 503);
+  }
+}
+
 // GET /api/pay/portal: the billing portal for an existing subscriber. The
 // session or buyer cookie identifies the buyer; with no payment key the
 // portal is not connected (documented 503), and with no subscriber there is
@@ -950,6 +969,7 @@ export async function handleApi(request, _env, _ctx, opts) {
   if (path === "/api/pay/plan" && method === "GET") return payPlan();
   if (path === "/api/pay/checkout" && (method === "GET" || method === "POST")) return payCheckout(request, env);
   if (path === "/api/pay/session" && (method === "GET" || method === "POST")) return paySession(request, env);
+  if (path === "/api/pay/restore" && method === "POST") return payRestore(request, env);
   if (path === "/api/pay/return" && method === "GET") return payReturn(request, env);
   if (path === "/api/pay/portal" && (method === "GET" || method === "POST")) return payPortal(request, env);
   if (path === "/api/pay/webhook" && method === "POST") return payWebhook(request, env);
