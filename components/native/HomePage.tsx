@@ -109,6 +109,16 @@ export default function HomePage() {
               ))}
             </ul>
           ) : null}
+          <figure className="ss-figure ss-flow-figure">
+            <div className="ss-flow-diagram" aria-hidden="true">
+              <div className="ss-flow-box">Your product phrase</div>
+              <div className="ss-flow-arrow">↓</div>
+              <div className="ss-flow-box">Matching chapters, headings and 10-digit rows — each with its rate and its USITC source</div>
+              <div className="ss-flow-arrow">↓</div>
+              <div className="ss-flow-box">You confirm the code against the section and chapter notes</div>
+            </div>
+            <figcaption>What one free search gives you, end to end.</figcaption>
+          </figure>
         </Section>
 
         <Section id={goDeeper.id} title={goDeeper.title}>

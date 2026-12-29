@@ -153,6 +153,9 @@ export function buildCheckoutRequest({
   // Stripe (restrictions.first_time_transaction on the code, duration=once on
   // its coupon); a checkout discount carries only the code reference.
   if (introApplies(plan, intro, firstPurchase)) {
+    // A checkout session takes one or the other: with a discount applied the
+    // visitor-code switch must be absent, or Stripe rejects the session.
+    delete request.allow_promotion_codes;
     request.discounts = [{ promotion_code: intro.promotionCode }];
   }
   return { ok: true, plan, mode, metadata, request, orderId };

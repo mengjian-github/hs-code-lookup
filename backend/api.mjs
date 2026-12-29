@@ -127,11 +127,39 @@ function salesOpen(env) {
 
 // The provider is Stripe, called with the environment's own key. Failures
 // surface as errors the checkout route maps to its documented responses.
+// Stripe checkout discounts take the promotion code's id (promo_…), not its
+// code string, so a code reference is resolved against the account first.
+// A code that does not resolve fails the checkout here, before the order is
+// charged with a discount the provider never applied.
+async function resolvePromotionCodes(request, key) {
+  const discounts = request?.discounts;
+  if (!Array.isArray(discounts)) return request;
+  const resolved = await Promise.all(
+    discounts.map(async (d) => {
+      const ref = d?.promotion_code;
+      if (!ref || String(ref).startsWith("promo_")) return d;
+      const q = new URLSearchParams({ code: String(ref), active: "true", limit: "1" });
+      const res = await fetch(`https://api.stripe.com/v1/promotion_codes?${q}`, {
+        headers: { authorization: `Bearer ${key}` },
+      });
+      const payload = await res.json().catch(() => ({}));
+      const id = payload?.data?.[0]?.id;
+      if (!id) {
+        throw Object.assign(new Error("provider_error"), { code: "promotion_code_not_found" });
+      }
+      return { ...d, promotion_code: id };
+    })
+  );
+  return { ...request, discounts: resolved };
+}
+
 function stripeProvider(key) {
   return {
     async createCheckoutSession(request) {
+      const req = await resolvePromotionCodes(request, key);
       const form = new URLSearchParams();
-      for (const [field, value] of Object.entries(request)) {
+      for (const [field, value] of Object.entries(req)) {
+
         if (value === undefined || value === null) continue;
         if (Array.isArray(value)) {
           value.forEach((item, i) => flattenForm(form, `${field}[${i}]`, item));
@@ -514,6 +542,20 @@ async function payCheckout(request, env) {
     const redirect = checkoutUnavailableRedirect(request, planId);
     if (redirect) return redirect;
     return json({ error: "provider_unavailable" }, 503);
+  }
+  // A visitor who opens the checkout link by clicking must land on Stripe's
+  // hosted checkout, not on raw JSON: answer a browser navigation (or the
+  // inline handoff from checkoutHandoff) with a 303 to the session URL.
+  // Fetch/API callers keep the documented 201 JSON contract.
+  const sessionUrl = started.session && started.session.url ? String(started.session.url) : "";
+  const inlineHandoff = (request.headers.get("x-shipsite-checkout") || "") === "inline-v1";
+  if (sessionUrl && (isBrowserNavigation(request) || inlineHandoff)) {
+    const redirectHeaders = new Headers({ Location: sessionUrl, "Cache-Control": "no-store" });
+    const buyerEmailKnown = String(email || "").trim();
+    if (buyerEmailKnown) for (const value of buyerCookieHeaders(buyerEmailKnown).getSetCookie()) {
+      redirectHeaders.append("set-cookie", value);
+    }
+    return new Response(null, { status: 303, headers: redirectHeaders });
   }
   const emailKnown = String(email || "").trim();
   const body = JSON.stringify({
@@ -904,7 +946,7 @@ export async function handleApi(request, _env, _ctx, opts) {
   if (path === "/api/auth/me" && method === "GET") return authMe(request, env);
   if (path === "/api/auth/logout" && (method === "POST" || method === "GET")) return authLogout(request, env);
 
-  if (path === "/api/pay/status" && method === "GET") return payStatus(env);
+  if (path === "/api/pay/status" && method === "GET") return json(payStatus(env));
   if (path === "/api/pay/plan" && method === "GET") return payPlan();
   if (path === "/api/pay/checkout" && (method === "GET" || method === "POST")) return payCheckout(request, env);
   if (path === "/api/pay/session" && (method === "GET" || method === "POST")) return paySession(request, env);

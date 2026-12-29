@@ -10,7 +10,7 @@ export async function generateStaticParams() {
   // Primary inner pages plus every locale page. The locale homepage is an
   // inner path here ("/es/" -> ["es"]), so it is never filtered out.
   const primary = siteConfig.routes
-    .filter((r) => normalizeRoutePath(r.path) !== "/")
+    .filter((r) => r.coverageMode !== "redirect" && normalizeRoutePath(r.path) !== "/")
     .map((r) => ({ path: r.path.split("/").filter(Boolean) }));
   const locales = (siteConfig.locales ?? []).flatMap((locale) =>
     locale.routes.map((r) => ({ path: localePublicPath(locale.code, r.path).split("/").filter(Boolean) })));
@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const { path } = await params;
   const resolved = resolveRoute("/" + (path?.join("/") ?? ""));
   const route = resolved?.route;
-  const content = route ? await loadPageContent(route.contentKey, route) : null;
+  const content = route?.contentKey ? await loadPageContent(route.contentKey, route) : null;
   return {
     // The same chain PageRenderer uses for pageTitle/pageDescription.
     title: content?.title || route?.title || content?.h1 || siteConfig.title,
@@ -39,6 +39,9 @@ export default async function CatchAllPage({ params }: { params: Promise<Params>
   const { path } = await params;
   const resolved = resolveRoute("/" + (path?.join("/") ?? ""));
   if (!resolved) return notFound();
+  // A redirect-only route owns no page: the Worker answers it with a 301 to
+  // its canonical path, so nothing is rendered or exported here.
+  if (!resolved.route.contentKey) return notFound();
   const content = await loadPageContent(resolved.route.contentKey, resolved.route);
   return <PageRenderer route={resolved.route} content={content} config={siteConfig} locale={resolved.locale ?? undefined} />;
 }

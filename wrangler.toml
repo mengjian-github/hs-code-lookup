@@ -54,7 +54,7 @@ NEXT_PUBLIC_SITE_URL = "https://prj-cf96174f-4ef-hs-code-lookup.shipsite-preview
 SHIPSITE_ENVIRONMENT = "preview"
 SHIPSITE_PROJECT_ID = "prj_cf96174f-4ef"
 PUBLIC_SALES_OPEN = "true"
-PAYMENT_TEST_PRICE_IDS = '{"pro":"__SET_AFTER_STRIPE_SETUP__","pro-annual":"__SET_AFTER_STRIPE_SETUP__","studio":"__SET_AFTER_STRIPE_SETUP__","studio-annual":"__SET_AFTER_STRIPE_SETUP__"}'
+PAYMENT_TEST_PRICE_IDS = '{"pro":"price_1UrfA9GILeKe9UoaPN8uau36","pro-annual":"price_1UrfA9GILeKe9UoaAPv41Sqo","studio":"price_1UrfA9GILeKe9Uoa2spmLDgx","studio-annual":"price_1UrfA9GILeKe9UoaUAHRDs3Q"}'
 
 [env.production]
 name = "hscode-lookup-com"

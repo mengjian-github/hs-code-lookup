@@ -54,6 +54,10 @@ main.page.page-home :is(h2,h3,h4), main.page.page-tool :is(h2,h3,h4) { max-inlin
 main.page.page-home :is(ul,ol), main.page.page-tool :is(ul,ol) { max-inline-size: var(--ss-measure); }
 main.page.page-home > .ss-section, main.page.page-tool > .ss-section { padding-block: clamp(32px,4vw,48px); }
 main.page.page-home > .page-intro, main.page.page-tool > .page-intro { margin-block-start: 0; }
+/* The FAQ and intro blocks open with the same interval the sections use, so the
+   page keeps one vertical rhythm (QA page-order: 0/29/48px openings). */
+main.page.page-home > .page-intro, main.page.page-tool > .page-intro,
+main.page.page-home > .ss-faq, main.page.page-tool > .ss-faq { padding-block: clamp(32px,4vw,48px); }
 /* One reading measure: prose paragraphs share the lists'/headings' measure. */
 main.page.page-home > :is(.page-intro,.ss-section) :is(p,dl),
 main.page.page-tool > :is(.page-intro,.ss-section) :is(p,dl),
@@ -71,3 +75,8 @@ main.page .ss-point-list li > strong:first-child, main.page .ss-steps li > stron
 .ss-code-legend{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-sm);padding:0.75rem 1rem}
 .ss-updated{color:var(--text-soft,var(--text-strong));font-size:0.875rem;margin:8px 0 0}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (min-width:56.25em){main.page aside.ss-flow > .ss-figure{position:sticky;top:88px}}
+main.page .ss-flow-figure{margin-block-start:var(--ss-group)}
+main.page .ss-flow-diagram{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-sm);padding:1rem;display:flex;flex-direction:column;gap:0.375rem}
+main.page .ss-flow-box{border:1px solid var(--line);border-radius:var(--radius-sm);padding:0.5rem 0.75rem;background:var(--surface);font-size:var(--step-small);line-height:1.4}
+main.page .ss-flow-arrow{text-align:center;color:var(--text-muted);font-size:0.875rem;line-height:1}
