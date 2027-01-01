@@ -455,8 +455,32 @@ function payStatus(env) {
   };
 }
 
-function payPlan() {
-  return json({ tier: "free", limits: { export_rows: 25 } });
+// The plan table the tool's input guard enforces (lib/capability.ts): free
+// exports 25 rows, the paid tiers export the full table. Public: every caller
+// gets the plan limits of all contract tiers. A visitor's own plan comes from
+// the session cookie verified against the session store and the paid orders
+// behind it — never from a cookie or query value alone.
+const PLAN_LIMITS = Object.freeze({
+  free: Object.freeze({ export_rows: 25 }),
+  pro: Object.freeze({ export_rows: 1000000 }),
+  studio: Object.freeze({ export_rows: 1000000 }),
+});
+
+async function payPlan(request, env) {
+  const { session, tier } = await sessionEntitlement(request, env);
+  const plans = {};
+  for (const [id, limits] of Object.entries(PLAN_LIMITS)) {
+    plans[id] = { limits: { ...limits } };
+  }
+  // A cookie-free (or unverifiable) visitor is always the free plan, and no
+  // account, email, order or private grant is ever part of this answer.
+  const activeTier = session && PLAN_LIMITS[tier] ? tier : "free";
+  return json({
+    paid: activeTier !== "free",
+    plan: activeTier,
+    limits: { ...PLAN_LIMITS[activeTier] },
+    plans,
+  });
 }
 
 // The site sells nothing today: sales are paused (release_authority.public_sales
@@ -966,7 +990,7 @@ export async function handleApi(request, _env, _ctx, opts) {
   if (path === "/api/auth/logout" && (method === "POST" || method === "GET")) return authLogout(request, env);
 
   if (path === "/api/pay/status" && method === "GET") return json(payStatus(env));
-  if (path === "/api/pay/plan" && method === "GET") return payPlan();
+  if (path === "/api/pay/plan" && method === "GET") return payPlan(request, env);
   if (path === "/api/pay/checkout" && (method === "GET" || method === "POST")) return payCheckout(request, env);
   if (path === "/api/pay/session" && (method === "GET" || method === "POST")) return paySession(request, env);
   if (path === "/api/pay/restore" && method === "POST") return payRestore(request, env);

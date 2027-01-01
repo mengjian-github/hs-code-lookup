@@ -2,6 +2,7 @@
   "title": "How to Find an HS Code for Your Product (Step-by-Step)",
   "description": "How to find an HS code: narrow by chapter and heading, confirm the 6-digit subheading, then check the 10-digit US HTS against official USITC sources.",
   "h1": "How to Find the Right HS Code",
+  "lastCheckedAt": "2026-12-22",
   "heroText": "Every classification runs the same path: a precise product description points to a chapter, the chapter to a heading, the heading to the six-digit subheading that crosses borders. Get it wrong and the cost is real — returned parcels, clearance delays, duty overpaid on the wrong line — and US cross-border postal rules now require at least a six-digit code per item. This guide walks the method step by step, works one example end to end in the site's lookup, and closes with the official check that makes the code defensible.",
   "ctas": [
     {
