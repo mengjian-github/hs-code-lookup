@@ -28,6 +28,7 @@ button.ss-secondary:hover{border-color:var(--accent);color:var(--accent-deep)}
 .ss-code{font-family:var(--font-mono);font-variant-numeric:tabular-nums;letter-spacing:0.01em}
 table{border-collapse:collapse;width:100%}
 th,td{text-align:left;padding:0.55rem 0.75rem}
+th{white-space:nowrap}
 thead{border-bottom:2px solid var(--text-strong)}
 tbody tr+tr{border-top:1px solid var(--line)}
 tbody tr:nth-child(even){background:var(--surface-alt)}
@@ -48,7 +49,7 @@ main.page.prose-page > header.prose-hero { padding-block-start: clamp(24px, 3vw,
 main.page.prose-page > header.prose-hero > p,
 main.page > .page-head:not(.page-head-tool) > p {
   margin: 14px 0 0;
-  max-width: 70ch;
+  max-width: var(--ss-measure);
   line-height: 1.55;
 }
 /* Section rhythm on prose pages: one interval of 32–48px between sections
@@ -57,9 +58,9 @@ main.page.prose-page .ss-section { padding-block: clamp(32px, 4vw, 48px); }
 /* One reading measure and one vertical rhythm on the tool-led pages (QA
    page-order): prose and lists share the intro's 62ch measure, headings cap at
    the same width, and every section opens with one interval. */
-main.page.page-home, main.page.page-tool { --ss-measure: 640px; }
-main.page.page-home :is(h2,h3,h4), main.page.page-tool :is(h2,h3,h4) { max-inline-size: var(--ss-measure); }
-main.page.page-home :is(ul,ol), main.page.page-tool :is(ul,ol) { max-inline-size: var(--ss-measure); }
+main.page { --ss-measure: 640px; }
+main.page :is(h2,h3,h4) { max-inline-size: var(--ss-measure); }
+main.page :is(ul,ol):not(.ss-points) { max-inline-size: var(--ss-measure); }
 main.page.page-home > .ss-section, main.page.page-tool > .ss-section { padding-block: clamp(32px,4vw,48px); }
 main.page.page-home > .page-intro, main.page.page-tool > .page-intro { margin-block-start: 0; }
 /* The FAQ and intro blocks open with the same interval the sections use, so the
@@ -67,10 +68,7 @@ main.page.page-home > .page-intro, main.page.page-tool > .page-intro { margin-bl
 main.page.page-home > .page-intro, main.page.page-tool > .page-intro,
 main.page.page-home > .ss-faq, main.page.page-tool > .ss-faq { padding-block: clamp(32px,4vw,48px); }
 /* One reading measure: prose paragraphs share the lists'/headings' measure. */
-main.page.page-home > :is(.page-intro,.ss-section) :is(p,dl),
-main.page.page-tool > :is(.page-intro,.ss-section) :is(p,dl),
-main.page.page-home > .ss-faq :is(p,dl),
-main.page.page-tool > .ss-faq :is(p,dl) { max-inline-size: var(--ss-measure); }
+main.page > :is(.page-intro,.ss-section,.ss-faq) :is(p,dl) { max-inline-size: var(--ss-measure); }
 /* Long bold-led lists read as points, not a wall: the bold phrase on its own
    line, room between items. */
 main.page .ss-point-list li + li, main.page .ss-steps li + li, main.page .prose-list li + li { margin-block-start: 0.75em; }
