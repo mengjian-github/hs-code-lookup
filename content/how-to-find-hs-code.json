@@ -45,7 +45,7 @@
     {
       "id": "step-heading-subheading",
       "title": "Step 3: Pick the heading, then confirm the six-digit subheading",
-      "body": "Within the surviving chapter, choose the heading that matches your product sentence — the four-digit level. Below it, the six-digit subheading is the international level maintained by the World Customs Organization and shared across every HS country; that is the code most postal forms, platforms and supplier paperwork ask for. Compare your product against the wording of each subheading under your heading and against any remaining notes, and settle on one six-digit code. If two subheadings still fit, the section below on ambiguous cases tells you how to break the tie.",
+      "body": "Within the surviving chapter, choose the heading that matches your product sentence — the four-digit level. Below it, the six-digit subheading is the international level maintained by the World Customs Organization and shared across every HS country. Compare your product against the wording of each subheading under your heading and against any remaining notes, and settle on one six-digit code. If two subheadings still fit, the section below on ambiguous cases tells you how to break the tie.",
       "items": [
         {
           "title": "Heading first",
@@ -53,7 +53,7 @@
         },
         {
           "title": "Six digits confirmed",
-          "body": "The subheading you confirm here is the code that identifies the product the same way in every HS country."
+          "body": "That confirmed six-digit code is the one most postal forms, platforms and supplier paperwork ask for."
         }
       ]
     },
@@ -94,7 +94,7 @@
     {
       "id": "six-vs-ten",
       "title": "Six-digit HS vs ten-digit US HTS",
-      "body": "The international HS code is six digits and is the same in every HS country. The United States extends those same first six digits to ten in the tariff schedule administered by the USITC, and US customs paperwork takes the ten-digit code. So the workflow is one pass: find the six-digit subheading, then confirm the ten-digit extension underneath it — the extra digits select the exact statistical and tariff line, and with it the duty rate. The lookup shows both layers in one result so the two never get mixed.",
+      "body": "The international HS code is six digits. The United States extends those same first six digits to ten in the tariff schedule administered by the USITC, and US customs paperwork takes the ten-digit code. So the workflow is one pass: find the six-digit subheading, then confirm the ten-digit extension underneath it — the extra digits select the exact statistical and tariff line, and with it the duty rate. The lookup shows both layers in one result so the two never get mixed.",
       "items": [
         {
           "title": "Where each is asked for",
@@ -105,7 +105,21 @@
     {
       "id": "official-check",
       "title": "Finish against the official sources",
-      "body": "Close every search the same way: check the code against the official USITC HTS at hts.usitc.gov and against the WCO HS nomenclature before it goes on paperwork. This site is an unofficial reference — it cites the official sources with revision dates on every row, but it gives no classification guarantee. The defensible position is a code you traced through the notes yourself and confirmed on the official schedule, and a record of the revision you checked it against. Once you have a candidate heading, [How to read HTS chapter notes (and verify them on real codes)](/hts-chapter-notes/) shows how the governing notes narrow it and how to verify them on the live code."
+      "body": "Close every search the same way: check the code against the official USITC HTS at hts.usitc.gov and against the WCO HS nomenclature before it goes on paperwork.",
+      "items": [
+        {
+          "title": "This site is a reference, not a ruling",
+          "body": "This site is an unofficial reference — it cites the official sources with revision dates on every row, but it gives no classification guarantee."
+        },
+        {
+          "title": "Make the code defensible",
+          "body": "The defensible position is a code you traced through the notes yourself and confirmed on the official schedule, and a record of the revision you checked it against."
+        },
+        {
+          "title": "Verify the notes on the live code",
+          "body": "Once you have a candidate heading, [How to read HTS chapter notes (and verify them on real codes)](/hts-chapter-notes/) shows how the governing notes narrow it and how to verify them on the live code."
+        }
+      ]
     }
   ],
   "faq": [

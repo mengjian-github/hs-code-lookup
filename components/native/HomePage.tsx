@@ -1,4 +1,4 @@
-import { Faq, Section, Closing } from "@/components/Layout";
+import { Faq, Section, Closing, HeroTool, Points } from "@/components/Layout";
 import { HtsSearchTool } from "./HtsSearchTool";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import { readContent } from "@/lib/content";
@@ -24,40 +24,33 @@ export default function HomePage() {
     <>
       <SiteHeader config={siteConfig} />
       <main id="main" className="page page-home">
-        <section className="page-head page-head-tool">
-          <h1>{content.h1}</h1>
-        </section>
-
-        <HtsSearchTool
-          id="hts-search"
-          t={t}
-          headline={toolSupport.title}
-          examples={["insulated travel mug", "8419.11", "fresh apples"]}
-        />
-
-        <section className="page-intro">
-          {content.heroText ? <p className="page-lede">{renderCopy(content.heroText)}</p> : null}
-          <p>{renderCopy(toolSupport.body)}</p>
-          {lastUpdated ? (
-            <p className="ss-updated">
-              Last updated{" "}
-              <time dateTime={lastUpdated}>{lastUpdated}</time>
-            </p>
-          ) : null}
-        </section>
+        <HeroTool
+          id="lookup"
+          title={content.h1}
+          intro={
+            <>
+              {content.heroText ? <p className="page-lede">{renderCopy(content.heroText)}</p> : null}
+              <p>{renderCopy(toolSupport.body)}</p>
+              {lastUpdated ? (
+                <p className="ss-updated">
+                  Last updated{" "}
+                  <time dateTime={lastUpdated}>{lastUpdated}</time>
+                </p>
+              ) : null}
+            </>
+          }
+        >
+          <HtsSearchTool
+            id="hts-search"
+            t={t}
+            headline={toolSupport.title}
+            examples={["insulated travel mug", "8419.11", "fresh apples"]}
+          />
+        </HeroTool>
 
         <Section id={examples.id} title={examples.title}>
           <p>{examples.body}</p>
-          {examples.items?.length ? (
-            <ul className="ss-point-list">
-              {examples.items.map((item) => (
-                <li key={item.title}>
-                  <strong>{item.title}</strong>
-                  <p>{renderCopy(item.body)}</p>
-                </li>
-              ))}
-            </ul>
-          ) : null}
+          {examples.items?.length ? <Points items={examples.items} /> : null}
           {examples.table ? (
             <div className="ss-scroll">
               <table className="ss-table">
@@ -99,16 +92,7 @@ export default function HomePage() {
           }
         >
           <p>{renderCopy(freeLimits.body)}</p>
-          {freeLimits.items?.length ? (
-            <ul className="ss-point-list">
-              {freeLimits.items.map((item) => (
-                <li key={item.title}>
-                  <strong>{item.title}</strong>
-                  <p>{renderCopy(item.body)}</p>
-                </li>
-              ))}
-            </ul>
-          ) : null}
+          {freeLimits.items?.length ? <Points items={freeLimits.items} /> : null}
           <figure className="ss-figure ss-flow-figure">
             <div className="ss-flow-diagram" aria-hidden="true">
               <div className="ss-flow-box">Your product phrase</div>
