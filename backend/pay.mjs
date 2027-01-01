@@ -504,7 +504,9 @@ export function createD1Store(db) {
     },
     async listOrdersByEmail(email) {
       if (!db) throw new Error("database_unavailable");
-      const res = await prepare("SELECT * FROM orders WHERE email = ? ORDER BY created_at DESC")
+      const res = await prepare(
+        "SELECT * FROM orders WHERE lower(trim(email)) = lower(trim(?)) ORDER BY created_at DESC"
+      )
         .bind(asString(email))
         .all();
       return res?.results ?? [];
