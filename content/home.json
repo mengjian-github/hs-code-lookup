@@ -131,24 +131,29 @@
       "body": "A free [harmonized code lookup](/hts-code-lookup/) is genuinely useful, and it is honest about where it stops. Here is the line, stated plainly.",
       "items": [
         {
-          "title": "It can: find the candidates",
-          "body": "Given a product phrase or a partial code, the search returns every row that matches, ranked, with the official description and the chapter-heading-subheading path for each."
+          "title": "Find the candidates",
+          "body": "Given a product phrase or a partial code, the search returns every row that matches, ranked, with the official description and the chapter-heading-subheading path for each.",
+          "group": "It can"
         },
         {
-          "title": "It can: show duty rates and sources",
-          "body": "General rates, special program rates and the USITC page each row came from, so you can re-check anything without trusting this site."
+          "title": "Show duty rates and sources",
+          "body": "General rates, special program rates and the USITC page each row came from, so you can re-check anything without trusting this site.",
+          "group": "It can"
         },
         {
-          "title": "It can: rule branches out",
-          "body": "Reading the hierarchy against your product, as in the worked example, eliminates wrong headings before they cost you a reclassification."
+          "title": "Rule branches out",
+          "body": "Reading the hierarchy against your product, as in the worked example, eliminates wrong headings before they cost you a reclassification.",
+          "group": "It can"
         },
         {
-          "title": "It cannot: classify",
-          "body": "The final code is the importer of record's responsibility, judged against the full product details, the section and chapter notes, and where needed a binding ruling from Customs."
+          "title": "Classify",
+          "body": "The final code is the importer of record's responsibility, judged against the full product details, the section and chapter notes, and where needed a binding ruling from Customs.",
+          "group": "It cannot"
         },
         {
-          "title": "It cannot: replace a ruling",
-          "body": "Binding rulings, exclusions from trade actions and statistical breakout rules live outside the six-digit schedule; a free search surfaces where they attach but does not decide them."
+          "title": "Replace a ruling",
+          "body": "Binding rulings, exclusions from trade actions and statistical breakout rules live outside the six-digit schedule; a free search surfaces where they attach but does not decide them.",
+          "group": "It cannot"
         }
       ]
     },

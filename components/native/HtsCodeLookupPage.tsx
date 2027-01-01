@@ -84,7 +84,7 @@ export default function HtsCodeLookupPage() {
         </Section>
 
         <Section id={readTenDigitResult.id} title={readTenDigitResult.title}>
-          <p>{renderCopy(readTenDigitResult.body)}</p>
+          <Body text={readTenDigitResult.body} id={readTenDigitResult.id} />
           {readTenDigitResult.items?.length ? (
             <Points items={readTenDigitResult.items} />
           ) : null}

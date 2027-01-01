@@ -73,6 +73,9 @@ main.page > :is(.page-intro,.ss-section,.ss-faq) :is(p,dl) { max-inline-size: va
    line, room between items. */
 main.page .ss-point-list li + li, main.page .ss-steps li + li, main.page .prose-list li + li { margin-block-start: 0.75em; }
 main.page .ss-point-list li > strong:first-child, main.page .ss-steps li > strong:first-child, main.page .prose-list li > strong:first-child { display: block; margin-block-end: 0.3em; }
+/* Grouped points: each group opens with its own heading, with room above the next. */
+main.page .ss-point-group > h3 { margin-block: 0 0.5em; }
+main.page .ss-point-group + .ss-point-group { margin-block-start: var(--ss-group, 1.5rem); }
 /* The code-anatomy figures the guide pages show beside their prose. */
 .ss-code-legend{list-style:none;margin:0.5rem 0 0;padding:0;font-size:var(--step-small);line-height:1.7}
 .ss-code-legend span{font-family:var(--font-mono);font-weight:600;color:var(--text-strong);margin-inline-end:0.5rem}
