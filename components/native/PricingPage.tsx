@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import content from "@/content/pricing.json";
 import { Faq, PlanCard, Plans, Section } from "@/components/Layout";
+import RestorePurchase from "@/components/RestorePurchase";
 import { FeedbackInvite } from "@/components/FeedbackInvite";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import { loadPage } from "@/lib/content";
@@ -129,6 +130,7 @@ export default function PricingPage() {
               }
             >
               <p>{renderCopy(payments.body)}</p>
+              <RestorePurchase />
               {payments.items?.length ? (
                 <ul>
                   {payments.items.map((i, index) => (

@@ -86,6 +86,11 @@ export function ProsePage({ content, toolHref = "/", toolVerb = "Look up an HS c
         <header className="prose-hero">
           <h1>{content.h1}</h1>
           {content.heroText ? <p className="prose-lede">{renderCopy(content.heroText)}</p> : null}
+          {content.lastCheckedAt ? (
+            <p className="ss-updated">
+              Last updated <time dateTime={content.lastCheckedAt}>{content.lastCheckedAt}</time>
+            </p>
+          ) : null}
         </header>
 
         {content.sections.map((section) => (
