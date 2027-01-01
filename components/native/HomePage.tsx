@@ -92,7 +92,21 @@ export default function HomePage() {
           }
         >
           <p>{renderCopy(freeLimits.body)}</p>
-          {freeLimits.items?.length ? <Points items={freeLimits.items} /> : null}
+          {freeLimits.items?.length ? (
+            (() => {
+              const items = freeLimits.items as Array<{ title?: string; body?: string; group?: string }>;
+              const groups = ["It can", "It cannot"]
+                .map((label) => ({ label, items: items.filter((item) => item.group === label) }))
+                .filter((group) => group.items.length > 0);
+              if (!groups.length) return <Points items={freeLimits.items} />;
+              return groups.map((group) => (
+                <div key={group.label} className="ss-point-group">
+                  <h3>{group.label}</h3>
+                  <Points items={group.items} />
+                </div>
+              ));
+            })()
+          ) : null}
           <figure className="ss-figure ss-flow-figure">
             <div className="ss-flow-diagram" aria-hidden="true">
               <div className="ss-flow-box">Your product phrase</div>
