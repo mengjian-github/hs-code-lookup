@@ -2,7 +2,7 @@
   "title": "HS Code Lookup — Free 6-Digit & 10-Digit Search",
   "description": "Free HS code lookup in your browser: search official USITC tariff data by product or code, get 6-digit HS and 10-digit HTS matches with hierarchy, duty rates and sources.",
   "h1": "HS Code Lookup",
-  "heroText": "Type a product name or a code and get every matching row from the official USITC tariff schedule, right in your browser. Nothing is uploaded, no account is needed, and every row carries its official description, its place in the hierarchy, and a link back to the source. For the full United States [HTS code lookup](/hts-code-lookup/) with ten-digit statistical extensions, that page runs the same search preset for US tariffs.",
+  "heroText": "Use the HS code lookup to search by product name or tariff number. Compare descriptions, follow a code to the USITC schedule and download the returned rows as a CSV. No account is needed. For a closer look at US reporting numbers, open the [HTS code lookup](/hts-code-lookup/).",
   "ctas": [
     {
       "label": "Search codes now",
@@ -19,52 +19,52 @@
     {
       "id": "tool-support",
       "title": "What one search gives you",
-      "body": "One box handles both ways people look a code up: a product phrase like \"cotton t-shirt\" or a code with its leading zeroes and dots kept exactly as written. Every match comes back as a row you can read, check and take with you.",
+      "body": "Try fresh apples, then enter 0901 to see how the results change when you switch from words to a number. The first search looks for related descriptions. The second goes straight to a coffee heading. Keep the zero at the beginning. Each result gives you a code, descriptive context and a general rate field.",
       "items": [
         {
           "title": "Official data, dated",
-          "body": "The search runs over the Harmonized Tariff Schedule of the United States as published by the US International Trade Commission. This site tracks the current revision — Revision 24, released 12/07/2026 — and shows the revision date on results. [Check the official release list](https://hts.usitc.gov/download/archive?release=2024HTSRev4)."
+          "body": "The examples use 2026 Revision 24. This [archived release list](https://hts.usitc.gov/download/archive?release=2024HTSRev4) points to an earlier edition. Confirm the edition you need before using a line."
         },
         {
           "title": "The full hierarchy",
-          "body": "A result shows its chapter, heading and subheading path, not a bare number, so 6109.10.00 reads as chapter 61 → heading 6109 (knitted apparel) → 6109.10 (of cotton) → the ten-digit statistical line."
+          "body": "Check the description path and open the official schedule to read the lines above a match."
         },
         {
           "title": "Chapter notes in context",
-          "body": "Section and chapter notes decide which heading applies, so a match is shown together with the note references that govern it rather than as an isolated line."
+          "body": "Read the applicable notes in the official chapter."
         },
         {
           "title": "Duty rate and sources",
-          "body": "Each tariff line carries its general duty rate, its special program rates, and a link to the official USITC page it came from, with the date the row was checked."
+          "body": "Open the code link to check the general rate and any separate conditions."
         },
         {
           "title": "Copy and export",
-          "body": "Copy a single code with its leading zeroes intact, or export every matched row as a CSV for your customs paperwork."
+          "body": "Copy the returned codes or download the returned rows as a CSV."
         },
         {
           "title": "Runs locally",
-          "body": "The dataset is loaded into your browser and the search happens on your device. No file, query or result is uploaded, stored or tracked."
+          "body": "The browser searches the dataset on your device."
         }
       ]
     },
     {
       "id": "examples",
-      "title": "Real codes from the current revision",
-      "body": "These rows were pulled from the official schedule and are shown the way the tool returns them. The last row is labeled Unconfirmed because only third-party sources agree on it so far.",
+      "title": "Three searches you can repeat",
+      "body": "These examples use the US schedule bundled with the site, 2026 Revision 24. Try the same inputs in the box above. Counts can change when the data changes. Compare the first line, the number of matches and the number of rows in the download. Each tells you something different about the result.",
       "table": {
-        "caption": "Example HTS rows, 2026 HTS Revision 24",
+        "caption": "Sample searches in the bundled 2026 Revision 24 dataset",
         "columns": [
-          "Code",
-          "Description",
-          "General duty rate",
-          "Status"
+          "Input",
+          "What to compare",
+          "Rate field",
+          "Evidence status"
         ],
         "rows": [
           {
             "cells": [
               "6109.10.00",
-              "T-shirts, singlets and tank tops, knitted, of cotton",
-              "16.5% (Free under listed trade programs)",
+              "Of cotton, read with heading 6109",
+              "16.5%",
               "working"
             ],
             "status": "working",
@@ -78,8 +78,8 @@
           {
             "cells": [
               "0901",
-              "Coffee, whether or not roasted or decaffeinated; coffee husks and skins; coffee substitutes containing coffee",
-              "Heading — rate set at the ten-digit lines below it",
+              "Coffee heading",
+              "Dash",
               "working"
             ],
             "status": "working",
@@ -94,8 +94,8 @@
           {
             "cells": [
               "2101.11",
-              "Instant coffee, not flavored (extracts, essences and concentrates of coffee)",
-              "Free",
+              "Extracts, essences and concentrates",
+              "Dash",
               "working"
             ],
             "status": "working",
@@ -109,8 +109,8 @@
           {
             "cells": [
               "8471.30.01",
-              "Portable automatic data processing machines, not over 10 kg, with CPU, keyboard and display",
-              "Free",
+              "Check the longer portable computer row",
+              "See individual rows",
               "unconfirmed"
             ],
             "status": "unconfirmed",
@@ -123,36 +123,96 @@
           }
         ],
         "lastCheckedAt": "2026-12-21"
-      }
+      },
+      "items": [
+        {
+          "title": "A product name with several meanings",
+          "body": "Enter insulated travel mug in the HS code lookup. In our test, the counter reported 235 matches and the first screen showed 12. The first row started with 9617.00 and described vacuum vessels. Before you keep it, check how the mug is built. A sales page might say it keeps drinks warm for hours without telling you whether there is a vacuum between the walls. Look for a cutaway drawing or ask the manufacturer to confirm the construction."
+        },
+        {
+          "title": "A check against the invoice",
+          "body": "Suppose the supplier lists the product as a stainless steel cup with a lid. Record those two details next to the result. Neither tells you how the walls are insulated. If the specification says foam insulation, revisit the description you selected. If the supplier confirms a vacuum, continue reading the relevant provisions and notes. In either case, keep the specification with your search record. It explains why you followed one line and set another aside."
+        },
+        {
+          "title": "A fruit search with a leading zero",
+          "body": "Type fresh apples. The HS code lookup showed 110 matches in our test. The first row was 0808, a heading that also mentions pears and quinces. The shared wording explains why that row appears for more than one fruit. Check the condition of the goods before you continue. Are they fresh, dried, preserved or already made into a drink? If the order is for apple juice, start another search using the product you will actually receive."
+        },
+        {
+          "title": "What to keep from a broad result",
+          "body": "Download the apple results and open the file in a text editor. The first field of the first data row should retain the zero in 0808. Our download contained 60 data rows. The counter included more matches than the export. Save the original file, then import a copy into a spreadsheet with the code column set to text. If the first cell reads 808, correct the import settings before you compare any numbers."
+        },
+        {
+          "title": "A check for recurring orders",
+          "body": "Keep one sample from the last order and the new packing list together. If a seller sends a box of dried apple slices under the same internal stock number previously used for fresh fruit, highlight the change in condition. Repeat the search with the new details. This protects you from carrying over a familiar heading just because the vendor and product range stayed the same."
+        },
+        {
+          "title": "A partial number for a water heater",
+          "body": "Enter 8419.11 in the HS code lookup. Our export contained two rows. One began with 8419 and gave a broad machinery description. The other showed 8419.11.00.00 for instantaneous gas water heaters. Put the two descriptions side by side. The longer number adds detail that you can check against a technical sheet. Find the energy source and whether the unit heats water on demand or holds it in a tank."
+        },
+        {
+          "title": "How to reject a tempting match",
+          "body": "Imagine the model number on your order belongs to an electric unit. The word gas in the narrower description gives you a concrete reason to set that result aside. Save the manufacturer’s specification and search again with the correct power source. If a product family includes both electric and gas models, make sure the sheet identifies the model you are buying. A photograph of the front panel may look the same on both versions."
+        }
+      ]
     },
     {
       "id": "free-limits",
       "title": "What a free lookup can and cannot decide",
-      "body": "A free [harmonized code lookup](/hts-code-lookup/) is genuinely useful, and it is honest about where it stops. Here is the line, stated plainly.",
+      "body": "The HS code lookup helps you build a shortlist. Open the code link to verify the wording in the official schedule. The examples above illustrate how to read the output. The status column belongs to this example table. The live [harmonized code lookup](/hts-code-lookup/) has a separate results table with three columns.",
       "items": [
         {
-          "title": "Find the candidates",
-          "body": "Given a product phrase or a partial code, the search returns every row that matches, ranked, with the official description and the chapter-heading-subheading path for each.",
+          "title": "Show the number alongside the rate",
+          "body": "Count the digits without the dots. Four digits identify a heading. Six identify the international subheading. In the US schedule the next two digits complete the tariff provision, and the final pair adds statistical detail. You can see more than one level in a single result list. When you share a code, say which level you checked and where you stopped. A colleague can then tell whether the next task is to confirm the heading or to examine a more detailed reporting number.",
           "group": "It can"
         },
         {
-          "title": "Show duty rates and sources",
-          "body": "General rates, special program rates and the USITC page each row came from, so you can re-check anything without trusting this site.",
+          "title": "Show a short description in context",
+          "body": "Try 6109.10.00 in the HS code lookup. The single result in our test read Of cotton. Those two words cannot identify an article by themselves. Open the code link and read the heading above the provision. Then compare the garment, construction and fiber content with your sample. If the supplier sent you a roll of fabric, the fiber might agree while the product itself does not. Keep the full description with the number when you pass the result to someone else.",
           "group": "It can"
         },
         {
-          "title": "Rule branches out",
-          "body": "Reading the hierarchy against your product, as in the worked example, eliminates wrong headings before they cost you a reclassification.",
+          "title": "Return exact and broader matches",
+          "body": "A search for 0901 returned one heading in our test. A search for coffee can also find equipment and preparations whose descriptions contain the same word. Use the number when you want to revisit a known provision. Use words when you need to discover alternatives. If the number returns one exact match, open the schedule to see the surrounding branches. The single result does not tell you how many more detailed lines exist below it.",
           "group": "It can"
         },
         {
-          "title": "Classify",
-          "body": "The final code is the importer of record's responsibility, judged against the full product details, the section and chapter notes, and where needed a binding ruling from Customs.",
+          "title": "Display a dash or a rate",
+          "body": "Enter 2101.11. The HS code lookup returned a row for extracts, essences and concentrates with a dash in the general rate field. Leave that field unresolved in your notes. A dash gives you no percentage to use. If the screen says Free on another line, record which line carried that wording. Before budgeting, check the applicable edition, the origin of the goods and any other provisions that may affect the shipment.",
+          "group": "It can"
+        },
+        {
+          "title": "List related reporting numbers",
+          "body": "Search for 8471.30.01. Our file contained a longer portable computer number and a shorter heading. The first described equipment with a weight limit and specified components. The second covered a wider family. A rate beside one of those codes belongs to that row. Sort the entire spreadsheet together so a description or rate cannot drift away from its number. Keep the example marked unconfirmed separate from any classification you plan to rely on.",
+          "group": "It can"
+        },
+        {
+          "title": "Export the search results",
+          "body": "The CSV uses the fields code, description and duty. A description can contain commas, so open the file with a CSV reader that respects quoted text. Splitting each line at every comma can put part of a product name in the duty column. Compare one long description against the screen before importing a file into your purchasing system. If you only need the numbers, Copy all codes gives you the returned codes on separate lines.",
+          "group": "It can"
+        },
+        {
+          "title": "Settle differences between two reports",
+          "body": "If a colleague gets a different file, compare the exact input first. A search for a product name and one for its code may refer to the same goods but return very different lists. Next compare the data edition and the number of rows after removing the header. In our phone and desktop tests the seven matching pairs of CSV files were identical. If your copies differ, locate the first code present in one file and missing from the other. Compare its description in the schedule before assuming that a product or rate has changed.",
           "group": "It cannot"
         },
         {
-          "title": "Replace a ruling",
-          "body": "Binding rulings, exclusions from trade actions and statistical breakout rules live outside the six-digit schedule; a free search surfaces where they attach but does not decide them.",
+          "title": "Identify a product from an empty result",
+          "body": "If the HS code lookup shows no useful match, check the input for letters copied with a number, omitted leading zeros or a model name the schedule is unlikely to use. Save the original text. Try a simpler product noun and add one distinguishing feature at a time. If an older code no longer appears, look up its original edition and compare the current wording. An empty result alone cannot establish that a product has no applicable heading.",
+          "group": "It cannot"
+        },
+        {
+          "title": "Replace the official notes",
+          "body": "Follow a candidate to the USITC site. Check that the edition you are reading applies to your shipment. Read the relevant section and chapter notes alongside the heading wording. A definition can narrow an everyday term. An exclusion can send you to a different chapter. Record the note number and the fact that made it apply. If the note refers to another provision, open that provision and check the conditions there before making a decision.",
+          "group": "It cannot"
+        },
+        {
+          "title": "Document your product for you",
+          "body": "For each HS code lookup, save the product identifier, the search terms and the original export. Add the edition, the date of your review and the document you used to confirm the key product detail. For the travel mug, that might be the supplier drawing showing the space between the walls. For the heater, it might be the model plate showing the fuel. Keep unresolved questions in a separate column so that a blank answer is easy to spot.",
+          "group": "It cannot"
+        },
+        {
+          "title": "Resolve missing product details",
+          "body": "A shortlist cannot resolve facts that are missing from your order. If two descriptions remain plausible after checking the official text, send the competing numbers and the relevant specification to a qualified customs professional. Explain which condition you cannot verify. Ask whether a ruling is appropriate for the particular goods. A useful question names the feature in doubt and identifies the evidence already checked. That makes it easier to get an answer you can apply to the next order.",
           "group": "It cannot"
         }
       ]
@@ -160,12 +220,12 @@
     {
       "id": "go-deeper",
       "title": "Go deeper",
-      "body": "Everything above in one search. The full walkthroughs live on their own pages: [how to find an HS code step by step](/how-to-find-hs-code/), the [HTS code lookup](/hts-code-lookup/) preset with ten-digit lines, and the [chapter notes](/hts-chapter-notes/) that decide which heading applies. What a paid plan adds is on the [pricing page](/pricing/)."
+      "body": "Choose the next step according to what your HS code lookup left unresolved. The full walkthroughs live on their own pages: [how to find an HS code step by step](/how-to-find-hs-code/), the [HTS code lookup](/hts-code-lookup/) for US reporting numbers, and the [chapter notes](/hts-chapter-notes/) that decide which heading applies. What a paid plan adds is on the [pricing page](/pricing/)."
     },
     {
       "id": "closing",
       "title": "Start a lookup",
-      "body": "One line, one search, and the code you need is on screen."
+      "body": "Start with one product or code, then compare the result with your specification."
     }
   ],
   "faq": [
@@ -175,27 +235,27 @@
     },
     {
       "question": "What is the difference between a 6-digit HS code and a 10-digit HTS code?",
-      "answer": "The first six digits are the international harmonized system code, shared by every country that uses the system. The United States extends codes to ten digits for its own tariff and statistical reporting. Search by product or six-digit code to see both layers, with the US ten-digit extension shown apart."
+      "answer": "Six digits identify the international subheading. The US schedule adds two digits for the tariff provision and two for statistical reporting."
     },
     {
       "question": "Does it cost anything to search?",
-      "answer": "Every search on this site is free and anonymous, with no sign-up. Paid plans add larger exports and saved searches; the [pricing page](/pricing/) lists what each one buys."
+      "answer": "You can search and download the returned rows without signing in. The [pricing page](/pricing/) lists available plans."
     },
     {
       "question": "Do you keep my searches or files?",
-      "answer": "No. The schedule data loads into your browser and the search runs on your device, so nothing you type is sent to this site's server, stored, or tracked. If a result looks wrong or a feature is missing, tell us through the [contact page](/contact/) — include the term or code you searched."
+      "answer": "The search runs in your browser. To report an issue, use the [contact page](/contact/) and omit private invoice or customer details."
     },
     {
       "question": "How accurate are the results?",
-      "answer": "Every row comes from the official Harmonized Tariff Schedule file the USITC publishes, so the codes, descriptions and duty rates are as accurate as that publication itself. The search does not interpret the schedule's legal notes for you — the [chapter notes guide](/hts-chapter-notes/) explains what to check next."
+      "answer": "The results use a copy of the USITC schedule. Confirm the edition and read the applicable notes using the [chapter notes guide](/hts-chapter-notes/)."
     },
     {
       "question": "When is the data updated?",
-      "answer": "The dataset is the current revision of the official schedule (2026 Revision 24, released December 7, 2026), refreshed each time the USITC publishes a new revision, and each result links back to the official line so you can confirm the current text."
+      "answer": "These examples use 2026 Revision 24. Check the edition in the official source before relying on a result."
     },
     {
       "question": "Can the site tell me the right code for my product?",
-      "answer": "It finds the candidate codes and shows the official descriptions, hierarchy and notes you need to choose between them, but it does not classify products and does not guarantee any code. Ambiguous cases can be judged only against the full product details and, where needed, a binding ruling from Customs."
+      "answer": "The tool finds candidates. Confirm the product facts against the applicable legal text and seek professional guidance when the choice remains uncertain."
     }
   ],
   "schema": {
