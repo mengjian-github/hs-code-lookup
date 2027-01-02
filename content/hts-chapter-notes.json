@@ -1,8 +1,8 @@
 {
   "title": "HTS Chapter Notes: How to Read Them (With Real Lookups)",
-  "description": "Learn how HTS section and chapter notes exclude or limit tariff codes, then verify note references on real 10-digit items with the on-site lookup.",
+  "description": "Learn how HTS section and chapter notes narrow your code choices. Follow a cotton T-shirt example from an on-site search to the official USITC schedule.",
   "h1": "How to Read HTS Chapter Notes (and Verify Them on Real Codes)",
-  "heroText": "Section and chapter notes are the legal rules printed at the front of each HTS section and chapter, and they settle the first question of classification — does any heading here cover my product? — before heading wording, materials or duty rates are compared at all. This guide shows where each note type sits in the schedule, how an exclusion clause removes a candidate code, and how to check the notes attached to a real ten-digit line in the site's lookup, with one cotton-knit example worked from input to checked output.",
+  "heroText": "Section and chapter notes are the legal rules printed at the front of each HTS section and chapter, and you read them alongside the heading text to check whether your product fits. Start with its material and construction, then check coverage before comparing rates. This guide shows where each note type sits in the schedule, how an exclusion clause removes a candidate code, and where to find the relevant text in the official schedule. Follow a cotton T-shirt from a keyword search to a specific heading.",
   "ctas": [
     {
       "label": "Open the HTS lookup",
@@ -14,7 +14,7 @@
     {
       "id": "why-notes-come-first",
       "title": "Why the notes come before the headings",
-      "body": "Every HTS section and chapter opens with notes, and those notes are legal rules rather than commentary. They decide coverage: whether the headings printed underneath can reach your product at all. That question precedes everything else in classification, because a heading that describes your goods perfectly is still the wrong answer if a note has removed it from the chapter. Read in order, the schedule gives you a filter first and a description second. Reading descriptions while skipping the filter is how a plausible-looking code turns out to be wrong.",
+      "body": "HTS chapter notes define terms, set conditions and exclude goods from particular parts of the US tariff schedule. Read them together with the relevant section notes and the wording of the heading you are considering. Under General Rule of Interpretation 1, the chapter title helps you find the right place to look. The heading and the applicable legal notes tell you whether the goods fit. A familiar product name in a search result gives you a starting point, but an exclusion can still change the answer.",
       "items": [
         {
           "title": "The question the notes answer",
@@ -29,7 +29,7 @@
     {
       "id": "where-each-note-sits",
       "title": "Where each note type sits in the schedule",
-      "body": "Notes exist at four levels, and each one binds only what is printed beneath it. Section notes open a section and govern every chapter inside it. Chapter notes open a chapter and govern its headings. Heading notes and subheading notes sit inside the tariff lines themselves and govern the subheadings and statistical breakouts under them. A higher note cannot be ignored because a lower line looks specific: the lower line only exists inside the boundaries the higher notes drew.",
+      "body": "Start with the section containing your candidate heading. A section note can apply across several chapters. The HTS chapter notes may narrow a definition to one chapter, or even to particular headings within it. Look for opening words that identify the scope before applying a definition elsewhere. Once you have identified the heading, use General Rule of Interpretation 6 to compare subheadings at the same level. Check the wording and any relevant subheading notes, keeping applicable section and chapter notes in view unless the context calls for a different reading.",
       "items": [
         {
           "title": "Section notes",
@@ -37,22 +37,22 @@
         },
         {
           "title": "Chapter notes",
-          "body": "The chapter's own exclusions and definitions. Most close calls are decided at this level, because this is where the schedule says what the chapter does and does not reach."
+          "body": "Look for exclusions and definitions that apply to your product. Record the note number and the exact heading numbers it covers."
         },
         {
-          "title": "Heading and subheading notes",
-          "body": "Printed with the tariff lines, they narrow a single heading or subheading. This is the last filter before you start choosing digits."
+          "title": "Subheading notes",
+          "body": "Check which branch of the heading a note addresses. A condition for one branch may have no bearing on another branch at the same level."
         }
       ]
     },
     {
       "id": "how-exclusions-narrow-candidates",
       "title": "How an exclusion clause narrows your candidates",
-      "body": "An exclusion clause names a class of goods and states that the chapter does not cover them. Treat it as a test rather than as background reading: take your product sentence, hold it against each excluded class, and if your goods fall inside one, that chapter is finished for you — no heading inside it can be your code. Two habits make the test reliable. Read the clause to its end, because exclusions are frequently qualified by conditions and exceptions that change who is actually covered. And where a note also points to the chapter or heading that does cover the excluded goods, follow that pointer: an exclusion then becomes a route to the right place instead of a dead end.",
+      "body": "Some exclusions in HTS chapter notes cover an entire chapter. Others apply only to a named heading. First check which part of the schedule the clause addresses. Treat it as a test rather than as background reading: take your product sentence, hold it against each excluded class and identify the candidates the clause removes. A chapter-wide exclusion eliminates every heading in that chapter. Two habits make the test reliable. Read the clause to its end, because exclusions are frequently qualified by conditions and exceptions that change who is actually covered. And where a note also points to the chapter or heading that does cover the excluded goods, follow that pointer: an exclusion then becomes a route to the right place instead of a dead end.",
       "items": [
         {
           "title": "Exclusions remove candidates",
-          "body": "Drop the whole chapter, not just the heading you were eyeing. A chapter you have excluded should not appear in your shortlist again, even if one of its lines reads like a perfect match."
+          "body": "When the exclusion names the entire chapter, remove all of its headings from your shortlist. When it names one heading, check the remaining candidates separately. Save the note number next to each rejected option so you can explain why a close wording match fell away."
         },
         {
           "title": "Definitions fix the words",
@@ -66,42 +66,42 @@
     },
     {
       "id": "read-notes-in-the-lookup",
-      "title": "Read the notes the lookup attaches to a match",
-      "body": "Notes are only useful when you read them against a real line, and the site's [HTS lookup](/hts-code-lookup/) puts the two side by side. Search a product name or a code — leading zeroes and dots are kept exactly as typed — and each result comes back as a hierarchy path running chapter → heading → subheading, with the note references that govern that match attached to the row, plus a USITC source link and the date the line was last checked. The path tells you which notes to read: start at the chapter named at the top of the path and work downward, because a chapter-level note applies to everything under it.",
+      "title": "Use the code to find the relevant notes",
+      "body": "Start with the site's [HTS lookup](/hts-code-lookup/). Each result shows a code, a description with a path below it and a duty field. Select the code to open USITC. The first two digits tell you which chapter to open. Find its parent section and read the section notes before turning to the HTS chapter notes. If a note names a heading, compare all four digits with your candidate. Copy the note number and the words that affect your product into your own record. The search table supplies neither the note text nor a date for that review.",
       "items": [
         {
           "title": "Search by words or by digits",
-          "body": "A product phrase returns candidate lines to compare. A full or partial code returns every line beneath the prefix, which is how you confirm an extension a supplier gave you instead of trusting it."
+          "body": "Try two inputs and keep both lists. In our test, entering 6109.10.00 returned one row labeled “Of cotton”. Entering 610910 returned 16 rows, including the broader heading. Read that heading first to see what the short material description qualifies."
         },
         {
           "title": "No match is a signal, not an answer",
-          "body": "When nothing matches, the tool gives chapter-level guidance. Reread your product sentence for a missing material or use detail and search again, rather than settling on the closest row."
+          "body": "Check the digits against your source document. For a phrase, remove the brand and try the name of the article. If the results still look unrelated, start with the official chapter list and work down from the product facts."
         }
       ]
     },
     {
       "id": "worked-example-cotton-knit",
       "title": "Worked example: the cotton-knit row, end to end",
-      "body": "Take a knitted cotton t-shirt and run it in the lookup. The match sits in the knitted apparel chapter, chapter 61, under heading 6109, and 6109.10 — the cotton subheading — is the line that fits the fiber content. The path shown on the row, chapter 61 → heading 6109 → 6109.10, tells you which notes govern it: the section notes for the textile section, then the chapter 61 notes, then anything printed with the heading itself. Read them in that order before accepting the row. If an exclusion in the chapter notes reaches knitted cotton garments, the row is wrong however well its description fits, and the note's pointer tells you where to look instead.",
+      "body": "Try a new knitted T-shirt made entirely of cotton. Our search for “knitted cotton t-shirt” returned Cotton linters first. That describes a different product. Use the numeric search above to examine the path from chapter 61 to heading 6109 and subheading 6109.10 as a candidate. Open the USITC schedule and check Section XI first. In the HTS chapter notes for chapter 61, note 1 calls for a made-up article with knit or crochet construction. A finished knitted shirt meets that particular test. Note 2 lists exclusions. Check each against the garment before comparing the heading description and the cotton subheading. The six digits still leave the US statistical detail to verify.",
       "items": [
         {
           "title": "Input",
-          "body": "Type the product phrase as you would describe it — knitted, cotton, t-shirt — or paste a code you already hold. Either entry point reaches the same hierarchy."
+          "body": "Type the product phrase as you would describe it — knitted, cotton, t-shirt — or paste a code you already hold. Compare the results from both searches. If you start with a code from an older order, confirm that its description still fits the product in front of you. A supplier can keep the same stock number after changing the fabric."
         },
         {
           "title": "Output to check",
-          "body": "Confirm the row carries each field described above: the hierarchy path, the note references, the USITC source link and the last-checked date. A row missing any of them is not yet a checked answer."
+          "body": "Save the code and description from the result. In a separate column record what you found after opening the official schedule. For the sample shirt, write a short record such as “Finished T-shirt, knitted construction confirmed by specification, 100% cotton by weight, chapter 61 note 1 checked, note 2 exclusions reviewed.” Add the edition and the date you looked it up. Keep the supplier sheet with this record so someone else can reproduce the check."
         },
         {
           "title": "Likely mistakes",
-          "body": "Two errors recur on this line. Stopping at the six digits and assuming the extension below them. And reading the cotton subheading while skipping the chapter notes that decide whether the garment belongs in this chapter at all. Watch the fiber too: a blend is not the cotton subheading."
+          "body": "A supplier may describe a woven shirt as a tee. Ask how the fabric was made before relying on the product name. For a blend, request the fiber percentages by weight and check the applicable textile rules. The word blend alone neither proves nor rules out a cotton classification."
         }
       ]
     },
     {
       "id": "notes-rates-and-ten-digits",
       "title": "How notes relate to duty rates and the ten-digit code",
-      "body": "A note that excludes a heading removes its duty rate from consideration before you ever read it — the rate belongs to a line your product was never eligible for. That is why the notes are read first and the rate second. Below the note levels the schedule adds digits: the eight-digit tariff line and the ten-digit statistical extension sit under the subheading, and they select the exact US line and the rate attached to it. The lookup's hierarchy display shows where those extensions sit, so you can see that the extra digits refine a line the notes already permitted rather than opening a new one.",
+      "body": "A note that excludes a heading removes its duty rate from consideration before you ever read it — the rate belongs to a line your product was never eligible for. That is why it pays to check HTS chapter notes before comparing rates. Below the note levels the schedule adds digits: the eight-digit tariff line and the ten-digit statistical extension sit under the subheading, with the eight-digit line carrying the tariff treatment and the last two digits supplying statistical detail. If the result stops at eight digits, open the official schedule to inspect any further breakdown. Keep the shorter code in your notes until you can explain which additional product fact supports a particular extension.",
       "items": [
         {
           "title": "Where the extra digits live",
@@ -112,7 +112,7 @@
     {
       "id": "when-the-lookup-is-not-enough",
       "title": "When the lookup is not enough",
-      "body": "This site is an unofficial reference and gives no classification guarantee. The lookup is built for fast, sourced checking, not for the last word, so go to the USITC original text in these situations.",
+      "body": "This site is an unofficial reference and gives no classification guarantee. The lookup is built for fast, sourced checking, not for the last word, so open the official USITC edition and check the HTS chapter notes directly in these situations.",
       "items": [
         {
           "title": "Before filing customs paperwork",
@@ -120,7 +120,7 @@
         },
         {
           "title": "When an exclusion decides the case",
-          "body": "If your answer depends on whether a note excludes your goods, read that note in the original text rather than relying on the reference attached to the row."
+          "body": "If your answer depends on whether a note excludes your goods, read that note in the original text and keep the relevant wording beside your product specification."
         },
         {
           "title": "When the heading wording is ambiguous",
@@ -128,37 +128,37 @@
         },
         {
           "title": "After any schedule revision",
-          "body": "Notes change with the schedule. Compare the row's last-checked date with the current revision and recheck anything that moved. The [HTS revisions](/hts-revisions/) guide explains how to read a revision stamp and confirm an older code against the current schedule; the [HTS revision updates](/hts-revisions/) page lists what each revision changed."
+          "body": "Compare the edition in your records with the edition you need now. Use the [HTS revisions](/hts-revisions/) guide to identify the release. If a colleague supplies only a code, use the comparison steps in [HTS revision updates](/hts-revisions/) to check the wording in both editions."
         }
       ]
     },
     {
       "id": "decision-rules-and-troubleshooting",
       "title": "Decision rules and troubleshooting for note conflicts",
-      "body": "When two readings of a note seem possible, decide with a fixed order instead of preference. A specific exclusion beats a general inclusion. A note higher in the hierarchy beats a narrower line beneath it. A stated condition beats a resemblance: if your product fails the condition, the heading is closed no matter how well it describes. Use that order, then check the outcome against the worked example above.",
+      "body": "When two readings seem possible, write down the product fact that would distinguish them. Compare each reading with the heading text and the scope of the note. If a condition depends on how the fabric was constructed and the invoice only says cotton, put the decision on hold. The fiber name alone cannot answer a question about construction. Use the supplier’s specification or a sample to resolve that gap before choosing a line.",
       "items": [
         {
           "title": "The note and the heading disagree",
-          "body": "The note wins. Headings are descriptions, notes are rules; a line that reads perfectly under a contrary note is not a candidate."
+          "body": "Read the heading and applicable note together. If an exclusion applies to the goods and the heading, remove that candidate. Keep a record of the clause and the facts that triggered it."
         },
         {
           "title": "Two chapters both look open",
-          "body": "Read each chapter's exclusion clauses first and drop every chapter that names your goods, then compare the survivors on heading wording and material."
+          "body": "Check each exclusion against the product facts, including exceptions. If both candidates survive, follow the applicable interpretation rules and seek guidance where the choice remains uncertain."
         },
         {
           "title": "The row's note reference points elsewhere",
-          "body": "Follow the pointer before accepting the row: an exclusion with a cross-reference is the schedule routing you to the chapter that does cover the product."
+          "body": "Open the referenced provision and test its own wording. A cross-reference gives you a place to continue checking, without guaranteeing that the new heading fits."
         },
         {
           "title": "Nothing in the chapter matches",
-          "body": "Rework the product sentence with its material, construction and use, search again, and if the chapter still closes, the goods belong somewhere else entirely."
+          "body": "Rework the product sentence with its material, construction and use. Try the official schedule directly if the search still returns no match. For example, a sample pack containing a finished shirt and a separate piece of fabric raises two questions. Which item does the invoice describe, and how are the goods presented when imported? Photograph the contents and packaging. Record whether the swatch is attached or loose and whether the supplier lists a separate price. Ask for clarification if the paperwork describes just one item. A search for the shirt alone leaves those details unresolved."
         }
       ]
     },
     {
       "id": "verification-loop",
       "title": "The verification loop to repeat on your own codes",
-      "body": "Run the same four moves on every product. Search the product or the code in the [HTS lookup](/hts-code-lookup/). Check the hierarchy and the note references on the row, and read the notes they point to before you read the description. Open the USITC source link. Compare the row's last-checked date with the current revision — if the two disagree, the official text wins. For the surrounding workflow, [how to find an HS code for your product](/how-to-find-hs-code/) covers the search method from description to six digits, and [how HS codes are assigned and classified](/how-hs-codes-are-assigned/) covers the legal hierarchy the notes sit in."
+      "body": "Keep a short record of how you checked the HTS chapter notes for each product. Search the product or the code in the [HTS lookup](/hts-code-lookup/). Follow the code link to USITC. Record the edition, the section and chapter text you used and the date of your review. Flag any change in wording that affects the product. Use the edition that applies to the entry. For the surrounding workflow, [how to find an HS code for your product](/how-to-find-hs-code/) covers the search method from description to six digits, and [how HS codes are assigned and classified](/how-hs-codes-are-assigned/) covers the legal hierarchy the notes sit in."
     }
   ]
 }
